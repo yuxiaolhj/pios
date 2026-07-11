@@ -612,3 +612,204 @@ Avoid unnecessary complexity such as:
 - Excessive automation before validation.
 
 Architecture evolves with proven business needs.
+
+## 3. Domain Architecture
+
+PIOS adopts a domain-driven architecture.
+
+The system does not organize information around pages or database tables. Instead, it models the real business process of project delivery.
+
+The core business flow is:
+
+Customer Relationship
+        ↓
+Workspace
+        ↓
+Project
+        ↓
+Location
+        ↓
+Carrier
+        ↓
+Survey Activity
+        ↓
+Package
+        ↓
+Design Package
+        ↓
+Production / Installation / Delivery
+
+The system maintains business truth through explicit ownership, version control, events, and audit history.
+
+---
+
+## 3.1 Workspace Domain
+
+Workspace represents a long-term customer relationship boundary.
+
+A Workspace belongs to one customer organization and contains multiple projects.
+
+Workspace responsibilities:
+
+- Maintain customer-level information.
+- Store historical collaboration context.
+- Provide access boundary for users.
+- Accumulate reusable project knowledge.
+
+Workspace does not represent a single delivery project.
+
+Example:
+
+One customer may have:
+
+Workspace:
+ABC Group
+
+Projects:
+- Headquarters Lobby
+- Factory Exhibition Hall
+- Branch Office Upgrade
+
+---
+
+## 3.2 Project Domain
+
+Project represents a specific delivery objective.
+
+A project has:
+
+- Scope
+- Timeline
+- Budget
+- Commitments
+- Current status
+- Delivery responsibility
+
+A Project belongs to exactly one Workspace.
+
+Project is the primary execution unit.
+
+---
+
+## 3.3 Physical Space Model
+
+PIOS separates physical reality from design representation.
+
+Physical model:
+
+Workspace
+    ↓
+Project
+    ↓
+Location
+    ↓
+Carrier
+
+Where:
+
+Location represents a real physical area.
+
+Examples:
+
+- Lobby
+- Meeting Room
+- Corridor
+- Reception Area
+
+Carrier represents a physical implementation target.
+
+Examples:
+
+- Background Wall
+- Logo Wall
+- Display Cabinet
+- Signage Area
+
+---
+
+## 3.4 Design Representation Model
+
+Design representation is independent from physical structure.
+
+Design model:
+
+Carrier
+    ↓
+Canvas
+    ↓
+Region
+    ↓
+Element
+
+This separation allows:
+
+- multiple design versions;
+- redesign without changing survey history;
+- comparison between proposals;
+- knowledge reuse.
+
+---
+
+## 3.5 Survey Domain
+
+Survey represents the process of collecting reality.
+
+Survey captures:
+
+- Photos
+- Measurements
+- Constraints
+- Customer requirements
+- Existing conditions
+- Missing information
+
+Survey data becomes the foundation of design decisions.
+
+Survey does not directly modify design.
+
+---
+
+## 3.6 Package Domain
+
+Package represents a controlled handoff boundary.
+
+A Package combines:
+
+- Survey information;
+- Customer materials;
+- Scope;
+- Decisions;
+- Requirements;
+- Constraints.
+
+A Package Version can be frozen.
+
+Frozen Package Version becomes the official input for downstream work.
+
+---
+
+## 3.7 Design Domain
+
+Design consumes a Frozen Package Version.
+
+Design activities must reference:
+
+- specific Package Version;
+- specific customer content version;
+- approved requirements.
+
+Design output creates new versions rather than overwriting history.
+
+---
+
+## 3.8 Domain Principles
+
+The following principles are mandatory:
+
+1. Business concepts are modeled explicitly.
+2. Historical records are never overwritten.
+3. Current truth and historical truth are separated.
+4. Physical reality and design representation are separated.
+5. AI suggestions never replace business decisions.
+6. Frozen versions are immutable.
+7. Cross-domain changes must be traceable.
