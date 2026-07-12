@@ -21,6 +21,7 @@ export class StorageController {
     @Headers('x-workspace-id') workspaceId: string,
     @Param('assetId') assetId: string,
     @Body() body: {
+      visitId: string;
       storageKey: string;
       mimeType: string;
       byteSize?: number;
@@ -30,6 +31,7 @@ export class StorageController {
   ) {
     return this.storage.registerAssetVersion({
       assetId,
+      visitId: body.visitId,
       workspaceId,
       actorId: request.auth?.sub,
       assetClass: body.assetClass ?? 'site_photo',
