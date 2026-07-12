@@ -36,6 +36,9 @@ export class SurveyFreezeRepository implements SurveyFreezePort {
   approvePackageVersion(id: string): PackageVersion {
     const version = this.requireVersion(id);
     if (version.status !== 'review') throw new Error('INVALID_PACKAGE_VERSION_STATE');
+    const snapshot = version.sourceSnapshot as { manifestItems?: unknown[]; exceptions?: Array<{ severity?: string }> };
+    if (!snapshot.manifestItems?.length) throw new Error('MANIFEST_ITEMS_REQUIRED');
+    if ((snapshot.exceptions ?? []).some((exception) => exception.severity === 'blocking')) throw new Error('BLOCKING_EXCEPTION_UNRESOLVED');
     version.status = 'approved';
     return version;
   }
