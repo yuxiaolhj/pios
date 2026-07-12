@@ -23,12 +23,17 @@ Run locally:
 pnpm install
 pnpm typecheck
 pnpm build
+export POSTGRES_USER=pios
+export POSTGRES_PASSWORD='set-a-local-password'
+export POSTGRES_DB=pios
 docker compose up -d
 pnpm --filter @pios/api dev
 curl http://localhost:3001/health
 ```
 
 Expected health response contains `"status":"ok"`.
+
+The database password is intentionally supplied through the local environment and is not committed to GitHub.
 
 ## Next
 
