@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { IdempotencyKeyGuard } from './survey-freeze/idempotency-key.guard';
+import { IdentityContextGuard } from './survey-freeze/identity-context.guard';
 import { IdempotencyInterceptor } from './survey-freeze/idempotency.interceptor';
 import { PostgresIdempotencyStore } from './survey-freeze/postgres-idempotency.store';
 import { assertPostgresConfiguration, persistenceMode } from './survey-freeze/persistence.config';
@@ -10,7 +11,7 @@ async function bootstrap() {
   assertPostgresConfiguration();
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api/v1');
-  app.useGlobalGuards(new IdempotencyKeyGuard());
+  app.useGlobalGuards(new IdempotencyKeyGuard(), new IdentityContextGuard());
 
   if (persistenceMode() === 'postgres') {
     app.useGlobalInterceptors(
