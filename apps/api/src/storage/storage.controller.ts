@@ -1,5 +1,7 @@
-import { Body, Controller, Headers, Param, Post } from '@nestjs/common';
+import { Body, Controller, Headers, Param, Post, Req } from '@nestjs/common';
 import { S3StorageService } from './s3-storage.service';
+
+type AuthenticatedRequest = { auth?: { sub?: string } };
 
 @Controller('storage')
 export class StorageController {
@@ -10,23 +12,31 @@ export class StorageController {
     @Headers('x-workspace-id') workspaceId: string,
     @Body() body: { mimeType: string; byteSize?: number },
   ) {
-    return this.storage.createUploadIntent({
-      workspaceId,
-      mimeType: body.mimeType,
-      byteSize: body.byteSize,
-    });
+    return this.storage.createUploadIntent({ workspaceId, mimeType: body.mimeType, byteSize: body.byteSize });
   }
 
   @Post('assets/:assetId/versions')
   registerAssetVersion(
+    @Req() request: AuthenticatedRequest,
+    @Headers('x-workspace-id') workspaceId: string,
     @Param('assetId') assetId: string,
     @Body() body: {
       storageKey: string;
       mimeType: string;
       byteSize?: number;
       contentHash?: string;
+      assetClass?: string;
     },
   ) {
-    return this.storage.registerAssetVersion({ assetId, ...body });
+    return this.storage.registerAssetVersion({
+      assetId,
+      workspaceId,
+      actorId: request.auth?.sub,
+      assetClass: body.assetClass ?? 'site_photo',
+      storageKey: body.storageKey,
+      mimeType: body.mimeType,
+      byteSize: body.byteSize,
+      contentHash: body.contentHash,
+    });
   }
 }
