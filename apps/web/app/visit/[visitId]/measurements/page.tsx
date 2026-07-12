@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { enqueue } from '../../../../lib/offline-queue';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
@@ -14,13 +15,16 @@ export default function MeasurementPage({ params }: { params: { visitId: string 
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    const response = await fetch(apiBase + '/visits/' + params.visitId + '/measurements', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
-      body: JSON.stringify({ targetRef, value: Number(value), unit, method, confidence }),
-    });
-    const payload = await response.json();
-    setMessage(response.ok ? '尺寸记录已保存：' + payload.id : (payload?.message ?? '保存失败'));
+    const body = JSON.stringify({ targetRef, value: Number(value), unit, method, confidence });
+    const headers = { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() };
+    try {
+      const response = await fetch(apiBase + '/visits/' + params.visitId + '/measurements', { method: 'POST', headers, body });
+      const payload = await response.json();
+      setMessage(response.ok ? '尺寸记录已保存：' + payload.id : (payload?.message ?? '保存失败'));
+    } catch {
+      enqueue({ url: apiBase + '/visits/' + params.visitId + '/measurements', method: 'POST', headers, body });
+      setMessage('当前无网络，尺寸记录已暂存，联网后可同步。');
+    }
   }
 
   return (
