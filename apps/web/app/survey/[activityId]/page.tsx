@@ -1,6 +1,7 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import { installOfflinePhotoSyncListener } from '../../../lib/offline-photo-sync';
 import { enqueuePhoto } from '../../../lib/offline-photo-queue';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
@@ -14,6 +15,8 @@ export default function VisitPage({ params }: { params: { activityId: string } }
   const [photo, setPhoto] = useState<File | null>(null);
   const [message, setMessage] = useState('');
   const [visitId, setVisitId] = useState('');
+
+  useEffect(() => installOfflinePhotoSyncListener((promise) => { void promise; }), []);
 
   async function recordVisit(event: FormEvent) {
     event.preventDefault();
