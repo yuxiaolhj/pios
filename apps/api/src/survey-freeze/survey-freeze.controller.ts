@@ -1,4 +1,5 @@
 import { Body, Controller, Param, Post } from '@nestjs/common';
+import { validatePackageSnapshot } from './package-validation';
 import { SurveyFreezeService } from './survey-freeze.service';
 
 @Controller()
@@ -18,6 +19,11 @@ export class SurveyFreezeController {
   @Post('packages/:packageId/versions')
   createPackageVersion(@Param('packageId') packageId: string, @Body() body: { manifestHash: string; sourceSnapshot?: Record<string, unknown> }) {
     return this.service.createPackageVersion({ packageId, ...body });
+  }
+
+  @Post('package-versions/validate')
+  validate(@Body() body: { sourceSnapshot: Record<string, unknown> }) {
+    return validatePackageSnapshot(body.sourceSnapshot);
   }
 
   @Post('package-versions/:versionId/submit')
