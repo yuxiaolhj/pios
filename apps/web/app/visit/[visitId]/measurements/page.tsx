@@ -1,7 +1,8 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { enqueue } from '../../../../lib/offline-queue';
+import { installOfflineSyncListener } from '../../../../lib/offline-sync';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
@@ -12,6 +13,13 @@ export default function MeasurementPage({ params }: { params: { visitId: string 
   const [method, setMethod] = useState('tape_measure');
   const [confidence, setConfidence] = useState('observed');
   const [message, setMessage] = useState('');
+
+  useEffect(() => installOfflineSyncListener((promise) => {
+    void promise.then((results) => {
+      const failed = results.filter((result) => result.status === 'failed').length;
+      setMessage(failed ? '联网同步部分失败，请稍后重试。' : '离线记录已同步。');
+    });
+  }), []);
 
   async function save(event: FormEvent) {
     event.preventDefault();
