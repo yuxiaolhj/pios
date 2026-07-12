@@ -38,6 +38,7 @@ jobs:
         run: |
           psql postgresql://postgres@localhost:5432/postgres -f packages/database/migrations/0001_mvp_survey_freeze.sql
           psql postgresql://postgres@localhost:5432/postgres -f packages/database/migrations/0002_idempotency.sql
+          psql postgresql://postgres@localhost:5432/postgres -f packages/database/migrations/0003_visit_assets_measurements.sql
       - name: Run PostgreSQL smoke test
         env:
           DATABASE_URL: postgresql://postgres@localhost:5432/postgres
