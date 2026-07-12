@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { DatabaseHealthService } from './database-health.service';
 import { HealthController } from './health.controller';
+import { SiteCaptureModule } from './site-capture/site-capture.module';
 import { SurveyFreezeModule } from './survey-freeze/survey-freeze.module';
 
 @Module({
-  imports: [SurveyFreezeModule],
+  imports: [SurveyFreezeModule, SiteCaptureModule],
   controllers: [HealthController],
   providers: [DatabaseHealthService],
 })
