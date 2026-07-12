@@ -2,6 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
+import { IdempotencyKeyGuard } from '../src/survey-freeze/idempotency-key.guard';
 
 describe('Survey to Freeze', () => {
   let app: INestApplication;
@@ -10,6 +11,7 @@ describe('Survey to Freeze', () => {
     const module = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = module.createNestApplication();
     app.setGlobalPrefix('api/v1');
+    app.useGlobalGuards(new IdempotencyKeyGuard());
     await app.init();
   });
 
@@ -25,10 +27,9 @@ describe('Survey to Freeze', () => {
   });
 
   it('executes the survey to freeze state chain', async () => {
-    const headers = { 'Idempotency-Key': 'e2e-chain-0001' };
     const activity = await request(app.getHttpServer())
       .post('/api/v1/projects/project-1/survey-activities')
-      .set(headers)
+      .set({ 'Idempotency-Key': 'e2e-activity-0001' })
       .send({ purpose: 'test', ownerId: 'actor-1' })
       .expect(201);
 
