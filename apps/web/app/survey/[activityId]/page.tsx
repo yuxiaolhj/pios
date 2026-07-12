@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { enqueuePhoto } from '../../../lib/offline-photo-queue';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
@@ -34,7 +35,8 @@ export default function VisitPage({ params }: { params: { activityId: string } }
       return;
     }
     setMessage('正在获取上传地址…');
-    const intent = await fetch(apiBase + '/storage/upload-intents', {
+    try {
+      const intent = await fetch(apiBase + '/storage/upload-intents', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({ mimeType: photo.type, byteSize: photo.size }),
@@ -56,6 +58,10 @@ export default function VisitPage({ params }: { params: { activityId: string } }
     });
     const registeredPayload = await registered.json();
     setMessage(registered.ok ? '照片已登记为 Asset Version：' + registeredPayload.assetVersionId : (registeredPayload?.message ?? '照片登记失败'));
+    } catch {
+      await enqueuePhoto({ visitId, workspaceId, assetId, file: photo });
+      setMessage('当前无网络，照片已暂存，联网后可上传。');
+    }
   }
 
   return (
