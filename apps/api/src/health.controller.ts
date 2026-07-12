@@ -1,8 +1,15 @@
-import { Controller, Get } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import { DatabaseHealthService } from './database-health.service';
 import { assertPostgresConfiguration, persistenceMode } from './survey-freeze/persistence.config';
 
 @Controller('health')
 export class HealthController {
+  constructor(private readonly database: DatabaseHealthService) {}
+
   @Get()
   check() {
     return {
@@ -13,8 +20,15 @@ export class HealthController {
   }
 
   @Get('ready')
-  ready() {
+  async ready() {
     assertPostgresConfiguration();
+    try {
+      if (!(await this.database.check())) {
+        throw new Error('DATABASE_NOT_READY');
+      }
+    } catch {
+      throw new ServiceUnavailableException('DATABASE_NOT_READY');
+    }
     return {
       status: 'ready',
       service: 'pios-api',
