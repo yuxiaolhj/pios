@@ -51,3 +51,9 @@ export async function syncOfflinePhotos() {
 
   return results;
 }
+export function installOfflinePhotoSyncListener(onComplete?: (results: ReturnType<typeof syncOfflinePhotos>) => void) {
+  if (typeof window === 'undefined') return () => undefined;
+  const handler = () => { void syncOfflinePhotos().then(onComplete); };
+  window.addEventListener('online', handler);
+  return () => window.removeEventListener('online', handler);
+}
