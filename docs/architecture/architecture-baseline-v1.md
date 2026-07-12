@@ -1,815 +1,528 @@
-# PIOS Architecture Baseline V1
+# PIOS Architecture Baseline V1.1
 
-Version: 1.0.0
+**中文名称：PIOS 架构基线 V1.1**  
+**Version（版本）：** 1.1.0  
+**Status（状态）：** Accepted  
+**Project Code Name（项目代号）：** PIOS  
+**Document Type（文档类型）：** Architecture Baseline（架构基线）  
+**Baseline Source（基线来源）：** Architecture Baseline V1.0.0 Accepted  
+**Prepared Date（整理日期）：** 2026-07-11
+**Accepted Date（接受日期）：** 2026-07-11  
+**Accepted By（接受人）：** Product Owner（产品负责人）  
+**Supersedes（替代版本）：** Architecture Baseline V1.0.0
 
-Status: Accepted
+---
 
-Project Code Name: PIOS
+## 1. Purpose and Authority（目的与效力）
 
-Last Updated: 2026-07-11
+This document defines the mandatory architecture baseline for PIOS. It governs domain modeling, versioning, information ownership, AI boundaries, technical structure, and development decisions.
 
+本文定义 PIOS 的强制架构基线，用于约束领域建模、版本管理、信息归属、AI 边界、技术结构和开发决策。
 
-# 1. Overview
+Only an `Accepted` version may be used as an authoritative development basis. Changes to an accepted architecture rule require an Architecture Decision Record (ADR).
 
-## 1.1 Project Definition
+只有状态为 `Accepted（已接受）` 的版本才能作为正式开发依据。修改已接受的架构规则必须建立 Architecture Decision Record（架构决策记录，ADR）。
 
-PIOS (Project Intelligence Operating System) is a project operation platform designed for businesses that deliver customized physical environments, including corporate culture spaces, exhibition spaces, commercial displays, and related design-to-delivery projects.
+---
 
-PIOS is designed to transform fragmented project communication, scattered customer materials, informal knowledge transfer, and experience-based execution into a structured, traceable, and AI-assisted operating system.
+## 2. Project Definition（项目定义）
 
+PIOS (Project Intelligence Operating System) is an AI-assisted project operating platform for businesses delivering customized physical environments, including corporate culture spaces, exhibition spaces, commercial displays, signage, and related design-to-delivery projects.
 
-## 1.2 Core Objective
+PIOS（Project Intelligence Operating System，项目智能操作系统）是一套面向定制化实体空间交付企业的 AI 辅助项目操作平台，首期覆盖企业文化空间、展览展示空间、商业展示、标识导视及相关设计交付项目。
 
-The primary objective of PIOS is:
+PIOS transforms fragmented communication, scattered customer materials, informal handoffs, version confusion, and experience-dependent execution into a structured, traceable, version-controlled, and knowledge-preserving workflow.
+
+PIOS 旨在把碎片化沟通、分散的客户资料、非正式交接、版本混乱和依赖个人经验的执行方式，转化为结构化、可追溯、受版本控制且能够沉淀知识的工作流程。
+
+### 2.1 Core Objective（核心目标）
 
 > Ensure that every project can move from customer requirements to final delivery through a reliable, version-controlled, and knowledge-preserving workflow.
 
+确保每个项目都能通过可靠、受版本控制并可沉淀知识的工作流程，从客户需求走向最终交付。
 
-PIOS focuses on solving the following problems:
+### 2.2 Product Positioning（产品定位）
 
-- Customer requirements are scattered across different communication channels.
-- Project information depends heavily on individual experience.
-- Designers often lack complete context when starting work.
-- Project changes are difficult to trace.
-- Historical project knowledge cannot be effectively reused.
-- AI lacks reliable business context when assisting.
+PIOS is not merely a project management system. It is project intelligence infrastructure combining:
 
+- Customer and project information management;
+- Field survey management;
+- Design collaboration;
+- Version and freeze control;
+- Decision, change, event, and audit tracking;
+- AI-assisted information processing;
+- Enterprise knowledge accumulation.
 
-## 1.3 Product Positioning
-
-PIOS is not only a project management system.
-
-It is a project intelligence infrastructure that combines:
-
-- Project information management
-- Field survey management
-- Design collaboration
-- Version control
-- Decision tracking
-- AI-assisted knowledge processing
-- Enterprise knowledge accumulation
-
-
-# 2. Core Architecture Philosophy
-
-
-## 2.1 Business First
-
-The system architecture must be driven by real business workflows.
-
-Database structures, APIs, and UI components must support business concepts rather than forcing business processes into technical limitations.
-
-
-## 2.2 Truth Before Automation
-
-PIOS prioritizes reliable information over automation speed.
-
-The system must distinguish between:
-
-- confirmed facts;
-- customer commitments;
-- assumptions;
-- AI suggestions;
-- pending decisions.
-
-
-Automation cannot replace business confirmation.
-
-
-## 2.3 Version Is a First-Class Concept
-
-Project information changes continuously.
-
-Therefore:
-
-- historical versions must be preserved;
-- frozen information must not be overwritten;
-- new changes must create new versions or change records.
-
-
-The system must always answer:
-
-> What information was used at that moment?
-
-
-## 2.4 AI as Assistant, Not Decision Maker
-
-AI can:
-
-- summarize;
-- classify;
-- extract;
-- suggest;
-- analyze;
-- generate drafts.
-
-AI cannot:
-
-- approve business decisions;
-- modify customer requirements directly;
-- change project scope automatically;
-- replace human responsibility.
-
-
-AI outputs must be treated as proposals until confirmed.
-
-
-## 2.5 Human-in-the-Loop
-
-Important business transitions require human confirmation.
-
-Examples:
-
-- Survey Package Freeze;
-- Design Brief approval;
-- Scope changes;
-- Customer commitments;
-- Final delivery confirmation.
-
-
-# 3. System Design Principles
-
-
-## 3.1 Single Source of Truth
-
-Every important business fact must have a clear ownership location.
-
-Examples:
-
-Customer information:
-
-Owned by Customer Workspace.
-
-Project scope:
-
-Owned by Project and Package.
-
-Current requirements:
-
-Owned by Current Truth.
-
-Historical decisions:
-
-Owned by Decision and Event records.
-
-
-## 3.2 Immutable History
-
-The system should avoid destructive updates.
-
-Important records should follow:
-
-Create new version → Keep history → Reference latest valid state.
-
-
-## 3.3 Explicit State Management
-
-Business states must be explicit.
-
-Avoid hidden states inside:
-
-- comments;
-- chat messages;
-- personal notes;
-- undocumented assumptions.
-
-
-## 3.4 Traceability
-
-Every important action should answer:
-
-- Who did it?
-- When did it happen?
-- Based on what information?
-- What changed?
-- Why did it change?
-
-
-## 3.5 Controlled Complexity
-
-MVP architecture prioritizes:
-
-- clarity;
-- reliability;
-- maintainability.
-
-Do not introduce unnecessary technical complexity before business validation.
-
-# PIOS Architecture Baseline V1
-
-Version: 1.0.0  
-Status: Accepted  
-Project Code Name: PIOS  
-Document Type: Architecture Baseline
+PIOS 不只是项目管理系统，而是融合客户与项目信息、现场勘查、设计协作、版本冻结、决策与变更追踪、AI 信息处理和企业知识沉淀的项目智能基础设施。
 
 ---
 
-# 1. Overview
+## 3. MVP Boundary（MVP 边界）
 
-## 1.1 Project Introduction
+### 3.1 MVP Core Workflow（MVP 核心流程）
 
-PIOS（Project Intelligence Operating System）是一套面向项目型企业的智能项目操作系统。
+```text
+Customer Workspace（客户工作空间）
+→ Project（项目）
+→ Location / Carrier（位置 / 载体）
+→ Survey Activity（现场勘查活动）
+→ Survey Package（现场勘查包）
+→ Package Freeze（资料包冻结）
+→ Design Package（设计任务包）
+→ AI Design Brief（AI 设计简报）
+→ Design Execution（设计执行）
+→ Real-scene Visualization（实景效果图）
+→ Human Review（人工审核）
+```
 
-系统目标不是简单替代传统项目管理工具，而是建立一个围绕：
+The MVP must validate two connected business loops:
 
-- 客户需求
-- 项目前期采集
-- 设计协作
-- AI 辅助
-- 版本控制
-- 知识沉淀
-- 项目交付
+1. Field survey to structured designer handoff.
+2. Approved flat design to fidelity-protected real-scene visualization.
 
-的完整业务操作体系。
+MVP 必须验证两个相互衔接的业务闭环：现场勘查到结构化设计交接，以及客户确认平面稿到受一致性保护的实景效果图。
 
-PIOS 首期聚焦于企业文化展示、空间设计、墙面展示类项目，通过标准化项目流程和 AI 能力，解决传统项目中：
+### 3.2 MVP Non-Goals（MVP 非目标）
 
-- 信息分散；
-- 需求理解偏差；
-- 版本混乱；
-- 口头交接依赖；
-- 经验无法沉淀；
-- 项目状态不可追踪；
+The following are not part of the first MVP:
 
-等问题。
-
----
-
-# 1.2 Product Vision
-
-PIOS 的长期目标：
-
-> 成为项目型企业的 AI 原生业务操作系统，让每一次项目执行都能够沉淀为企业未来可复用的知识资产。
-
-系统不仅管理项目，更负责保护和积累：
-
-- 客户资产；
-- 项目经验；
-- 设计经验；
-- 交付经验；
-- 决策过程。
+- Full free-roaming 3D reconstruction;
+- Online CAD or vector design editing;
+- Guaranteed parsing of every CDR/AI source-file version;
+- Fully automatic quotation, BOM, construction drawing, or production release;
+- Factory bidding, logistics, and installation dispatch;
+- Public multi-tenant SaaS and billing;
+- Autonomous AI approval or production decisions.
 
 ---
 
-# 1.3 MVP Goal
+## 4. Mandatory Architecture Principles（强制架构原则）
 
-第一阶段 MVP 的目标：
+### 4.1 Business First（业务优先）
 
-建立从现场勘查到设计交接的完整闭环。
+Architecture, database structures, APIs, and interfaces must represent real business concepts and workflows. Technical convenience must not distort the business model.
 
-核心流程：
+### 4.2 Single Source of Truth（单一事实来源）
 
-Customer Workspace
+Every important fact must have one authoritative owner. The system must clearly distinguish the current valid truth from historical records.
 
-↓
+### 4.3 Truth Before Automation（事实优先于自动化）
 
-Project
+The system must distinguish confirmed facts, commitments, assumptions, pending decisions, and AI suggestions. Automation must never silently convert a suggestion into a business fact.
 
-↓
+### 4.4 Version Before Modification（修改之前先版本化）
 
-Survey Activity
+Important information is version-controlled. Historical information must never be silently overwritten. A meaningful correction requires a new version or traceable change record containing reason, author, and timestamp.
 
-↓
+### 4.5 Freeze Before Formal Execution（正式执行之前先冻结）
 
-Survey Package
+Formal downstream work must reference a specific frozen upstream package version. A frozen version is immutable. Later changes create a new version and preserve replacement relationships.
 
-↓
+### 4.6 Human Decision Authority（人类决策权）
 
-Package Freeze
+AI may extract, classify, summarize, analyze, identify risks, generate drafts, and propose actions. AI may not approve scope, commitments, budget, final design, material decisions, production release, or delivery acceptance.
 
-↓
+### 4.7 Explicit State Management（显式状态管理）
 
-Design Package
+Business states must be explicit and machine-readable. Critical state must not exist only in chat messages, comments, personal notes, or undocumented assumptions.
 
-↓
+### 4.8 Traceability and Audit（可追溯与审计）
 
-AI Design Brief
+Every important action must answer: who acted, when, against which source version, what changed, and why it changed.
 
-↓
+### 4.9 Customer Content Protection（客户内容保护）
 
-Designer Handoff
+Customer-approved text, logos, layouts, and key design elements are protected facts. AI and automated workflows must not alter them without explicit authorized confirmation.
 
----
+### 4.10 Commitment First（承诺优先）
 
-# 1.4 MVP Scope
+Work prioritization must protect existing customer commitments, deadlines, and delivery risk. Project value alone must not automatically override an earlier valid commitment.
 
-MVP 包含以下核心能力：
+### 4.11 AI Failure Must Not Stop Business（AI 失效不阻断业务）
 
-## Customer Workspace
+Every AI-assisted capability must provide a human fallback path. AI unavailability must not prevent authorized users from continuing the business workflow.
 
-管理客户长期合作关系。
+### 4.12 Controlled Complexity（受控复杂度）
 
-包括：
-
-- 客户资料；
-- 历史项目；
-- 客户资产；
-- 权限边界。
+The MVP prioritizes clarity, reliability, maintainability, and validation. Premature microservices, unnecessary automation, and speculative over-engineering are prohibited.
 
 ---
 
-## Project Management
+## 5. Domain Architecture（领域架构）
 
-管理单个项目生命周期。
+### 5.1 Customer Workspace（客户工作空间）
 
-包括：
+Customer Workspace is the long-term customer relationship and data-isolation boundary. It owns the customer profile, contacts, collaboration context, customer assets, reusable knowledge, and multiple Projects.
 
-- 项目目标；
-- 项目状态；
-- 交付承诺；
-- 项目成员。
+### 5.2 Project（项目）
 
----
+Project is the lifecycle root and primary execution unit for one complete customer delivery objective. A Project belongs to exactly one Customer Workspace and owns its scope, timeline, commitments, responsibilities, activities, packages, events, changes, and audit history.
 
-## Survey Management
+Project must not be treated as a synonym for every business document called an “order.” A customer purchase order, quotation, internal production order, factory procurement order, or installation work order may be a subordinate record of one Project. The exact meaning and cardinality of each Order type must be defined in Business Dictionary（业务词典） and Domain Model（领域模型） before implementation.
 
-管理现场勘查。
+一个完整的客户交付目标作为一个 Project（项目）管理。客户采购订单、报价单、内部生产单、工厂采购单和安装派工单等，不与 Project 自动等同，可以作为 Project 下属的业务记录。各种 Order（单据）的定义和数量关系必须在开发前由业务词典和领域模型明确。
 
-包括：
+### 5.3 Space Dual Tree Model（空间双树模型）
 
-- Location；
-- Carrier；
-- 照片；
-- 尺寸；
-- 客户要求；
-- 现场限制。
+Physical reality and design representation are separate models.
 
----
+```text
+Physical Tree（物理树）
+Customer Workspace → Project → Location → Carrier
 
-## Package Management
+Design Tree（设计树）
+Carrier → Canvas → Region → Element
+```
 
-管理正式信息交接。
+- Location（位置）represents a real physical area.
+- Carrier（载体）represents a physical implementation target.
+- Canvas（画布）represents the design surface attached to a Carrier.
+- Region（区域）represents a material, process, or semantic subdivision.
+- Element（元素）represents protected or editable design content.
 
-包括：
+Survey history must not be changed merely because a design changes.
 
-- Survey Package；
-- Package Version；
-- Freeze；
-- Design Package。
+### 5.4 Survey（现场勘查）
 
----
+Survey records physical reality, including visits, photos, measurements, existing conditions, obstacles, customer requirements, constraints, and missing information. Survey does not directly modify design.
 
-## AI Assistance
+### 5.5 Package and Version（资料包与版本）
 
-提供 AI 辅助能力。
+Package is a controlled handoff boundary. Package Version combines explicit source versions of survey data, customer assets, scope, requirements, decisions, and constraints.
 
-包括：
+The lifecycle is:
 
-- 语音转写；
-- 信息提取；
-- Design Brief 生成；
-- 图片分类建议。
+```text
+Draft（草稿） → Review（审核） → Approved（已批准） → Frozen（已冻结）
+```
 
-AI 输出必须经过人工确认。
+A Frozen Package Version is immutable and becomes an official input for downstream work.
 
----
+Freeze does not prevent correction. A frozen version must never be edited in place, but an authorized user may create a Correction Version（纠错版本） or successor version with an explicit reason and replacement relationship.
 
-# 1.5 Non Goals
+Where applicable, a frozen version may later be marked:
 
-MVP 阶段明确不包含：
+- `Superseded`（已被替代）when a newer valid version replaces it;
+- `Revoked`（已撤销）when it must no longer be used;
+- `Invalidated`（已失效）when a proven defect makes downstream use unsafe.
 
-- 在线 CAD 编辑；
-- 自动报价；
-- 工厂生产系统；
-- 安装人员管理；
-- 客户完整门户；
-- 自动设计替代设计师；
-- AI 自动决策。
+These states do not erase history. Downstream work that references an affected version must remain traceable and must receive an explicit impact decision. Privacy or legal deletion must use a controlled redaction or deletion workflow with an audit record rather than an undocumented destructive update.
 
-这些属于未来阶段。
+### 5.6 Design（设计）
 
----
+Design must reference a specific Frozen Package Version and specific customer content versions. Design outputs create new versions rather than overwrite history.
 
-# 1.6 Core Success Criteria
+### 5.7 Decision, Change, Exception, and Audit（决策、变更、异常与审计）
 
-MVP 成功标准：
+Material decisions, scope changes, exceptions, and corrections must be explicit records. They must preserve source, reason, responsible person, affected versions, status, and timestamps.
 
-1. 现场信息能够完整进入系统；
-2. 设计师可以通过系统理解项目；
-3. 减少依赖口头交接；
-4. 项目版本不会混乱；
-5. 客户资料不会被错误修改；
-6. AI 能提高效率，而不是增加风险。
+### 5.8 Approval Authority（批准权限）
 
----
-# 2. Core Design Principles
+Important transitions must identify an authorized human approver. Creating content, reviewing content, approving it, freezing it, revoking it, and releasing it are distinct business actions even when one person performs several roles in the initial internal MVP.
 
-## 2.1 Business First
+The system must record the acting user, role or authority, decision, timestamp, source version, and optional reason. AI, background workers, and external integrations may prepare or request an approval but may never impersonate the human approver.
 
-PIOS is designed based on real business workflows rather than database structures.
+At minimum, explicit authority is required for:
 
-The system model must represent how projects are actually executed:
+- Package approval and freeze;
+- Customer-content confirmation;
+- Design finalization;
+- Material or process confirmation;
+- Scope, budget, and delivery-commitment changes;
+- Revocation or invalidation of an official version;
+- Formal proposal output and future production release.
 
-Customer Requirement
-→ Survey
-→ Package Preparation
-→ Design
-→ Review
-→ Production
-→ Installation
-→ Acceptance
+### 5.9 Mandatory Domain Principles（强制领域原则）
 
-Business concepts have priority over technical convenience.
+1. Business concepts are modeled explicitly.（业务概念必须显式建模。）
+2. Historical records are never overwritten.（历史记录永远不能被覆盖。）
+3. Current truth and historical truth are separated.（当前事实与历史事实必须分离。）
+4. Physical reality and design representation are separated.（物理现实与设计表达必须分离。）
+5. AI suggestions never replace business decisions.（AI 建议永远不能代替业务决策。）
+6. Frozen versions are immutable.（冻结版本不可变。）
+7. Cross-domain changes must be traceable.（跨领域变更必须可追溯。）
 
 ---
 
-## 2.2 Single Source of Truth
+## 6. Event-Driven Traceability（事件驱动的可追溯性）
 
-Every important business fact must have one authoritative source.
+PIOS uses domain events for important completed business facts and reliable internal integration. Initial core events include:
 
-Examples:
+- `ProjectCreated`（项目已创建）;
+- `SurveyCompleted`（现场勘查已完成）;
+- `PackageFrozen`（资料包已冻结）;
+- `DesignBriefGenerated`（设计简报已生成）;
+- `DesignStarted`（设计已开始）;
+- `DesignSubmitted`（设计已提交）;
+- `DecisionApproved`（决策已批准）;
+- `ChangeRequested`（变更已提出）.
 
-- Project scope
-- Customer requirements
-- Dimensions
-- Delivery commitments
-- Approved decisions
-- Current project status
+Detailed event payloads, producers, consumers, idempotency, and failure handling belong in Event Model（事件模型） and API/Event Contracts（API/事件契约）.
 
-The system must avoid situations where the same information exists independently in:
+### 6.1 Reliable Event Rules（可靠事件原则）
 
-- WeChat messages
-- Personal notes
-- Excel files
-- Email
-- Verbal communication
-
-When information changes, the system must preserve history rather than overwrite previous facts.
-
----
-
-## 2.3 Version Before Modification
-
-PIOS treats important project information as version-controlled assets.
-
-The system must never silently overwrite historical information.
-
-Examples:
-
-- Survey Package Version
-- Design Package Version
-- Customer Asset Version
-- Decision History
-
-A new state should be created through:
-
-New Version
-+
-Reason
-+
-Author
-+
-Timestamp
+- Events describe completed business facts and are append-only.
+- Event publication must be atomic with the corresponding business write, using Transactional Outbox or an equivalent accepted mechanism.
+- Consumers must be idempotent and tolerate duplicate delivery.
+- Event schemas must be versioned and backward-compatible within a supported window.
+- Failed processing must remain visible and retryable; silent event loss is prohibited.
+- Replaying an event must not bypass current authorization or create duplicate business facts.
 
 ---
 
-## 2.4 Freeze Before Execution
+## 7. AI Architecture and Governance（AI 架构与治理）
 
-Before downstream work begins, upstream information must be frozen.
+### 7.1 Allowed AI Responsibilities（允许的 AI 职责）
 
-Examples:
+- Speech transcription and information extraction;
+- Classification and summarization;
+- Design Brief draft generation;
+- Image classification suggestions;
+- Risk and missing-information identification;
+- Similar-case retrieval;
+- Visualization draft generation and consistency checking.
 
-Survey Package Freeze:
+### 7.2 Prohibited AI Actions（禁止的 AI 行为）
 
-Means:
+AI must not:
 
-- Current survey information is approved;
-- Scope is confirmed;
-- Referenced assets are fixed;
-- Designers can use this package as the official input.
+- Change core business facts directly;
+- Modify customer-approved text, logos, layout, or key elements;
+- Approve decisions or package freezes;
+- Change project scope or commitments;
+- Release production orders;
+- Hide uncertainty or source provenance.
 
-After freeze:
+### 7.3 Context and Output Requirements（上下文与输出要求）
 
-- Original version remains immutable;
-- Changes create new versions;
-- Changes must be traceable.
+AI calls must use controlled context assembled from explicit source versions. AI output must be structured, traceable, confidence-aware, and marked as a proposal until authorized confirmation.
 
----
+### 7.4 Visualization Architecture（效果图生成架构）
 
-## 2.5 Human Decision, AI Assistance
+Real-scene visualization is a controlled derived-output pipeline, not an unconstrained image-generation task.
 
-AI is an assistant, not the final decision maker.
+The pipeline must follow:
 
-AI can:
+```text
+Frozen Inputs（冻结输入）
+→ Carrier Geometry and Perspective（载体几何与透视）
+→ Protected Content Layers（受保护内容层）
+→ Region Material Parameters（区域材质参数）
+→ Controlled Rendering / Generation（受控渲染或生成）
+→ Automated Consistency Checks（自动一致性检查）
+→ Human Review（人工审核）
+→ Approved Proposal Asset（已批准提案资产）
+```
 
-- Extract information;
-- Summarize content;
-- Identify possible issues;
-- Generate suggestions;
-- Recommend similar cases.
+Mandatory rules:
 
-AI cannot directly decide:
+1. **Geometry before generation（几何优先）**: carrier boundary, scale, perspective, occlusion, and orientation must be established before material or lighting synthesis.
+2. **Protected content layers（受保护内容层）**: approved text, logos, layout, proportions, and key elements must be preserved as protected source content and must not be freely redrawn by a generative model.
+3. **Controlled material rendering（受控材质渲染）**: material appearance must reference versioned Material Definitions（材料定义） and explicit region assignments rather than prompt text alone.
+4. **Derived output only（仅作为派生输出）**: a generated visualization never replaces its site photo, approved design, geometry, material configuration, or decision records.
+5. **Quality gate before release（发布前质量闸门）**: an output cannot become an Approved Proposal Asset until automated checks and authorized human review pass.
+6. **Full provenance（完整来源追踪）**: the output must reference all input asset versions, geometry version, material configuration, model/provider version, workflow version, relevant generation parameters, post-processing record, reviewer, and approval decision.
+7. **Failure containment（失败隔离）**: failed, partial, unsafe, or low-confidence output remains a Draft Derived Asset and cannot silently enter a formal proposal.
 
-- Project scope;
-- Customer commitment;
-- Final design approval;
-- Budget confirmation;
-- Production release.
+Detailed fidelity metrics, masks, OCR/logo comparison, geometry validation, material evaluation, and acceptance thresholds belong in AI Generation Specification（AI生成规范） and Testing Strategy（测试策略）.
 
-Important business decisions require human confirmation.
+### 7.5 Model and Provider Independence（模型与供应商隔离）
 
----
+Application modules must not depend directly on one AI provider. Model Gateway（模型网关） owns provider adapters, routing, timeout, cost metadata, safety handling, and provider-specific request translation. Switching providers must not change core business facts or asset identities.
 
-## 2.6 Event Driven Traceability
-
-Important business actions should generate events.
-
-Examples:
-
-- Project Created
-- Survey Completed
-- Package Frozen
-- Design Submitted
-- Decision Approved
-- Change Requested
-
-Events provide:
-
-- Audit history;
-- System integration;
-- Future automation capability;
-- AI context reconstruction.
+Prompts, workflow definitions, evaluation versions, and model routing decisions must be versioned configuration. Secrets and provider credentials must never be stored in prompts, business records, client applications, or ordinary logs.
 
 ---
 
-## 2.7 Customer Content Protection
+## 8. Digital Asset Architecture（数字资产架构）
 
-Customer-provided content belongs to the customer.
+Digital Asset（数字资产）is a first-class domain capability. Files must not be identified or related only by filename or storage path.
 
-PIOS must distinguish:
+### 8.1 Asset Classes（资产分类）
 
-Customer Owned:
+- `Original Asset`（原始资产）: site photos, customer documents, logos, brand files, and received source files;
+- `Working Asset`（工作资产）: editable drafts and intermediate design files;
+- `Approved Asset`（已确认资产）: customer-confirmed or internally approved official input;
+- `Derived Asset`（派生资产）: thumbnails, previews, converted files, AI outputs, and PDFs;
+- `Archived Asset`（归档资产）: retained project records no longer active in the working flow.
 
-- Original files;
-- Logos;
-- Brand materials;
-- Customer-provided documents.
+Asset class, approval state, and lifecycle state are separate concepts.
 
-Company Owned:
+### 8.2 Asset Identity and Versioning（资产身份与版本）
 
-- Design process;
-- Design versions;
-- Internal templates;
-- Experience knowledge;
-- Reusable cases.
+Every asset must have a stable identifier, owner scope, media type, size, checksum, creation source, creator, timestamps, lifecycle state, and explicit version or revision relationship where applicable.
 
-Customer content must not be modified without explicit approval.
+- Replacing business-significant bytes creates a new version or new asset relationship.
+- Original and approved assets must not be overwritten by derived output.
+- A Derived Asset must reference every direct source asset and the producing workflow run.
+- CDR/AI source files and JPG/PNG/PDF previews are separate assets connected by explicit relationships.
+- Storage keys and signed URLs are infrastructure details, not business identity.
 
----
+### 8.3 Asset Ingestion and Access（资产接收与访问）
 
-## 2.8 Commitment First
+- Uploads must support integrity verification and explicit completion state.
+- Large or weak-network uploads must support resumable transfer where technically feasible.
+- Duplicate detection may assist users but must not merge business records without confirmation.
+- File type, size, and safety validation must occur before an asset becomes available downstream.
+- Asset download and preview require authorization at request time; permanent public object URLs are prohibited for protected customer data.
+- Metadata extraction must preserve the original file and identify extracted information as derived metadata.
 
-Project execution priority follows customer commitments.
+### 8.4 Retention, Redaction, and Deletion（保留、脱敏与删除）
 
-When multiple projects compete for resources:
-
-Priority should consider:
-
-1. Existing customer commitments;
-2. Delivery deadlines;
-3. Project risk;
-4. Business value.
-
-Large projects do not automatically override smaller committed projects.
-
-Trust is a critical business asset.
+Retention and deletion must respect customer ownership, contractual needs, legal requirements, project history, and backup behavior. Deleting a storage object without updating its business and audit records is prohibited. Sensitive metadata, including unnecessary location or personal information, must be controlled according to an accepted retention policy.
 
 ---
 
-## 2.9 Knowledge Accumulation
+## 9. Technical Baseline（技术基线）
 
-Completed projects are not only delivery records.
+### 9.1 Architecture Style（架构风格）
 
-They become organizational knowledge assets.
+PIOS MVP uses a Modular Monolith（模块化单体） with explicit domain boundaries. Microservices require proven operational need and an Accepted ADR.
 
-The system should preserve:
+### 9.2 Technology Direction（技术方向）
 
-- Successful designs;
-- Design decisions;
-- Customer preferences;
-- Common solutions;
-- Lessons learned.
+- TypeScript;
+- NestJS for the Application API;
+- Next.js + React for Web/PWA clients;
+- PostgreSQL as the primary database;
+- S3-compatible object storage for assets;
+- Redis for cache, locks, and background-job coordination where justified;
+- Background workers for asynchronous processing;
+- Transactional Outbox for reliable domain-event publication;
+- A unified Model Gateway and Context Contract for AI access.
 
-Future projects can reuse this knowledge.
+These choices are baselines, not permission to initialize the whole system before an approved task and validation plan exist.
 
----
+### 9.3 Module Boundaries（模块边界）
 
-## 2.10 Minimal Complexity
+Initial logical modules include:
 
-PIOS follows a progressive architecture strategy.
+- Workspace（客户工作空间）;
+- Project（项目）;
+- Space（空间与载体）;
+- Survey（现场勘查）;
+- Package（资料包与冻结）;
+- Asset（数字资产）;
+- Design（设计与效果图）;
+- Workflow and Task（流程与任务）;
+- Decision / Change / Exception（决策、变更与异常）;
+- Knowledge（知识沉淀）;
+- Identity and Permission（身份与权限）;
+- AI Orchestration（AI 编排）;
+- Infrastructure（基础设施）.
 
-MVP should prioritize:
+Cross-module collaboration must use public application interfaces or domain events. Presentation code must not access the database directly. Domain entities must not depend on Web frameworks.
 
-- Clear business model;
-- Stable workflow;
-- Data integrity;
-- AI collaboration.
+### 9.4 Security and Privacy Baseline（安全与隐私基线）
 
-Avoid unnecessary complexity such as:
+- Customer data must be isolated by Customer Workspace scope.
+- Authorization must consider User, Role, Workspace scope, Project scope, and Asset permission.
+- Authentication and authorization must be enforced server-side; client-side visibility is not a security boundary.
+- Access follows least privilege and deny-by-default for protected customer data.
+- Data must be encrypted in transit and protected at rest using managed platform capabilities.
+- Secrets must be stored in an approved secret-management mechanism and must not be committed to Git or written to ordinary logs.
+- Time-limited authorized access must be used for protected asset transfer.
+- Sensitive customer content must not enter ordinary logs.
+- Important writes must consider authorization, idempotency, audit, and concurrency.
+- Assets must reference versioned metadata and ownership.
+- Security-relevant actions, permission changes, official downloads, freezes, approvals, revocations, and deletions must be auditable.
 
-- Premature microservices;
-- Over-engineering;
-- Excessive automation before validation.
+### 9.5 Reliable Jobs and Weak-Network Operation（可靠任务与弱网运行）
 
-Architecture evolves with proven business needs.
+AI generation, file conversion, upload finalization, OCR, preview generation, and other long-running work must execute as explicit Jobs（任务） with observable states.
 
-## 3. Domain Architecture
+```text
+Queued（排队） → Running（运行） → Succeeded（成功）
+                            ↘ Failed（失败） / Cancelled（取消）
+```
 
-PIOS adopts a domain-driven architecture.
+- Job submission and completion handling must be idempotent.
+- Retry policy must distinguish transient failure from permanent validation or business failure.
+- Retry count, last error, progress, input versions, and output references must be visible.
+- Exhausted failures require a visible failed state and operational recovery path; silent dropping is prohibited.
+- Cancellation must not publish partial output as successful.
+- Duplicate or late callbacks must not create duplicate official assets or decisions.
 
-The system does not organize information around pages or database tables. Instead, it models the real business process of project delivery.
+For field Survey（现场勘查）, the mobile workflow must tolerate intermittent connectivity. Local drafts, resumable uploads, retryable synchronization, checksum verification, and clear sync status are required design considerations. The system must never display unsynchronized local information as frozen server truth.
 
-The core business flow is:
+### 9.6 Observability and Operational Recovery（可观测与运行恢复）
 
-Customer Relationship
-        ↓
-Workspace
-        ↓
-Project
-        ↓
-Location
-        ↓
-Carrier
-        ↓
-Survey Activity
-        ↓
-Package
-        ↓
-Design Package
-        ↓
-Production / Installation / Delivery
+- Structured logs, metrics, traces or correlation identifiers, and actionable alerts must cover critical workflows.
+- Every request, job, event, AI call, and derived asset should be traceable through stable correlation identifiers without leaking protected content.
+- Operational dashboards must expose failed uploads, failed jobs, event backlog, AI provider failures, and storage or database health.
+- Logs and metrics are diagnostic records, not sources of business truth.
+- Manual recovery actions must be authorized, auditable, and idempotent.
 
-The system maintains business truth through explicit ownership, version control, events, and audit history.
+### 9.7 Backup and Disaster Recovery（备份与灾难恢复）
 
----
+Database records, asset metadata, object storage, and required configuration must have tested backup and restoration procedures. A backup is not considered reliable until restoration has been verified.
 
-## 3.1 Workspace Domain
+Recovery Point Objective（恢复点目标） and Recovery Time Objective（恢复时间目标） must be defined before production use. Restoring data must preserve or reconcile version relationships, asset references, audit history, event delivery state, and access boundaries.
 
-Workspace represents a long-term customer relationship boundary.
+### 9.8 Data Evolution and Compatibility（数据演进与兼容性）
 
-A Workspace belongs to one customer organization and contains multiple projects.
+- Database schema changes require version-controlled migrations and a tested rollback or forward-recovery plan.
+- Destructive migrations must not silently discard business history.
+- API, event, job, and stored-workflow schemas must use explicit versioning where incompatible change is possible.
+- Deployments must consider mixed-version operation during migration and background processing.
+- Historical records must remain readable or have an explicit, audited migration path.
 
-Workspace responsibilities:
+### 9.9 Time, Units, and Coordinate Systems（时间、单位与坐标系统）
 
-- Maintain customer-level information.
-- Store historical collaboration context.
-- Provide access boundary for users.
-- Accumulate reusable project knowledge.
+Canonical storage rules must be explicit before implementation:
 
-Workspace does not represent a single delivery project.
-
-Example:
-
-One customer may have:
-
-Workspace:
-ABC Group
-
-Projects:
-- Headquarters Lobby
-- Factory Exhibition Hall
-- Branch Office Upgrade
-
----
-
-## 3.2 Project Domain
-
-Project represents a specific delivery objective.
-
-A project has:
-
-- Scope
-- Timeline
-- Budget
-- Commitments
-- Current status
-- Delivery responsibility
-
-A Project belongs to exactly one Workspace.
-
-Project is the primary execution unit.
+- Store timestamps in UTC and render them in the user's relevant timezone.
+- Preserve the original measurement unit while maintaining a canonical unit for calculation.
+- Geometry, image coordinates, physical measurements, scale, and perspective transformations must identify their coordinate space and version.
+- Rounding and tolerance rules must be defined for dimensions used in production-sensitive contexts.
 
 ---
 
-## 3.3 Physical Space Model
+## 10. Development Governance（开发治理）
 
-PIOS separates physical reality from design representation.
+All implementation must follow:
 
-Physical model:
+1. Accepted architecture documents;
+2. Accepted Business Dictionary（业务词典）;
+3. Accepted ADR decisions;
+4. Approved API and event contracts;
+5. Task-specific acceptance criteria and test requirements.
 
-Workspace
-    ↓
-Project
-    ↓
-Location
-    ↓
-Carrier
+When implementation conflicts with an Accepted rule, stop implementation and resolve the design decision first.
 
-Where:
-
-Location represents a real physical area.
-
-Examples:
-
-- Lobby
-- Meeting Room
-- Corridor
-- Reception Area
-
-Carrier represents a physical implementation target.
-
-Examples:
-
-- Background Wall
-- Logo Wall
-- Display Cabinet
-- Signage Area
+Do not ask Codex to generate the entire system in one task. Every task must be small, testable, reviewable, and reversible.
 
 ---
 
-## 3.4 Design Representation Model
+## 11. Document Lifecycle（文档生命周期）
 
-Design representation is independent from physical structure.
+Architecture document status follows:
 
-Design model:
+```text
+Draft（草稿） → Review（审核） → Accepted（已接受） → Deprecated / Archived（废弃 / 归档）
+```
 
-Carrier
-    ↓
-Canvas
-    ↓
-Region
-    ↓
-Element
+Acceptance of this V1.1 document will supersede Architecture Baseline V1.0.0 without erasing its Git history. The acceptance commit or ADR must state that V1.1 consolidates the duplicated V1.0 content, preserves its mandatory principles, and clarifies missing architecture sections.
 
-This separation allows:
-
-- multiple design versions;
-- redesign without changing survey history;
-- comparison between proposals;
-- knowledge reuse.
+本 V1.1 文档通过后，将替代 Architecture Baseline V1.0.0，但不得删除其 Git 历史。接受记录应注明：V1.1 用于合并 V1.0 中意外重复的内容、保留全部强制原则并补齐缺失的架构章节。
 
 ---
 
-## 3.5 Survey Domain
+## 12. Review Checklist（审核清单）
 
-Survey represents the process of collecting reality.
+Acceptance checklist:
 
-Survey captures:
-
-- Photos
-- Measurements
-- Constraints
-- Customer requirements
-- Existing conditions
-- Missing information
-
-Survey data becomes the foundation of design decisions.
-
-Survey does not directly modify design.
-
----
-
-## 3.6 Package Domain
-
-Package represents a controlled handoff boundary.
-
-A Package combines:
-
-- Survey information;
-- Customer materials;
-- Scope;
-- Decisions;
-- Requirements;
-- Constraints.
-
-A Package Version can be frozen.
-
-Frozen Package Version becomes the official input for downstream work.
-
----
-
-## 3.7 Design Domain
-
-Design consumes a Frozen Package Version.
-
-Design activities must reference:
-
-- specific Package Version;
-- specific customer content version;
-- approved requirements.
-
-Design output creates new versions rather than overwriting history.
-
----
-
-## 3.8 Domain Principles
-
-The following principles are mandatory:
-
-1. Business concepts are modeled explicitly.
-2. Historical records are never overwritten.
-3. Current truth and historical truth are separated.
-4. Physical reality and design representation are separated.
-5. AI suggestions never replace business decisions.
-6. Frozen versions are immutable.
-7. Cross-domain changes must be traceable.
+- [x] Product positioning and MVP boundary are correct;
+- [x] Project and subordinate Order boundaries are correct;
+- [x] Customer Workspace is the long-term customer and isolation boundary;
+- [x] Space Dual Tree Model is correct;
+- [x] Package freeze lifecycle and immutability are correct;
+- [x] AI allowed and prohibited actions are correct;
+- [x] Visualization pipeline protects geometry, text, logos, layout, and provenance;
+- [x] Digital Asset identity, classes, versions, derivation, access, and retention are correct;
+- [x] Approval, correction, supersede, revoke, and invalidation rules are correct;
+- [x] Reliable jobs and weak-network Survey rules are correct;
+- [x] Security, observability, backup, recovery, and data-evolution principles are acceptable;
+- [x] Technical baseline is acceptable for Phase 0 and Phase 1;
+- [x] All seven mandatory Domain Principles are preserved;
+- [x] No rule silently expands the MVP into quotation, factory, installation, or public SaaS work.
