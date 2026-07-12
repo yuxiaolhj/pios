@@ -32,9 +32,9 @@ export class S3StorageService {
 
   async registerAssetVersion(input: {
     assetId: string;
-    workspaceId: string;
-    actorId: string;
-    assetClass: string;
+    workspaceId?: string;
+    actorId?: string;
+    assetClass?: string;
     storageKey: string;
     mimeType: string;
     byteSize?: number;
@@ -55,10 +55,11 @@ export class S3StorageService {
       status: 'registered',
     };
     if (persistenceMode() === 'postgres') {
+      if (!input.workspaceId || !input.actorId) throw new Error('IDENTITY_CONTEXT_REQUIRED');
       return this.assets.registerVersion({
         ...result,
         workspaceId: input.workspaceId,
-        assetClass: input.assetClass,
+        assetClass: input.assetClass ?? 'site_photo',
         actorId: input.actorId,
         mimeType: remote.ContentType,
       });
