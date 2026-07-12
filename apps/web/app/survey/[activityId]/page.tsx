@@ -12,6 +12,7 @@ export default function VisitPage({ params }: { params: { activityId: string } }
   const [assetId, setAssetId] = useState('');
   const [photo, setPhoto] = useState<File | null>(null);
   const [message, setMessage] = useState('');
+  const [visitId, setVisitId] = useState('');
 
   async function recordVisit(event: FormEvent) {
     event.preventDefault();
@@ -22,13 +23,14 @@ export default function VisitPage({ params }: { params: { activityId: string } }
       body: JSON.stringify({ recorderId, occurredAt: new Date(occurredAt).toISOString(), notes }),
     });
     const payload = await response.json();
+    if (response.ok) setVisitId(payload.id);
     setMessage(response.ok ? '到访记录已保存：' + payload.id : (payload?.message ?? '保存失败'));
   }
 
   async function uploadPhoto(event: FormEvent) {
     event.preventDefault();
-    if (!photo || !assetId || !workspaceId) {
-      setMessage('请填写 Workspace ID、Asset ID 并选择照片');
+    if (!photo || !assetId || !workspaceId || !visitId) {
+      setMessage('请先保存 Visit，并填写 Workspace ID、Asset ID 后选择照片');
       return;
     }
     setMessage('正在获取上传地址…');
@@ -50,7 +52,7 @@ export default function VisitPage({ params }: { params: { activityId: string } }
     const registered = await fetch(apiBase + '/storage/assets/' + assetId + '/versions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
-      body: JSON.stringify({ storageKey: intentPayload.key, mimeType: photo.type, byteSize: photo.size, assetClass: 'site_photo' }),
+      body: JSON.stringify({ visitId, storageKey: intentPayload.key, mimeType: photo.type, byteSize: photo.size, assetClass: 'site_photo' }),
     });
     const registeredPayload = await registered.json();
     setMessage(registered.ok ? '照片已登记为 Asset Version：' + registeredPayload.assetVersionId : (registeredPayload?.message ?? '照片登记失败'));
