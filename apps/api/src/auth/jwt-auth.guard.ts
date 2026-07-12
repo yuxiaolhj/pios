@@ -10,6 +10,7 @@ import { persistenceMode } from '../survey-freeze/persistence.config';
 export interface AuthClaims extends JWTPayload {
   sub: string;
   workspaces?: string[];
+  permissions?: string[];
 }
 
 @Injectable()
