@@ -22,6 +22,11 @@ export class SurveyFreezeController {
     return this.service.createPackageVersion({ packageId, ...body });
   }
 
+  @Post('packages/:packageId/versions/amend')
+  createAmendedVersion(@Param('packageId') packageId: string, @Body() body: { manifestHash: string; sourceSnapshot: Record<string, unknown> }) {
+    return this.service.createPackageVersion({ packageId, manifestHash: body.manifestHash, sourceSnapshot: body.sourceSnapshot });
+  }
+
   @Post('package-versions/validate')
   validate(@Body() body: { sourceSnapshot: Record<string, unknown> }) {
     return validatePackageSnapshot(body.sourceSnapshot);
