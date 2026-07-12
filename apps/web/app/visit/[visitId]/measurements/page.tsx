@@ -1,0 +1,47 @@
+'use client';
+
+import { FormEvent, useState } from 'react';
+
+const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
+
+export default function MeasurementPage({ params }: { params: { visitId: string } }) {
+  const [targetRef, setTargetRef] = useState('');
+  const [value, setValue] = useState('');
+  const [unit, setUnit] = useState('mm');
+  const [method, setMethod] = useState('tape_measure');
+  const [confidence, setConfidence] = useState('observed');
+  const [message, setMessage] = useState('');
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    const response = await fetch(apiBase + '/visits/' + params.visitId + '/measurements', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({ targetRef, value: Number(value), unit, method, confidence }),
+    });
+    const payload = await response.json();
+    setMessage(response.ok ? '尺寸记录已保存：' + payload.id : (payload?.message ?? '保存失败'));
+  }
+
+  return (
+    <main style={{ maxWidth: 720, margin: '40px auto', fontFamily: 'sans-serif' }}>
+      <h1>Measurement（尺寸记录）</h1>
+      <p>Visit：{params.visitId}</p>
+      <form onSubmit={save} style={{ display: 'grid', gap: 12 }}>
+        <label>Target Ref（测量目标）<input required value={targetRef} onChange={(event) => setTargetRef(event.target.value)} /></label>
+        <label>Value（数值）<input required type="number" step="0.01" value={value} onChange={(event) => setValue(event.target.value)} /></label>
+        <label>Unit（单位）<input required value={unit} onChange={(event) => setUnit(event.target.value)} /></label>
+        <label>Method（方法）<input required value={method} onChange={(event) => setMethod(event.target.value)} /></label>
+        <label>Confidence（置信度）
+          <select value={confidence} onChange={(event) => setConfidence(event.target.value)}>
+            <option value="observed">Observed（现场测得）</option>
+            <option value="estimated">Estimated（估算）</option>
+            <option value="customer_provided">Customer Provided（客户提供）</option>
+          </select>
+        </label>
+        <button type="submit">保存尺寸</button>
+      </form>
+      <p role="status">{message}</p>
+    </main>
+  );
+}
