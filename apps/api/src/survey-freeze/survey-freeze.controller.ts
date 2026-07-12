@@ -1,0 +1,37 @@
+import { Body, Controller, Param, Post } from '@nestjs/common';
+import { SurveyFreezeService } from './survey-freeze.service';
+
+@Controller()
+export class SurveyFreezeController {
+  constructor(private readonly service: SurveyFreezeService) {}
+
+  @Post('projects/:projectId/survey-activities')
+  createActivity(@Param('projectId') projectId: string, @Body() body: { purpose: string; ownerId: string }) {
+    return this.service.createActivity({ projectId, purpose: body.purpose, ownerId: body.ownerId });
+  }
+
+  @Post('survey-activities/:activityId/visits')
+  recordVisit(@Param('activityId') activityId: string, @Body() body: { recorderId: string; occurredAt: string; notes?: string }) {
+    return this.service.recordVisit({ surveyActivityId: activityId, ...body });
+  }
+
+  @Post('packages/:packageId/versions')
+  createPackageVersion(@Param('packageId') packageId: string, @Body() body: { manifestHash: string; sourceSnapshot?: Record<string, unknown> }) {
+    return this.service.createPackageVersion({ packageId, ...body });
+  }
+
+  @Post('package-versions/:versionId/submit')
+  submit(@Param('versionId') versionId: string) {
+    return this.service.submitPackageVersion(versionId);
+  }
+
+  @Post('package-versions/:versionId/approve')
+  approve(@Param('versionId') versionId: string) {
+    return this.service.approvePackageVersion(versionId);
+  }
+
+  @Post('package-versions/:versionId/freeze')
+  freeze(@Param('versionId') versionId: string, @Body() body: { actorId: string; reason: string }) {
+    return this.service.freezePackageVersion(versionId, body);
+  }
+}
