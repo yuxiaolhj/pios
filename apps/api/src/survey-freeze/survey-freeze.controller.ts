@@ -1,7 +1,9 @@
-import { Body, Controller, Param, Post } from '@nestjs/common';
+import { Body, Controller, Param, Post, Req } from '@nestjs/common';
 import { resolveException } from './package-amendment';
 import { validatePackageSnapshot } from './package-validation';
 import { SurveyFreezeService } from './survey-freeze.service';
+
+type AuthenticatedRequest = { auth?: { sub?: string } };
 
 @Controller()
 export class SurveyFreezeController {
@@ -33,8 +35,9 @@ export class SurveyFreezeController {
   }
 
   @Post('package-versions/amend-preview')
-  amendPreview(@Body() body: { sourceSnapshot: Record<string, unknown>; exceptionIndex: number; actorId: string; reason: string }) {
-    return resolveException(body.sourceSnapshot, body.exceptionIndex, { actorId: body.actorId, reason: body.reason });
+  amendPreview(@Req() request: AuthenticatedRequest, @Body() body: { sourceSnapshot: Record<string, unknown>; exceptionIndex: number; reason: string }) {
+    if (!request.auth?.sub) throw new Error('IDENTITY_CONTEXT_REQUIRED');
+    return resolveException(body.sourceSnapshot, body.exceptionIndex, { actorId: request.auth.sub, reason: body.reason });
   }
 
   @Post('package-versions/:versionId/submit')
