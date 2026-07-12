@@ -4,13 +4,15 @@ import { AppModule } from './app.module';
 import { IdempotencyKeyGuard } from './survey-freeze/idempotency-key.guard';
 import { IdempotencyInterceptor } from './survey-freeze/idempotency.interceptor';
 import { PostgresIdempotencyStore } from './survey-freeze/postgres-idempotency.store';
+import { assertPostgresConfiguration, persistenceMode } from './survey-freeze/persistence.config';
 
 async function bootstrap() {
+  assertPostgresConfiguration();
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api/v1');
   app.useGlobalGuards(new IdempotencyKeyGuard());
 
-  if (process.env.PIOS_PERSISTENCE === 'postgres') {
+  if (persistenceMode() === 'postgres') {
     app.useGlobalInterceptors(
       new IdempotencyInterceptor(new PostgresIdempotencyStore()),
     );
