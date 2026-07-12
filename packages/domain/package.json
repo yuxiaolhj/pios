@@ -1,0 +1,14 @@
+{
+  "name": "@pios/domain",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc",
+    "lint": "echo 'Domain lint pending'",
+    "test": "echo 'Domain tests pending'",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
