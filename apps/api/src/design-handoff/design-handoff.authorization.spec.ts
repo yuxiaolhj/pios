@@ -1,0 +1,51 @@
+import { DesignHandoffController } from './design-handoff.controller';
+
+describe('DesignHandoffController authorization boundary', () => {
+  const body = {
+    sourceVersionIds: ['frozen-version-1'],
+    intendedDesignerId: 'designer-1',
+    scope: 'wall-signage',
+  };
+
+  afterEach(() => {
+    delete process.env.PIOS_PERSISTENCE;
+  });
+
+  it('keeps memory mode permissive for local development', () => {
+    process.env.PIOS_PERSISTENCE = 'memory';
+    const store = { createPackage: jest.fn().mockReturnValue({ id: 'pkg-1' }) };
+    const controller = new DesignHandoffController(store as never);
+
+    expect(
+      controller.createPackage('project-1', undefined, {}, body),
+    ).toEqual({ id: 'pkg-1' });
+    expect(store.createPackage).toHaveBeenCalled();
+  });
+
+  it('rejects postgres writes without JWT identity context', () => {
+    process.env.PIOS_PERSISTENCE = 'postgres';
+    const store = { createPackage: jest.fn() };
+    const controller = new DesignHandoffController(store as never);
+
+    expect(() =>
+      controller.createPackage('project-1', 'workspace-1', {}, body),
+    ).toThrow('IDENTITY_CONTEXT_REQUIRED');
+    expect(store.createPackage).not.toHaveBeenCalled();
+  });
+
+  it('rejects a workspace outside JWT memberships', () => {
+    process.env.PIOS_PERSISTENCE = 'postgres';
+    const store = { createPackage: jest.fn() };
+    const controller = new DesignHandoffController(store as never);
+
+    expect(() =>
+      controller.createPackage(
+        'project-1',
+        'workspace-2',
+        { auth: { sub: 'actor-1', workspaces: ['workspace-1'] } },
+        body,
+      ),
+    ).toThrow('WORKSPACE_ACCESS_DENIED');
+    expect(store.createPackage).not.toHaveBeenCalled();
+  });
+});
