@@ -23,7 +23,6 @@ export class S3StorageService {
     if (!this.bucket) throw new Error('S3_BUCKET_REQUIRED');
     if (!input.mimeType.startsWith('image/')) throw new Error('UNSUPPORTED_ASSET_TYPE');
     if (input.byteSize && input.byteSize > 50 * 1024 * 1024) throw new Error('ASSET_TOO_LARGE');
-
     const key = input.workspaceId + '/site-assets/' + randomUUID();
     const command = new PutObjectCommand({ Bucket: this.bucket, Key: key, ContentType: input.mimeType });
     const uploadUrl = await getSignedUrl(this.client, command, { expiresIn: 600 });
@@ -32,6 +31,7 @@ export class S3StorageService {
 
   async registerAssetVersion(input: {
     assetId: string;
+    visitId?: string;
     workspaceId?: string;
     actorId?: string;
     assetClass?: string;
@@ -48,6 +48,7 @@ export class S3StorageService {
     const result = {
       assetId: input.assetId,
       assetVersionId: randomUUID(),
+      visitId: input.visitId,
       storageKey: input.storageKey,
       mimeType: remote.ContentType,
       byteSize: remote.ContentLength,
@@ -55,14 +56,16 @@ export class S3StorageService {
       status: 'registered',
     };
     if (persistenceMode() === 'postgres') {
-      if (!input.workspaceId || !input.actorId) throw new Error('IDENTITY_CONTEXT_REQUIRED');
-      return this.assets.registerVersion({
+      if (!input.workspaceId || !input.actorId || !input.visitId) throw new Error('IDENTITY_AND_VISIT_CONTEXT_REQUIRED');
+      const persisted = await this.assets.registerVersion({
         ...result,
         workspaceId: input.workspaceId,
         assetClass: input.assetClass ?? 'site_photo',
         actorId: input.actorId,
         mimeType: remote.ContentType,
       });
+      await this.assets.attachToVisit(input.visitId, persisted.id);
+      return persisted;
     }
     return result;
   }
