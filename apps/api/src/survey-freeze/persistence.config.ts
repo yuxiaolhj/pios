@@ -5,7 +5,10 @@ export function persistenceMode(): PersistenceMode {
 }
 
 export function assertPostgresConfiguration() {
-  if (persistenceMode() === 'postgres' && !process.env.DATABASE_URL) {
-    throw new Error('DATABASE_URL is required when PIOS_PERSISTENCE=postgres');
+  if (persistenceMode() !== 'postgres') return;
+  const required = ['DATABASE_URL', 'AUTH_JWKS_URL', 'AUTH_ISSUER', 'AUTH_AUDIENCE'];
+  const missing = required.filter((name) => !process.env[name]);
+  if (missing.length) {
+    throw new Error(`Postgres mode requires: ${missing.join(', ')}`);
   }
 }
