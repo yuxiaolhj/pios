@@ -1,0 +1,11 @@
+{
+  "name": "@pios/database",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "migration:check": "node scripts/check-migrations.mjs",
+    "lint": "echo 'Database lint pending'",
+    "test": "echo 'Database tests pending'",
+    "typecheck": "echo 'Database typecheck pending'"
+  }
+}
