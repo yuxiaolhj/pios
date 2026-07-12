@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { FreezeRecord, PackageVersion, SurveyActivity, Visit } from './survey-freeze.types';
 import { SurveyFreezePort } from './survey-freeze.port';
+import { validatePackageSnapshot } from './package-validation';
 
 @Injectable()
 export class SurveyFreezeRepository implements SurveyFreezePort {
@@ -36,9 +37,8 @@ export class SurveyFreezeRepository implements SurveyFreezePort {
   approvePackageVersion(id: string): PackageVersion {
     const version = this.requireVersion(id);
     if (version.status !== 'review') throw new Error('INVALID_PACKAGE_VERSION_STATE');
-    const snapshot = version.sourceSnapshot as { manifestItems?: unknown[]; exceptions?: Array<{ severity?: string }> };
-    if (!snapshot.manifestItems?.length) throw new Error('MANIFEST_ITEMS_REQUIRED');
-    if ((snapshot.exceptions ?? []).some((exception) => exception.severity === 'blocking')) throw new Error('BLOCKING_EXCEPTION_UNRESOLVED');
+    const validation = validatePackageSnapshot(version.sourceSnapshot);
+    if (!validation.valid) throw new Error(validation.findings[0].code);
     version.status = 'approved';
     return version;
   }
