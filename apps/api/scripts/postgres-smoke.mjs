@@ -21,6 +21,10 @@ try {
     'package_versions',
     'freezes',
     'idempotency_keys',
+    'digital_assets',
+    'asset_versions',
+    'visit_assets',
+    'visit_measurements',
   ];
 
   const result = await client.query(
