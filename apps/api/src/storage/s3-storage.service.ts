@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { randomUUID } from 'node:crypto';
 
@@ -28,5 +28,32 @@ export class S3StorageService {
     });
     const uploadUrl = await getSignedUrl(this.client, command, { expiresIn: 600 });
     return { key, uploadUrl, expiresIn: 600, mimeType: input.mimeType };
+  }
+
+  async registerAssetVersion(input: {
+    assetId: string;
+    storageKey: string;
+    mimeType: string;
+    byteSize?: number;
+    contentHash?: string;
+  }) {
+    if (!this.bucket) throw new Error('S3_BUCKET_REQUIRED');
+    const remote = await this.client.send(new HeadObjectCommand({
+      Bucket: this.bucket,
+      Key: input.storageKey,
+    }));
+    if (!remote.ContentType?.startsWith('image/')) throw new Error('UNSUPPORTED_ASSET_TYPE');
+    if (input.byteSize !== undefined && remote.ContentLength !== input.byteSize) {
+      throw new Error('ASSET_SIZE_MISMATCH');
+    }
+    return {
+      assetId: input.assetId,
+      assetVersionId: randomUUID(),
+      storageKey: input.storageKey,
+      mimeType: remote.ContentType,
+      byteSize: remote.ContentLength,
+      contentHash: input.contentHash,
+      status: 'registered',
+    };
   }
 }
