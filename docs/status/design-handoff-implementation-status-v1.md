@@ -39,6 +39,7 @@
 - TASK-109：API Jest TypeScript Configuration（API Jest TypeScript 测试配置修复）。
 - TASK-110：Design Handoff SQL Assertion Fix（设计交接 SQL 断言修复）。
 - TASK-111：CI #393 Storage and SQL Test Fixes（CI #393 存储与 SQL 测试修复）。
+- TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -66,5 +67,5 @@
 ## Current Tasks（当前任务）
 
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
-- TASK-082–TASK-111：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
+- TASK-082–TASK-112：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
 - 下一阶段：重新运行 CI；CI 通过后进入 PostgreSQL Provider wiring 与 conformance fixtures。
