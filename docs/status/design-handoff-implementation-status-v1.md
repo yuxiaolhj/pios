@@ -27,7 +27,8 @@
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
 - TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）。
-- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复，等待重新运行验证）。
+- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）。
+- TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型问题已定位，待源码确认）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -45,8 +46,7 @@
 
 ## Pending（待完成）
 
-- TASK-100 修复后需要重新运行 CI；当前仍不能标记为通过。
-- 核对 `outbox-sync.ts` 回调类型错误。
+- 需要修复 `outbox-sync.ts` 回调类型并重新运行 CI；当前仍不能标记为通过。
 - Actions 启用/权限状态无法由当前连接器直接读取，需要仓库管理员在 GitHub 页面确认。
 - 完成真实 PostgreSQL Provider wiring，使受保护模块在所有配置与集成闸门通过后才可启动。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
@@ -71,5 +71,6 @@
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）— Completed。
 - TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）— Completed。
 - TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）— Completed。
-- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）— Completed，等待新的 Workflow Run。
-- 下一阶段：重新运行 CI，确认 API typecheck 通过后继续处理 outbox-sync 错误，不改变 memory 默认。
+- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）— Completed。
+- TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型）— Pending。
+- 下一阶段：取得 `outbox-sync.ts` 源码后完成最后两个类型错误，不改变 memory 默认。
