@@ -1,5 +1,9 @@
 import { Test } from '@nestjs/testing';
 import {
+  DESIGN_HANDOFF_ASYNC_APPLICATION_PORT,
+  PostgresDesignHandoffApplicationAdapter,
+} from './postgres-design-handoff-application.adapter';
+import {
   DESIGN_HANDOFF_POSTGRES_GATE,
   PostgresDesignHandoffModule,
 } from './postgres-design-handoff.module';
@@ -24,7 +28,7 @@ describe('PostgresDesignHandoffModule gate', () => {
     );
   });
 
-  it('fails fast before repository construction when postgres wiring is not ready', async () => {
+  it('assembles the isolated postgres provider graph when configuration is complete', async () => {
     process.env.PIOS_PERSISTENCE = 'postgres';
     process.env.PIOS_DESIGN_HANDOFF_PROVIDER = 'postgres';
     process.env.DATABASE_URL = 'postgres://example';
@@ -32,12 +36,28 @@ describe('PostgresDesignHandoffModule gate', () => {
     process.env.AUTH_ISSUER = 'https://example.test/';
     process.env.AUTH_AUDIENCE = 'pios';
 
-    await expect(
-      Test.createTestingModule({ imports: [PostgresDesignHandoffModule] }).compile(),
-    ).rejects.toThrow('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
+    const moduleRef = await Test.createTestingModule({
+      imports: [PostgresDesignHandoffModule],
+    }).compile();
+
+    expect(moduleRef.get(DESIGN_HANDOFF_POSTGRES_GATE)).toBe('postgres');
+    expect(
+      moduleRef.get(DESIGN_HANDOFF_ASYNC_APPLICATION_PORT),
+    ).toBeInstanceOf(PostgresDesignHandoffApplicationAdapter);
+
+    await moduleRef.close();
   });
 
-  it('exposes a named gate token for future provider conformance tests', () => {
+  it('fails fast when required postgres configuration is incomplete', async () => {
+    process.env.PIOS_PERSISTENCE = 'postgres';
+    process.env.PIOS_DESIGN_HANDOFF_PROVIDER = 'postgres';
+
+    await expect(
+      Test.createTestingModule({ imports: [PostgresDesignHandoffModule] }).compile(),
+    ).rejects.toThrow('Postgres mode requires:');
+  });
+
+  it('exposes a named gate token for provider conformance tests', () => {
     expect(DESIGN_HANDOFF_POSTGRES_GATE).toBeDefined();
   });
 });
