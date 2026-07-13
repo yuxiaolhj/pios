@@ -5,9 +5,13 @@ import { DesignHandoffPort } from './design-handoff.port';
 
 @Injectable()
 export class PostgresDesignHandoffRepository implements DesignHandoffPort, OnModuleDestroy {
+  private closed = false;
+
   constructor(private readonly pool = new Pool({ connectionString: process.env.DATABASE_URL })) {}
 
   async onModuleDestroy() {
+    if (this.closed) return;
+    this.closed = true;
     await this.pool.end();
   }
 
