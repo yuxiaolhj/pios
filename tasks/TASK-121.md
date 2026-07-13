@@ -1,6 +1,6 @@
 # TASK-121：Design Handoff Controller Authorization Seam and E2E Gates（Design Handoff 控制器授权接缝与端到端闸门）
 
-**Status（状态）：** Implemented，待 CI 核验（已实现，待 CI 核验）  
+**Status（状态）：** Completed（CI 已通过）  
 **Date（日期）：** 2026-07-13  
 **Related（关联）：** TASK-118、TASK-119、TASK-120
 
