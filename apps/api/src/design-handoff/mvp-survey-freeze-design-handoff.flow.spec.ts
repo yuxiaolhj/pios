@@ -4,42 +4,30 @@ import { DesignHandoffStore } from './design-handoff.store';
 import { MemoryDesignHandoffApplicationAdapter } from './memory-design-handoff-application.adapter';
 
 describe('MVP survey freeze to design handoff flow', () => {
-  afterEach(() => {
-    delete process.env.PIOS_PERSISTENCE;
-  });
+  afterEach(() => { delete process.env.PIOS_PERSISTENCE; });
 
-  it('carries the exact frozen source versions into the design package and brief', () => {
+  it('carries the exact frozen source versions into the design package and brief', async () => {
     process.env.PIOS_PERSISTENCE = 'memory';
     const store = new DesignHandoffStore();
-    const service = new DesignHandoffService(
-      new MemoryDesignHandoffApplicationAdapter(store),
-    );
+    const service = new DesignHandoffService(new MemoryDesignHandoffApplicationAdapter(store));
     const controller = new DesignHandoffController(service);
     const sourceVersionIds = ['survey-package-v3-frozen'];
 
-    const designPackage = controller.createPackage(
-      'project-1',
-      undefined,
-      {},
-      {
-        sourceVersionIds,
-        intendedDesignerId: 'designer-1',
-        scope: 'wall-signage',
-        protectedContent: { customerText: 'verbatim' },
-      },
-    );
+    const designPackage = await controller.createPackage('project-1', undefined, {}, {
+      sourceVersionIds,
+      intendedDesignerId: 'designer-1',
+      scope: 'wall-signage',
+      protectedContent: { customerText: 'verbatim' },
+    });
+    expect(designPackage).toBeTruthy();
+    if (!designPackage) return;
 
-    const brief = controller.createBrief(
-      designPackage.id,
-      undefined,
-      {},
-      {
-        sourceVersionIds,
-        originalContent: { customerText: 'verbatim' },
-        derivedSummary: 'Prepare a design handoff from the frozen survey package.',
-        openQuestions: ['Confirm installation access window'],
-      },
-    );
+    const brief = await controller.createBrief(designPackage.id, undefined, {}, {
+      sourceVersionIds,
+      originalContent: { customerText: 'verbatim' },
+      derivedSummary: 'Prepare a design handoff from the frozen survey package.',
+      openQuestions: ['Confirm installation access window'],
+    });
 
     expect(designPackage.sourceVersionIds).toEqual(sourceVersionIds);
     expect(brief.sourceVersionIds).toEqual(sourceVersionIds);
