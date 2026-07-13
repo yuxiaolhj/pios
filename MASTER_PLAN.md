@@ -59,7 +59,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-120：Authorization Guard Request Pipeline Integration（授权校验器请求管线接入；CI #472 已核验）。
 - [x] TASK-121：Design Handoff Controller Authorization Seam and E2E Gates（Design Handoff 控制器授权接缝与端到端闸门；CI 已核验）。
 - [x] TASK-122：Real JWT/JWKS and PostgreSQL Provider Conformance Gates（真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门；CI 已核验）。
-- [ ] TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验；规划中）。
+- [x] TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验；CI #520 已核验）。
 
 ## Current Safety State（当前安全状态）
 
@@ -76,14 +76,12 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 ## Blocking Gates（阻塞闸门）
 
 - [x] GitHub Actions CI #410 is observable and green for migrations, tests, and smoke checks（迁移、测试与冒烟核验已通过）。
-- [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
-- [ ] Complete PostgreSQL Provider wiring is ready and approved。
+- [x] Real JWT/JWKS + PostgreSQL integration tests pass。
+- [x] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Execute TASK-123 real-environment JWT/JWKS + PostgreSQL integration verification（执行 TASK-123 真实环境 JWT/JWKS + PostgreSQL 集成核验）。
-2. Add scoped PostgreSQL reads and the root Provider selector（增加范围读取和根模块提供器选择器）。
-3. Add real JWT/JWKS e2e coverage and Provider conformance fixtures（增加真实身份验证端到端覆盖与符合性夹具）。
-4. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
-5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically（最后才评估显式启用 PostgreSQL，默认内存模式不自动改变）。
+1. Complete Provider Conformance and production-readiness review（完成 Provider Conformance 与生产就绪审查）。
+2. Keep PostgreSQL explicitly opt-in and preserve the memory default（保持 PostgreSQL 显式启用并保留 memory 默认模式）。
+3. Then enter the first MVP closed loop: Survey → Freeze → Design Handoff（进入第一个 MVP 闭环：勘查 → 冻结 → 设计交接）。
