@@ -36,7 +36,8 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - [x] TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
 - [x] TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）。
-- [x] TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复，等待重新运行验证）。
+- [x] TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复，outbox 尚待处理）。
+- [ ] TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型）。
 
 ## Current Safety State（当前安全状态）
 
@@ -52,15 +53,15 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 ## Blocking Gates（阻塞闸门）
 
 - [ ] A new GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
+- [ ] Outbox Sync typecheck is fixed。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
-- [ ] Repository Actions enablement or connector visibility is confirmed。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Manually rerun CI after TASK-100.
-2. Fix any remaining `outbox-sync` typecheck error.
+1. Obtain the exact `outbox-sync.ts` source/signature and fix the callback type.
+2. Re-run CI and resolve any remaining failures.
 3. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
 4. Add real JWT/JWKS e2e coverage.
 5. Re-run PostgreSQL isolation and constraint smoke tests.
