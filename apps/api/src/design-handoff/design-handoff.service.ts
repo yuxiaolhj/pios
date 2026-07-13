@@ -12,7 +12,10 @@ type StorePackageInput = Parameters<DesignHandoffStore['createPackage']>[0];
 type StoreBriefInput = Parameters<DesignHandoffStore['createBrief']>[1];
 
 export type MaybePromise<T> = T | Promise<T>;
-export type DesignHandoffPackageResult = DesignPackageRecord | DesignPackage;
+export type DesignHandoffPackageResult =
+  | DesignPackageRecord
+  | DesignPackage
+  | null;
 export type DesignHandoffBriefResult = DesignBriefRecord | DesignBrief;
 
 export type DesignHandoffPackageApplicationInput = StorePackageInput & {
