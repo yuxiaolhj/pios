@@ -54,7 +54,8 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-115：Isolated PostgreSQL Provider Wiring（隔离式 PostgreSQL 提供器接线；CI #420 已核验）。
 - [x] TASK-116：Unified Async Design Handoff Application Boundary（统一异步设计交接应用端口；CI #437 已核验）。
 - [x] TASK-117：Root Provider Selector and Scoped Reads（根模块 Provider 选择器与范围读取整合；CI #448 已核验）。
-- [ ] TASK-118：Real JWT/JWKS and PostgreSQL Integration Gates（真实 JWT/JWKS 与 PostgreSQL 集成闸门；规划中）。
+- [x] TASK-118：Real JWT/JWKS and PostgreSQL Integration Gates（真实 JWT/JWKS 与 PostgreSQL 集成闸门；CI #455 已核验）。
+- [ ] TASK-119：Authorization Context Integration and PostgreSQL Scope Conformance（授权上下文接入与 PostgreSQL 范围符合性；规划中）。
 
 ## Current Safety State（当前安全状态）
 
@@ -77,7 +78,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Implement TASK-118 real JWT/JWKS and PostgreSQL integration gates（实现 TASK-118 真实 JWT/JWKS 与 PostgreSQL 集成闸门）。
+1. Implement TASK-119 authorization context integration and PostgreSQL scope conformance（实现 TASK-119 授权上下文接入与 PostgreSQL 范围符合性）。
 2. Add scoped PostgreSQL reads and the root Provider selector（增加范围读取和根模块提供器选择器）。
 3. Add real JWT/JWKS e2e coverage and Provider conformance fixtures（增加真实身份验证端到端覆盖与符合性夹具）。
 4. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
