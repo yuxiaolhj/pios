@@ -1,12 +1,20 @@
 # TASK-119：Authorization Context Integration and PostgreSQL Scope Conformance（授权上下文接入与 PostgreSQL 范围符合性）
 
-**Status（状态）：** Planned（规划中）  
+**Status（状态）：** Implemented，待 CI 核验（已实现，待 CI 核验）  
 **Date（日期）：** 2026-07-13  
 **Related（关联）：** TASK-092、TASK-094、TASK-118
 
 ## Objective（目标）
 
 把已验证的 JWT actor context 接入 Design Handoff（设计交接）请求边界，并用 PostgreSQL repository contract（仓储契约）验证 Workspace/Project scope（范围）始终由服务端约束。
+
+## Implemented slice（已实现切片）
+
+- 新增 Authorization Context Guard（授权上下文校验器）。
+- 强制 JWT sub、Workspace membership 与 Project membership 检查。
+- 返回服务端 actorId，忽略客户端同名字段。
+- 增加越权、缺失身份和客户端 actorId 覆盖防护测试。
+- 当前切片保持控制器路由不变，后续再接入真实请求管线。
 
 ## Scope（范围）
 
