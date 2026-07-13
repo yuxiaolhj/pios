@@ -5,6 +5,7 @@ import {
   DESIGN_HANDOFF_APPLICATION_PORT,
   DesignHandoffService,
 } from './design-handoff.service';
+import { MemoryDesignHandoffApplicationAdapter } from './memory-design-handoff-application.adapter';
 import { DesignHandoffStore } from './design-handoff.store';
 
 export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
@@ -21,9 +22,10 @@ export function resolveDesignHandoffProviderMode(): DesignHandoffProviderMode {
   controllers: [DesignHandoffController],
   providers: [
     DesignHandoffStore,
+    MemoryDesignHandoffApplicationAdapter,
     {
       provide: DESIGN_HANDOFF_APPLICATION_PORT,
-      useExisting: DesignHandoffStore,
+      useExisting: MemoryDesignHandoffApplicationAdapter,
     },
     DesignHandoffService,
     {
