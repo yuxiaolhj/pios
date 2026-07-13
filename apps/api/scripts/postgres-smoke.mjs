@@ -17,22 +17,10 @@ const smokeActorId = '00000000-0000-4000-8000-000000000075';
 
 try {
   const required = [
-    'customer_workspaces',
-    'projects',
-    'locations',
-    'carriers',
-    'survey_activities',
-    'visits',
-    'packages',
-    'package_versions',
-    'freezes',
-    'idempotency_keys',
-    'digital_assets',
-    'asset_versions',
-    'visit_assets',
-    'visit_measurements',
-    'design_packages',
-    'design_briefs',
+    'customer_workspaces', 'projects', 'locations', 'carriers',
+    'survey_activities', 'visits', 'packages', 'package_versions',
+    'freezes', 'idempotency_keys', 'digital_assets', 'asset_versions',
+    'visit_assets', 'visit_measurements', 'design_packages', 'design_briefs',
   ];
 
   const result = await client.query(
@@ -52,14 +40,10 @@ try {
     columns.rows.map((row) => `${row.table_name}.${row.column_name}`),
   );
   for (const column of [
-    'design_packages.workspace_id',
-    'design_packages.project_id',
-    'design_packages.source_version_ids',
-    'design_packages.protected_content',
-    'design_briefs.design_package_id',
-    'design_briefs.original_content',
-    'design_briefs.derived_summary',
-    'design_briefs.ai_generated',
+    'design_packages.workspace_id', 'design_packages.project_id',
+    'design_packages.source_version_ids', 'design_packages.protected_content',
+    'design_briefs.design_package_id', 'design_briefs.original_content',
+    'design_briefs.derived_summary', 'design_briefs.ai_generated',
   ]) {
     if (!actualColumns.has(column)) throw new Error('MISSING_COLUMN:' + column);
   }
@@ -70,28 +54,37 @@ try {
   );
   if (trigger.rowCount !== 1) throw new Error('MISSING_FREEZE_TRIGGER');
 
+  let rejectedEmptySource = false;
+  try {
+    await client.query(
+      'INSERT INTO design_packages (id, workspace_id, project_id, source_version_ids, intended_designer_id, scope, created_by) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7)',
+      [
+        '00000000-0000-4000-8000-000000000079',
+        smokeWorkspaceId,
+        smokeProjectId,
+        '[]',
+        smokeActorId,
+        'invalid-empty-source',
+        smokeActorId,
+      ],
+    );
+  } catch {
+    rejectedEmptySource = true;
+  }
+  if (!rejectedEmptySource) throw new Error('EMPTY_SOURCE_VERSION_ACCEPTED');
+
   await client.query(
     'INSERT INTO design_packages (id, workspace_id, project_id, source_version_ids, intended_designer_id, scope, protected_content, created_by) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7::jsonb, $8)',
     [
-      smokePackageId,
-      smokeWorkspaceId,
-      smokeProjectId,
-      '["frozen-version-1"]',
-      smokeActorId,
-      'smoke-test',
-      '{"protected":true}',
-      smokeActorId,
+      smokePackageId, smokeWorkspaceId, smokeProjectId, '["frozen-version-1"]',
+      smokeActorId, 'smoke-test', '{"protected":true}', smokeActorId,
     ],
   );
   await client.query(
     'INSERT INTO design_briefs (id, design_package_id, source_version_ids, original_content, derived_summary, created_by) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6)',
     [
-      smokeBriefId,
-      smokePackageId,
-      '["frozen-version-1"]',
-      '{"protected":true}',
-      'smoke brief',
-      smokeActorId,
+      smokeBriefId, smokePackageId, '["frozen-version-1"]',
+      '{"protected":true}', 'smoke brief', smokeActorId,
     ],
   );
 
@@ -100,13 +93,9 @@ try {
     await client.query(
       'INSERT INTO design_briefs (id, design_package_id, source_version_ids, original_content, derived_summary, ai_generated, created_by) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6, $7)',
       [
-        '00000000-0000-4000-8000-000000000078',
-        smokePackageId,
-        '["frozen-version-1"]',
-        '{"protected":true}',
-        'invalid smoke brief',
-        false,
-        smokeActorId,
+        '00000000-0000-4000-8000-000000000078', smokePackageId,
+        '["frozen-version-1"]', '{"protected":true}',
+        'invalid smoke brief', false, smokeActorId,
       ],
     );
   } catch {
