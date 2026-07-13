@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import {
   designHandoffProviderMode,
   DesignHandoffProviderMode,
-} from '../survey-freeze/persistence.config';
+} from '../persistence.config';
 import {
   DESIGN_HANDOFF_ASYNC_APPLICATION_PORT,
   PostgresDesignHandoffApplicationAdapter,
