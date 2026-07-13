@@ -31,15 +31,19 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile=false
       - run: pnpm typecheck
-      - name: Validate integration test configuration
+      - name: Validate isolated integration test configuration
         env:
           PIOS_PERSISTENCE: postgres
           PIOS_DESIGN_HANDOFF_PROVIDER: postgres
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          AUTH_JWKS_URL: ${{ secrets.AUTH_JWKS_URL }}
-          AUTH_ISSUER: ${{ secrets.AUTH_ISSUER }}
-          AUTH_AUDIENCE: ${{ secrets.AUTH_AUDIENCE }}
-        run: node apps/api/scripts/validate-integration-env.mjs
+          DATABASE_URL: postgresql://postgres@localhost:5432/postgres
+          AUTH_JWKS_URL: http://127.0.0.1:8787/.well-known/jwks.json
+          AUTH_ISSUER: http://127.0.0.1:8787/
+          AUTH_AUDIENCE: pios-api
+        run: |
+          node apps/api/scripts/ephemeral-jwks-server.mjs > "$RUNNER_TEMP/jwks-server.log" 2>&1 &
+          jwks_pid=$!
+          trap 'kill "$jwks_pid" 2>/dev/null || true' EXIT
+          node apps/api/scripts/validate-integration-env.mjs --check-jwks
       - run: pnpm build
       - run: pnpm --filter @pios/api test -- --runInBand
       - run: pnpm --filter @pios/api test:e2e
