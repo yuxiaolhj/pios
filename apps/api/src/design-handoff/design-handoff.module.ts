@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { designHandoffProviderMode, DesignHandoffProviderMode } from '../survey-freeze/persistence.config';
 import { DesignHandoffController } from './design-handoff.controller';
+import { DesignHandoffService } from './design-handoff.service';
 import { DesignHandoffStore } from './design-handoff.store';
 
 export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
@@ -17,6 +18,7 @@ export function resolveDesignHandoffProviderMode(): DesignHandoffProviderMode {
   controllers: [DesignHandoffController],
   providers: [
     DesignHandoffStore,
+    DesignHandoffService,
     {
       provide: DESIGN_HANDOFF_PROVIDER_MODE,
       useFactory: resolveDesignHandoffProviderMode,
