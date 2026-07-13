@@ -1,11 +1,12 @@
-import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, OnModuleDestroy } from '@nestjs/common';
 import type {
   DesignHandoffApplicationPort,
   DesignHandoffBriefApplicationInput,
   DesignHandoffPackageApplicationInput,
   DesignHandoffPackageLookupInput,
 } from './design-handoff.service';
-import type { DesignHandoffPort } from './design-handoff.port';
+import { DesignHandoffPort } from './design-handoff.port';
+import { PostgresDesignHandoffRepository } from './postgres-design-handoff.repository';
 import type { DesignPackage } from './design-handoff.types';
 
 export const DESIGN_HANDOFF_ASYNC_APPLICATION_PORT = Symbol(
@@ -16,7 +17,10 @@ export const DESIGN_HANDOFF_ASYNC_APPLICATION_PORT = Symbol(
 export class PostgresDesignHandoffApplicationAdapter
   implements DesignHandoffApplicationPort, OnModuleDestroy
 {
-  constructor(private readonly repository: DesignHandoffPort) {}
+  constructor(
+    @Inject(PostgresDesignHandoffRepository)
+    private readonly repository: DesignHandoffPort,
+  ) {}
 
   createPackage(input: DesignHandoffPackageApplicationInput) {
     return this.repository.createPackage(
@@ -59,6 +63,7 @@ export class PostgresDesignHandoffApplicationAdapter
       packageId: packageOrId,
       sourceVersionIds: input.sourceVersionIds,
       originalContent: input.originalContent,
+      derivedSummary: input.originalContent,
       derivedSummary: input.derivedSummary,
       openQuestions: input.openQuestions ?? [],
       actorId: input.actorId,
