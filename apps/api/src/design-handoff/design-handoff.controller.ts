@@ -36,7 +36,8 @@ export class DesignHandoffController {
       openQuestions?: string[];
     },
   ) {
-    this.assertPostgresIdentity(request, workspaceId);
+    const designPackage = this.store.getPackage(packageId);
+    this.assertPostgresIdentity(request, workspaceId, designPackage.projectId);
     return this.store.createBrief(packageId, body);
   }
 
