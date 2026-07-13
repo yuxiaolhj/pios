@@ -9,6 +9,12 @@ if (!process.env.DATABASE_URL) {
 const client = new Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 
+const smokePackageId = '00000000-0000-4000-8000-000000000071';
+const smokeBriefId = '00000000-0000-4000-8000-000000000072';
+const smokeWorkspaceId = '00000000-0000-4000-8000-000000000073';
+const smokeProjectId = '00000000-0000-4000-8000-000000000074';
+const smokeActorId = '00000000-0000-4000-8000-000000000075';
+
 try {
   const required = [
     'customer_workspaces',
@@ -64,7 +70,52 @@ try {
   );
   if (trigger.rowCount !== 1) throw new Error('MISSING_FREEZE_TRIGGER');
 
+  await client.query(
+    'INSERT INTO design_packages (id, workspace_id, project_id, source_version_ids, intended_designer_id, scope, protected_content, created_by) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7::jsonb, $8)',
+    [
+      smokePackageId,
+      smokeWorkspaceId,
+      smokeProjectId,
+      '["frozen-version-1"]',
+      smokeActorId,
+      'smoke-test',
+      '{"protected":true}',
+      smokeActorId,
+    ],
+  );
+  await client.query(
+    'INSERT INTO design_briefs (id, design_package_id, source_version_ids, original_content, derived_summary, created_by) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6)',
+    [
+      smokeBriefId,
+      smokePackageId,
+      '["frozen-version-1"]',
+      '{"protected":true}',
+      'smoke brief',
+      smokeActorId,
+    ],
+  );
+
+  const visible = await client.query(
+    'SELECT count(*)::int AS count FROM design_packages WHERE id = $1 AND workspace_id = $2 AND project_id = $3',
+    [smokePackageId, smokeWorkspaceId, smokeProjectId],
+  );
+  if (visible.rows[0].count !== 1) throw new Error('SCOPED_PACKAGE_NOT_VISIBLE');
+
+  const wrongWorkspace = await client.query(
+    'SELECT count(*)::int AS count FROM design_packages WHERE id = $1 AND workspace_id = $2 AND project_id = $3',
+    [smokePackageId, '00000000-0000-4000-8000-000000000076', smokeProjectId],
+  );
+  if (wrongWorkspace.rows[0].count !== 0) throw new Error('CROSS_WORKSPACE_DATA_VISIBLE');
+
+  const wrongProject = await client.query(
+    'SELECT count(*)::int AS count FROM design_briefs b INNER JOIN design_packages p ON p.id = b.design_package_id WHERE b.id = $1 AND p.workspace_id = $2 AND p.project_id = $3',
+    [smokeBriefId, smokeWorkspaceId, '00000000-0000-4000-8000-000000000077'],
+  );
+  if (wrongProject.rows[0].count !== 0) throw new Error('CROSS_PROJECT_DATA_VISIBLE');
+
   console.log('PostgreSQL smoke test passed');
 } finally {
+  await client.query('DELETE FROM design_briefs WHERE id = $1', [smokeBriefId]);
+  await client.query('DELETE FROM design_packages WHERE id = $1', [smokePackageId]);
   await client.end();
 }
