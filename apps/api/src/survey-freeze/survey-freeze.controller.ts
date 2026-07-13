@@ -9,7 +9,7 @@ type AuthenticatedRequest = { auth?: { sub?: string } };
 export class SurveyFreezeController {
   constructor(private readonly service: SurveyFreezeService) {}
   @Post('projects/:projectId/survey-activities')
-  createActivity(@Param('projectId') projectId: string, @Body() body: { purpose: string; ownerId: string }, @Req() request: AuthenticatedRequest) {
+  createActivity(@Param('projectId') projectId: string, @Body() body: { purpose: string; ownerId: string }, @Req() request: AuthenticatedRequest = {}) {
     return this.service.createActivity({ projectId, purpose: body.purpose, ownerId: body.ownerId, actorId: this.postgresActor(request) });
   }
   @Post('survey-activities/:activityId/visits')
