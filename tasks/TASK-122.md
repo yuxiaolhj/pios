@@ -1,6 +1,6 @@
 # TASK-122：Real JWT/JWKS and PostgreSQL Provider Conformance Gates（真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门）
 
-**Status（状态）：** Implemented，待 CI 核验（已实现，待 CI 核验）  
+**Status（状态）：** Completed（CI 已通过）  
 **Date（日期）：** 2026-07-13  
 **Related（关联）：** TASK-118、TASK-117、TASK-121
 
