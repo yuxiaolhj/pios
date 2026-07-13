@@ -50,6 +50,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-111：CI #393 Storage and SQL Test Fixes（CI #393 存储与 SQL 测试修复）。
 - [x] TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 - [x] TASK-113：Survey Freeze E2E Valid Snapshot（勘查冻结端到端有效快照修复）。
+- [x] TASK-114：CI #410 Green Verification（CI #410 绿色核验）。
 
 ## Current Safety State（当前安全状态）
 
@@ -65,15 +66,14 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Blocking Gates（阻塞闸门）
 
-- [ ] A new GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
+- [x] GitHub Actions CI #410 is observable and green for migrations, tests, and smoke checks（迁移、测试与冒烟核验已通过）。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Re-run the real GitHub Actions CI and resolve any remaining failures。
-2. Complete the gated PostgreSQL Provider wiring and conformance fixtures。
-3. Add real JWT/JWKS e2e coverage。
-4. Re-run PostgreSQL isolation and constraint smoke tests。
-5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically。
+1. Complete the gated PostgreSQL Provider wiring and conformance fixtures（完成受闸门保护的 PostgreSQL 接线与符合性夹具）。
+2. Add real JWT/JWKS e2e coverage（增加真实身份验证端到端覆盖）。
+3. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
+4. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically（最后才评估显式启用 PostgreSQL，默认内存模式不自动改变）。
