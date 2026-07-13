@@ -64,4 +64,27 @@ describe('DesignHandoffController authorization boundary', () => {
     ).toThrow('PROJECT_ACCESS_DENIED');
     expect(store.createPackage).not.toHaveBeenCalled();
   });
+
+  it('authorizes a brief using the package project scope', () => {
+    process.env.PIOS_PERSISTENCE = 'postgres';
+    const store = {
+      getPackage: jest.fn().mockReturnValue({ id: 'pkg-1', projectId: 'project-1' }),
+      createBrief: jest.fn().mockReturnValue({ id: 'brief-1' }),
+    };
+    const controller = new DesignHandoffController(store as never);
+
+    expect(
+      controller.createBrief(
+        'pkg-1',
+        'workspace-1',
+        { auth: { sub: 'actor-1', workspaces: ['workspace-1'], projects: ['project-1'] } },
+        {
+          sourceVersionIds: ['frozen-version-1'],
+          originalContent: { protected: true },
+          derivedSummary: 'summary',
+        },
+      ),
+    ).toEqual({ id: 'brief-1' });
+    expect(store.createBrief).toHaveBeenCalledWith('pkg-1', expect.any(Object));
+  });
 });
