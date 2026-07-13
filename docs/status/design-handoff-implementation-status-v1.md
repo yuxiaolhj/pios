@@ -1,0 +1,37 @@
+# Design Handoff Implementation Status V1（设计交接实现状态 V1）
+
+**Project（项目）：** PIOS  
+**Date（日期）：** 2026-07-13  
+**Authority（依据）：** Architecture Baseline V1.1 Accepted（架构基线 V1.1，已接受）与 Product Bible V1 Accepted（产品圣经 V1，已接受）
+
+## Completed（已完成）
+
+- Design Handoff Contract V1（设计交接契约 V1）与 TASK-059。
+- Design Handoff API（设计交接 API）与项目级 Web workspace（工作区）页面。
+- `0004_design_handoff.sql` PostgreSQL migration（数据库迁移）。
+- `DesignPackage` / `DesignBrief` types（类型）、`DesignHandoffPort`（仓储端口）和 PostgreSQL adapter（数据库适配器）。
+- JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
+- Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
+- 授权单元测试、Repository contract tests（仓储契约测试）。
+- CI migration coverage（CI 迁移覆盖）和 PostgreSQL schema/isolation smoke tests（结构/隔离冒烟测试）。
+
+## Safety Boundaries（安全边界）
+
+- `PIOS_PERSISTENCE=memory` 仍是默认 Provider（默认提供器）。
+- 不接受客户端提供的 `actorId`；生产写入必须来自 JWT `sub`。
+- 未通过 Workspace/Project authorization（工作空间/项目授权）的读取不会开放。
+- 受保护客户内容不能被 AI 改写。
+- Frozen Package Version（冻结资料包版本）保持不可变；修改必须创建新版本。
+
+## Pending（待完成）
+
+- CI workflow run 尚未返回与最新提交关联的结果，不能宣称 CI 已通过。
+- 将授权后的 service 接入 PostgreSQL Provider wiring（提供器接线）。
+- 让 Design Brief 查询在真实 repository 中继承 Package 的 Project scope。
+- 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
+- 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
+
+## Current Tasks（当前任务）
+
+- TASK-074：CI Run Verification（CI 运行核验）— Pending。
+- 下一阶段：真实授权链与 Provider Conformance，不改变 memory 默认。
