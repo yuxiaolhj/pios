@@ -32,6 +32,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 - [x] TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
 - [x] TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
+- [x] TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 
 ## Current Safety State（当前安全状态）
 
@@ -50,11 +51,13 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
+- [ ] Repository Actions enablement or connector visibility is confirmed。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Make the CI workflow trigger observable and verify its result.
-2. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
-3. Add real JWT/JWKS e2e coverage.
-4. Re-run PostgreSQL isolation and constraint smoke tests.
-5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
+1. Confirm repository Actions enablement or connector visibility.
+2. Verify a real CI workflow run and fix any failures.
+3. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
+4. Add real JWT/JWKS e2e coverage.
+5. Re-run PostgreSQL isolation and constraint smoke tests.
+6. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
