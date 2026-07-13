@@ -35,6 +35,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 - [x] TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - [x] TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
+- [x] TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复，等待重新运行验证）。
 
 ## Current Safety State（当前安全状态）
 
@@ -49,7 +50,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Blocking Gates（阻塞闸门）
 
-- [ ] A GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
+- [ ] A new GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
@@ -57,8 +58,8 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Repository administrator confirms Actions enablement, permissions, or visibility using the runbook.
-2. Verify a real CI workflow run and fix any failures.
+1. Manually rerun CI after TASK-099.
+2. Fix the next concrete CI failure, if any.
 3. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
 4. Add real JWT/JWKS e2e coverage.
 5. Re-run PostgreSQL isolation and constraint smoke tests.
