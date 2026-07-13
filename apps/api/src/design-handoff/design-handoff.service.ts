@@ -1,5 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import type { DesignHandoffStore } from './design-handoff.store';
+
+export const DESIGN_HANDOFF_APPLICATION_PORT = Symbol('DESIGN_HANDOFF_APPLICATION_PORT');
 
 export interface DesignHandoffApplicationPort {
   createPackage: DesignHandoffStore['createPackage'];
@@ -9,7 +11,10 @@ export interface DesignHandoffApplicationPort {
 
 @Injectable()
 export class DesignHandoffService {
-  constructor(private readonly repository: DesignHandoffApplicationPort) {}
+  constructor(
+    @Inject(DESIGN_HANDOFF_APPLICATION_PORT)
+    private readonly repository: DesignHandoffApplicationPort,
+  ) {}
 
   createPackage(input: Parameters<DesignHandoffStore['createPackage']>[0]) {
     return this.repository.createPackage(input);
