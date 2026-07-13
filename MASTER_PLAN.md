@@ -48,6 +48,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-109：API Jest TypeScript Configuration（API Jest TypeScript 测试配置）。
 - [x] TASK-110：Design Handoff SQL Assertion Fix（设计交接 SQL 断言修复）。
 - [x] TASK-111：CI #393 Storage and SQL Test Fixes（CI #393 存储与 SQL 测试修复）。
+- [x] TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 
 ## Current Safety State（当前安全状态）
 
