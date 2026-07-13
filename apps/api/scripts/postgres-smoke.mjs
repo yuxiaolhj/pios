@@ -25,6 +25,8 @@ try {
     'asset_versions',
     'visit_assets',
     'visit_measurements',
+    'design_packages',
+    'design_briefs',
   ];
 
   const result = await client.query(
@@ -34,6 +36,26 @@ try {
   const actual = new Set(result.rows.map((row) => row.table_name));
   for (const table of required) {
     if (!actual.has(table)) throw new Error('MISSING_TABLE:' + table);
+  }
+
+  const columns = await client.query(
+    'SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = $1 AND table_name = ANY($2::text[])',
+    ['public', ['design_packages', 'design_briefs']],
+  );
+  const actualColumns = new Set(
+    columns.rows.map((row) => `${row.table_name}.${row.column_name}`),
+  );
+  for (const column of [
+    'design_packages.workspace_id',
+    'design_packages.project_id',
+    'design_packages.source_version_ids',
+    'design_packages.protected_content',
+    'design_briefs.design_package_id',
+    'design_briefs.original_content',
+    'design_briefs.derived_summary',
+    'design_briefs.ai_generated',
+  ]) {
+    if (!actualColumns.has(column)) throw new Error('MISSING_COLUMN:' + column);
   }
 
   const trigger = await client.query(
