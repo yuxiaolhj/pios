@@ -41,6 +41,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-102：Measurement Offline Sync Callback（尺寸页面离线同步回调类型）。
 - [x] TASK-103：Next.js Async Route Params（Next.js 异步路由参数类型）。
 - [x] TASK-104：Next.js Manifest Route Params（Next.js Manifest 异步路由参数类型）。
+- [x] TASK-105：Next.js Package Version Route Params（Next.js 资料包版本异步路由参数类型）。
 
 ## Current Safety State（当前安全状态）
 
