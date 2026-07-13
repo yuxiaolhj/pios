@@ -20,4 +20,14 @@ export interface DesignHandoffPort {
     openQuestions?: string[];
     actorId: string;
   }): Promise<DesignBrief>;
+  getPackage(input: {
+    workspaceId: string;
+    projectId: string;
+    packageId: string;
+  }): Promise<DesignPackage | null>;
+  listBriefs(input: {
+    workspaceId: string;
+    projectId: string;
+    packageId: string;
+  }): Promise<DesignBrief[]>;
 }
