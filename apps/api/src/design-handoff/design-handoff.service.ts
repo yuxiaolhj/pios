@@ -63,7 +63,9 @@ export class DesignHandoffService {
   getPackage(input: string): ReturnType<DesignHandoffStore['getPackage']>;
   getPackage(input: DesignHandoffPackageLookupInput): MaybePromise<ReturnType<DesignHandoffStore['getPackage']>>;
   getPackage(input: DesignHandoffPackageLookup) {
-    return this.repository.getPackage(input);
+    return typeof input === 'string'
+      ? this.repository.getPackage(input)
+      : this.repository.getPackage(input);
   }
 
   createBrief(
