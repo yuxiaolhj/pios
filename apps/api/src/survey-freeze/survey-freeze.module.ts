@@ -3,7 +3,7 @@ import { SurveyFreezeController } from './survey-freeze.controller';
 import { SurveyFreezeRepository } from './survey-freeze.repository';
 import { SurveyFreezeService } from './survey-freeze.service';
 import { SURVEY_FREEZE_PORT } from './survey-freeze.port';
-import { persistenceMode } from './persistence.config';
+import { persistenceMode } from '../persistence.config';
 
 @Module({
   controllers: [SurveyFreezeController],
