@@ -1,7 +1,7 @@
 import {
   designHandoffProviderMode,
   persistenceMode,
-} from '../survey-freeze/persistence.config';
+} from '../persistence.config';
 
 describe('Design Handoff provider mode', () => {
   afterEach(() => {
