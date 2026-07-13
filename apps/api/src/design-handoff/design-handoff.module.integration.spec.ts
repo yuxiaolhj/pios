@@ -8,6 +8,7 @@ import {
   DesignHandoffService,
 } from './design-handoff.service';
 import { DesignHandoffController } from './design-handoff.controller';
+import { MemoryDesignHandoffApplicationAdapter } from './memory-design-handoff-application.adapter';
 
 describe('DesignHandoffModule assembly', () => {
   afterEach(() => {
@@ -15,7 +16,7 @@ describe('DesignHandoffModule assembly', () => {
     delete process.env.PIOS_DESIGN_HANDOFF_PROVIDER;
   });
 
-  it('assembles the memory provider graph', async () => {
+  it('assembles the memory provider graph through the application adapter', async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [DesignHandoffModule],
     }).compile();
@@ -26,7 +27,9 @@ describe('DesignHandoffModule assembly', () => {
     expect(moduleRef.get(DesignHandoffService)).toBeInstanceOf(
       DesignHandoffService,
     );
-    expect(moduleRef.get(DESIGN_HANDOFF_APPLICATION_PORT)).toBeDefined();
+    expect(
+      moduleRef.get(DESIGN_HANDOFF_APPLICATION_PORT),
+    ).toBeInstanceOf(MemoryDesignHandoffApplicationAdapter);
     expect(moduleRef.get(DESIGN_HANDOFF_PROVIDER_MODE)).toBe('memory');
 
     await moduleRef.close();
