@@ -1,9 +1,4 @@
 import { Module } from '@nestjs/common';
-import {
-  assertPostgresConfiguration,
-  designHandoffProviderMode,
-  DesignHandoffProviderMode,
-} from '../persistence.config';
 import { DesignHandoffController } from './design-handoff.controller';
 import {
   DESIGN_HANDOFF_APPLICATION_PORT,
@@ -14,9 +9,11 @@ import { DesignHandoffStore } from './design-handoff.store';
 import { selectDesignHandoffProvider } from './design-handoff-provider.selector';
 import {
   PostgresDesignHandoffApplicationAdapter,
-  PostgresDesignHandoffApplicationAdapter,
 } from './postgres-design-handoff-application.adapter';
 import { PostgresDesignHandoffRepository } from './postgres-design-handoff.repository';
+import {
+  DesignHandoffProviderMode,
+} from '../persistence.config';
 
 export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
 
@@ -30,9 +27,7 @@ export function resolveDesignHandoffProviderMode(): DesignHandoffProviderMode {
     DesignHandoffStore,
     {
       provide: DESIGN_HANDOFF_APPLICATION_PORT,
-      useFactory: (
-        store: DesignHandoffStore,
-      ) => {
+      useFactory: (store: DesignHandoffStore) => {
         const selection = selectDesignHandoffProvider();
         if (selection.postgresEnabled) {
           return new PostgresDesignHandoffApplicationAdapter(
