@@ -20,6 +20,7 @@
 - TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
 - TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
 - TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
+- TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -37,7 +38,7 @@
 ## Pending（待完成）
 
 - CI workflow run 尚未返回与最新提交关联的结果，不能宣称 CI 已通过。
-- 将应用服务接入异步 `DesignHandoffPort`，完成 PostgreSQL Provider wiring（提供器接线）。
+- 将异步适配器注册到 Provider Gate，完成 PostgreSQL Provider wiring（提供器接线）。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
 
@@ -53,4 +54,5 @@
 - TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）— Completed。
 - TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）— Completed。
 - TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）— Completed。
-- 下一阶段：完成异步 `DesignHandoffPort` 接线与真实 JWT/JWKS + PostgreSQL 端到端授权核验，不改变 memory 默认。
+- TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）— Completed。
+- 下一阶段：将异步适配器注册到显式 Provider Gate，并完成真实 JWT/JWKS + PostgreSQL 端到端授权核验，不改变 memory 默认。
