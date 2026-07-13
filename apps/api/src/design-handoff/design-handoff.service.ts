@@ -3,10 +3,27 @@ import type { DesignHandoffStore } from './design-handoff.store';
 
 export const DESIGN_HANDOFF_APPLICATION_PORT = Symbol('DESIGN_HANDOFF_APPLICATION_PORT');
 
+type StorePackageInput = Parameters<DesignHandoffStore['createPackage']>[0];
+type StoreBriefInput = Parameters<DesignHandoffStore['createBrief']>[1];
+
+export type DesignHandoffPackageApplicationInput = StorePackageInput & {
+  workspaceId?: string;
+  actorId?: string;
+};
+
+export type DesignHandoffBriefApplicationInput = StoreBriefInput & {
+  workspaceId?: string;
+  projectId?: string;
+  actorId?: string;
+};
+
 export interface DesignHandoffApplicationPort {
-  createPackage: DesignHandoffStore['createPackage'];
-  getPackage: DesignHandoffStore['getPackage'];
-  createBrief: DesignHandoffStore['createBrief'];
+  createPackage(input: DesignHandoffPackageApplicationInput): ReturnType<DesignHandoffStore['createPackage']>;
+  getPackage(packageId: string): ReturnType<DesignHandoffStore['getPackage']>;
+  createBrief(
+    packageId: string,
+    input: DesignHandoffBriefApplicationInput,
+  ): ReturnType<DesignHandoffStore['createBrief']>;
 }
 
 @Injectable()
@@ -16,7 +33,7 @@ export class DesignHandoffService {
     private readonly repository: DesignHandoffApplicationPort,
   ) {}
 
-  createPackage(input: Parameters<DesignHandoffStore['createPackage']>[0]) {
+  createPackage(input: DesignHandoffPackageApplicationInput) {
     return this.repository.createPackage(input);
   }
 
@@ -26,7 +43,7 @@ export class DesignHandoffService {
 
   createBrief(
     packageId: string,
-    input: Parameters<DesignHandoffStore['createBrief']>[1],
+    input: DesignHandoffBriefApplicationInput,
   ) {
     return this.repository.createBrief(packageId, input);
   }
