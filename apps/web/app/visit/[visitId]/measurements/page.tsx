@@ -5,6 +5,7 @@ import { enqueue } from '../../../../lib/offline-queue';
 import { installOfflineSyncListener } from '../../../../lib/offline-sync';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
+type OfflineSyncResult = { id: string; status: 'synced' | 'failed' };
 
 export default function MeasurementPage({ params }: { params: { visitId: string } }) {
   const [targetRef, setTargetRef] = useState('');
@@ -14,11 +15,9 @@ export default function MeasurementPage({ params }: { params: { visitId: string 
   const [confidence, setConfidence] = useState('observed');
   const [message, setMessage] = useState('');
 
-  useEffect(() => installOfflineSyncListener((promise) => {
-    void promise.then((results) => {
-      const failed = results.filter((result) => result.status === 'failed').length;
-      setMessage(failed ? '联网同步部分失败，请稍后重试。' : '离线记录已同步。');
-    });
+  useEffect(() => installOfflineSyncListener((results: OfflineSyncResult[]) => {
+    const failed = results.filter((result: OfflineSyncResult) => result.status === 'failed').length;
+    setMessage(failed ? '联网同步部分失败，请稍后重试。' : '离线记录已同步。');
   }), []);
 
   async function save(event: FormEvent) {
