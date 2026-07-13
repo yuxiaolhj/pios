@@ -71,4 +71,5 @@
 - TASK-074：CI Run Verification（CI 运行核验）— Completed（CI #410）。
 - TASK-082–TASK-114：Design Handoff 与 CI 修复链路 — Completed。
 - TASK-115：隔离式 PostgreSQL Provider 接线 — Completed（CI #420）。
-- 下一阶段：统一异步应用端口、范围读取、根模块 Provider 选择器与真实 JWT/JWKS 集成测试。
+- TASK-116：统一异步设计交接应用端口 — Implemented，待 CI 核验。
+- 下一阶段：核验 TASK-116，随后整合范围读取与根模块 Provider 选择器。
