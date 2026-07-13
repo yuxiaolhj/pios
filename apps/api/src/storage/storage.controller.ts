@@ -21,7 +21,7 @@ export class StorageController {
     @Headers('x-workspace-id') workspaceId: string,
     @Param('assetId') assetId: string,
     @Body() body: {
-      visitId: string;
+      visitId?: string;
       storageKey: string;
       mimeType: string;
       byteSize?: number;
