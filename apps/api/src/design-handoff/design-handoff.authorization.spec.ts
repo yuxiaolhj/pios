@@ -48,4 +48,20 @@ describe('DesignHandoffController authorization boundary', () => {
     ).toThrow('WORKSPACE_ACCESS_DENIED');
     expect(store.createPackage).not.toHaveBeenCalled();
   });
+
+  it('rejects a project outside JWT project scope', () => {
+    process.env.PIOS_PERSISTENCE = 'postgres';
+    const store = { createPackage: jest.fn() };
+    const controller = new DesignHandoffController(store as never);
+
+    expect(() =>
+      controller.createPackage(
+        'project-2',
+        'workspace-1',
+        { auth: { sub: 'actor-1', workspaces: ['workspace-1'], projects: ['project-1'] } },
+        body,
+      ),
+    ).toThrow('PROJECT_ACCESS_DENIED');
+    expect(store.createPackage).not.toHaveBeenCalled();
+  });
 });
