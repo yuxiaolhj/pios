@@ -41,6 +41,7 @@
 - TASK-111：CI #393 Storage and SQL Test Fixes（CI #393 存储与 SQL 测试修复）。
 - TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 - TASK-113：Survey Freeze E2E Valid Snapshot（勘查冻结端到端有效快照修复）。
+- TASK-114：CI #410 Green Verification（CI #410 绿色核验）— Completed。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -59,7 +60,6 @@
 
 ## Pending（待完成）
 
-- 重新运行真实 GitHub Actions CI，并根据结果修复后续失败。
 - Actions 启用/权限状态无法由当前连接器直接读取，需要仓库管理员在 GitHub 页面确认。
 - 完成真实 PostgreSQL Provider wiring，使受保护模块在所有配置与集成闸门通过后才可启动。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
@@ -67,6 +67,6 @@
 
 ## Current Tasks（当前任务）
 
-- TASK-074：CI Run Verification（CI 运行核验）— Pending。
-- TASK-082–TASK-113：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
-- 下一阶段：重新运行 CI；CI 通过后进入 PostgreSQL Provider wiring 与 conformance fixtures。
+- TASK-074：CI Run Verification（CI 运行核验）— Completed（CI #410）。
+- TASK-082–TASK-114：Design Handoff 与 CI 修复链路 — Completed。
+- 下一阶段：PostgreSQL Provider wiring（提供器接线）、conformance fixtures（符合性夹具）与真实 JWT/JWKS 集成测试。
