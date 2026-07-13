@@ -77,4 +77,4 @@
 - TASK-119：授权上下文接入与 PostgreSQL 范围符合性测试 — Completed（CI 已通过）。
 - TASK-120：授权校验器请求管线接入 — Completed（CI #472）。
 - TASK-121：Design Handoff 控制器授权接缝与端到端闸门 — Completed（CI 已通过）。
-- TASK-122：真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门 — 规划中。
+- TASK-122：真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门 — 已实现，待 CI 核验。
