@@ -95,6 +95,25 @@ try {
     ],
   );
 
+  let rejectedFalseAiFlag = false;
+  try {
+    await client.query(
+      'INSERT INTO design_briefs (id, design_package_id, source_version_ids, original_content, derived_summary, ai_generated, created_by) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6, $7)',
+      [
+        '00000000-0000-4000-8000-000000000078',
+        smokePackageId,
+        '["frozen-version-1"]',
+        '{"protected":true}',
+        'invalid smoke brief',
+        false,
+        smokeActorId,
+      ],
+    );
+  } catch {
+    rejectedFalseAiFlag = true;
+  }
+  if (!rejectedFalseAiFlag) throw new Error('AI_GENERATED_FALSE_ACCEPTED');
+
   const visible = await client.query(
     'SELECT count(*)::int AS count FROM design_packages WHERE id = $1 AND workspace_id = $2 AND project_id = $3',
     [smokePackageId, smokeWorkspaceId, smokeProjectId],
@@ -115,7 +134,7 @@ try {
 
   console.log('PostgreSQL smoke test passed');
 } finally {
-  await client.query('DELETE FROM design_briefs WHERE id = $1', [smokeBriefId]);
+  await client.query('DELETE FROM design_briefs WHERE design_package_id = $1', [smokePackageId]);
   await client.query('DELETE FROM design_packages WHERE id = $1', [smokePackageId]);
   await client.end();
 }
