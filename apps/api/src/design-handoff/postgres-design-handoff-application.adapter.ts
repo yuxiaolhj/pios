@@ -63,7 +63,6 @@ export class PostgresDesignHandoffApplicationAdapter
       packageId: packageOrId,
       sourceVersionIds: input.sourceVersionIds,
       originalContent: input.originalContent,
-      derivedSummary: input.originalContent,
       derivedSummary: input.derivedSummary,
       openQuestions: input.openQuestions ?? [],
       actorId: input.actorId,
