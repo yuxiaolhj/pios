@@ -24,6 +24,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-082：Design Handoff Contract V1 文档对齐。
 - [x] TASK-083–084：DesignHandoffService 应用服务边界与委托测试。
 - [x] TASK-085–086：应用端口解耦与显式 Nest 注入。
+- [x] TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试。
 
 ## Current Safety State（当前安全状态）
 
