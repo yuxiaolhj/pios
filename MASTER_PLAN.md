@@ -42,6 +42,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-103：Next.js Async Route Params（Next.js 异步路由参数类型）。
 - [x] TASK-104：Next.js Manifest Route Params（Next.js Manifest 异步路由参数类型）。
 - [x] TASK-105：Next.js Package Version Route Params（Next.js 资料包版本异步路由参数类型）。
+- [x] TASK-106：Next.js Project Design Package Route Params（Next.js 项目设计包异步路由参数类型）。
 
 ## Current Safety State（当前安全状态）
 
