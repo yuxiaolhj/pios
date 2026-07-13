@@ -6,6 +6,8 @@ export const DESIGN_HANDOFF_APPLICATION_PORT = Symbol('DESIGN_HANDOFF_APPLICATIO
 type StorePackageInput = Parameters<DesignHandoffStore['createPackage']>[0];
 type StoreBriefInput = Parameters<DesignHandoffStore['createBrief']>[1];
 
+export type MaybePromise<T> = T | Promise<T>;
+
 export type DesignHandoffPackageApplicationInput = StorePackageInput & {
   workspaceId?: string;
   actorId?: string;
@@ -21,17 +23,23 @@ export type DesignHandoffBriefApplicationInput = Omit<
   actorId?: string;
 };
 
+export type DesignHandoffPackageLookupInput = {
+  packageId: string;
+  workspaceId?: string;
+  projectId?: string;
+};
+
 export interface DesignHandoffApplicationPort {
   createPackage(
     input: DesignHandoffPackageApplicationInput,
-  ): ReturnType<DesignHandoffStore['createPackage']>;
+  ): MaybePromise<ReturnType<DesignHandoffStore['createPackage']>>;
   getPackage(
-    packageId: string,
-  ): ReturnType<DesignHandoffStore['getPackage']>;
+    input: DesignHandoffPackageLookupInput,
+  ): MaybePromise<ReturnType<DesignHandoffStore['getPackage']>>;
   createBrief(
     packageId: string,
     input: DesignHandoffBriefApplicationInput,
-  ): ReturnType<DesignHandoffStore['createBrief']>;
+  ): MaybePromise<ReturnType<DesignHandoffStore['createBrief']>>;
 }
 
 @Injectable()
@@ -45,8 +53,8 @@ export class DesignHandoffService {
     return this.repository.createPackage(input);
   }
 
-  getPackage(packageId: string) {
-    return this.repository.getPackage(packageId);
+  getPackage(input: DesignHandoffPackageLookupInput) {
+    return this.repository.getPackage(input);
   }
 
   createBrief(
