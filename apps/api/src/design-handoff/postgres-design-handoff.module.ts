@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import {
+  assertPostgresConfiguration,
   designHandoffProviderMode,
   DesignHandoffProviderMode,
 } from '../persistence.config';
@@ -19,7 +20,8 @@ export function resolvePostgresDesignHandoffGate(): DesignHandoffProviderMode {
   if (mode !== 'postgres') {
     throw new Error('DESIGN_HANDOFF_POSTGRES_REQUIRES_POSTGRES_PERSISTENCE');
   }
-  throw new Error('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
+  assertPostgresConfiguration();
+  return mode;
 }
 
 @Module({
