@@ -21,11 +21,11 @@ describe('DesignHandoffService delegation', () => {
       derivedSummary: '空间呈现建议',
     };
 
-    await expect(service.createPackage(packageInput)).resolves.toEqual({ id: 'pkg-1' });
-    await expect(
+    expect(await Promise.resolve(service.createPackage(packageInput))).toEqual({ id: 'pkg-1' });
+    expect(await Promise.resolve(
       service.getPackage({ packageId: 'pkg-1' }),
-    ).resolves.toEqual({ id: 'pkg-1', projectId: 'project-1' });
-    await expect(service.createBrief('pkg-1', briefInput)).resolves.toEqual({ id: 'brief-1' });
+    )).toEqual({ id: 'pkg-1', projectId: 'project-1' });
+    expect(await Promise.resolve(service.createBrief('pkg-1', briefInput))).toEqual({ id: 'brief-1' });
     expect(store.createPackage).toHaveBeenCalledWith(packageInput);
     expect(store.getPackage).toHaveBeenCalledWith({ packageId: 'pkg-1' });
     expect(store.createBrief).toHaveBeenCalledWith('pkg-1', briefInput);
