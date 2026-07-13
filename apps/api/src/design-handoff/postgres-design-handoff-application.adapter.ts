@@ -66,12 +66,9 @@ export class PostgresDesignHandoffApplicationAdapter
 
   getPackage(input: string): never;
   getPackage(
-    input: DesignHandoffPackageLookupInput & {
-      workspaceId: string;
-      projectId: string;
-    },
+    input: DesignHandoffPackageLookupInput,
   ): ReturnType<DesignHandoffPort['getPackage']>;
-  getPackage(input: DesignHandoffPackageLookupInput) {
+  getPackage(input: string | DesignHandoffPackageLookupInput) {
     if (typeof input === 'string') {
       throw new Error('WORKSPACE_CONTEXT_REQUIRED');
     }
