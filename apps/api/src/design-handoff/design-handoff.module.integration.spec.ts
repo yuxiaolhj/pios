@@ -41,6 +41,6 @@ describe('DesignHandoffModule assembly', () => {
 
     await expect(
       Test.createTestingModule({ imports: [DesignHandoffModule] }).compile(),
-    ).rejects.toThrow('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
+    ).rejects.toThrow('Postgres mode requires:');
   });
 });
