@@ -13,17 +13,16 @@
 - `DesignPackage` / `DesignBrief` types（类型）、`DesignHandoffPort`（仓储端口）和 PostgreSQL adapter（数据库适配器）。
 - `DesignHandoffService`（设计交接应用服务）应用层边界。
 - TASK-084：应用服务委托测试。
-- TASK-086：应用端口显式 Nest 注入 token，并以 `useExisting` 绑定 memory Store。
+- TASK-086：应用端口显式 Nest 注入 token。
 - TASK-087：默认 memory 模块组装测试。
 - TASK-088：显式 PostgreSQL 未接线时模块编译阻断测试。
 - TASK-089 / ADR-006：Provider Gate 架构决策记录。
+- TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
+- TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
 - CI migration coverage（CI 迁移覆盖）和 PostgreSQL schema/isolation smoke tests（结构/隔离冒烟测试）。
-- TASK-080：数据库拒绝 `ai_generated=false`。
-- TASK-081：数据库拒绝空 `source_version_ids`。
-- TASK-077/078/079：Provider gate 与客户原始内容保护测试。
 
 ## Safety Boundaries（安全边界）
 
@@ -37,7 +36,7 @@
 ## Pending（待完成）
 
 - CI workflow run 尚未返回与最新提交关联的结果，不能宣称 CI 已通过。
-- 将应用服务接入 `DesignHandoffPort`，完成 PostgreSQL Provider wiring（提供器接线）。
+- 将应用服务接入异步 `DesignHandoffPort`，完成 PostgreSQL Provider wiring（提供器接线）。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
 
@@ -51,4 +50,5 @@
 - TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试 — Completed。
 - TASK-089：Design Handoff Provider Gate ADR（设计交接 Provider 安全门 ADR）— Completed。
 - TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）— Completed。
-- 下一阶段：完成真实 JWT/JWKS + PostgreSQL wiring 与端到端授权核验，不改变 memory 默认。
+- TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）— Completed。
+- 下一阶段：完成异步 `DesignHandoffPort` 接线与真实 JWT/JWKS + PostgreSQL 端到端授权核验，不改变 memory 默认。
