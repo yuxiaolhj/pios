@@ -37,7 +37,10 @@ export function installOfflineSyncListener(
   onComplete?: (results: OfflineSyncResult) => void,
 ) {
   if (typeof window === 'undefined') return () => undefined;
-  const handler = () => { void syncOfflineQueue().then(onComplete); };
+  const handler = async () => {
+    const results = await syncOfflineQueue();
+    onComplete?.(results);
+  };
   window.addEventListener('online', handler);
   return () => window.removeEventListener('online', handler);
 }
