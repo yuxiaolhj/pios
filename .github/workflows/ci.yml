@@ -31,6 +31,16 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile=false
       - run: pnpm typecheck
+      - name: Validate integration test configuration
+        if: ${{ secrets.DATABASE_URL != '' && secrets.AUTH_JWKS_URL != '' && secrets.AUTH_ISSUER != '' && secrets.AUTH_AUDIENCE != '' }}
+        env:
+          PIOS_PERSISTENCE: postgres
+          PIOS_DESIGN_HANDOFF_PROVIDER: postgres
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          AUTH_JWKS_URL: ${{ secrets.AUTH_JWKS_URL }}
+          AUTH_ISSUER: ${{ secrets.AUTH_ISSUER }}
+          AUTH_AUDIENCE: ${{ secrets.AUTH_AUDIENCE }}
+        run: node apps/api/scripts/validate-integration-env.mjs
       - run: pnpm build
       - run: pnpm --filter @pios/api test -- --runInBand
       - run: pnpm --filter @pios/api test:e2e
