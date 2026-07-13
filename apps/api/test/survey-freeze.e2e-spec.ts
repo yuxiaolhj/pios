@@ -42,7 +42,10 @@ describe('Survey to Freeze', () => {
     const version = await request(app.getHttpServer())
       .post('/api/v1/packages/package-1/versions')
       .set({ 'Idempotency-Key': 'e2e-version-0001' })
-      .send({ manifestHash: 'hash-1' })
+      .send({
+        manifestHash: 'hash-1',
+        sourceSnapshot: { manifestItems: [{ id: 'item-1' }], exceptions: [] },
+      })
       .expect(201);
 
     await request(app.getHttpServer())
