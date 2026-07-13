@@ -4,6 +4,7 @@ import {
   DesignHandoffBriefApplicationInput,
   DesignHandoffPackageApplicationInput,
   DesignHandoffPackageLookup,
+  DesignHandoffPackageLookupInput,
 } from './design-handoff.service';
 import { DesignHandoffStore } from './design-handoff.store';
 
@@ -18,6 +19,8 @@ export class MemoryDesignHandoffApplicationAdapter
     return this.store.createPackage(storeInput);
   }
 
+  getPackage(input: string): ReturnType<DesignHandoffStore['getPackage']>;
+  getPackage(input: DesignHandoffPackageLookupInput): ReturnType<DesignHandoffStore['getPackage']>;
   getPackage(input: DesignHandoffPackageLookup) {
     return this.store.getPackage(typeof input === 'string' ? input : input.packageId);
   }
