@@ -22,7 +22,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-075–077：显式 Provider 配置与未接线运行时安全门。
 - [x] TASK-078–081：客户内容保护、AI 标记与冻结来源约束测试。
 - [x] TASK-082：Design Handoff Contract V1 文档对齐。
-- [x] TASK-083：DesignHandoffService 应用服务边界。
+- [x] TASK-083–084：DesignHandoffService 应用服务边界与委托测试。
 
 ## Current Safety State（当前安全状态）
 
