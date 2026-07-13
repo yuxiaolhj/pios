@@ -74,4 +74,5 @@
 - TASK-116：统一异步设计交接应用端口 — Completed（CI #437）。
 - TASK-117：根模块 Provider 选择器与范围读取整合 — Completed（CI #448）。
 - TASK-118：真实 JWT/JWKS 与 PostgreSQL 集成闸门 — Completed（CI #455）。
-- TASK-119：授权上下文接入与 PostgreSQL 范围符合性测试 — 规划中。
+- TASK-119：授权上下文接入与 PostgreSQL 范围符合性测试 — Completed（CI 已通过）。
+- TASK-120：授权校验器请求管线接入 — 规划中。
