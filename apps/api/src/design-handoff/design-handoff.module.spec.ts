@@ -15,7 +15,7 @@ describe('DesignHandoffModule provider gate', () => {
     process.env.PIOS_DESIGN_HANDOFF_PROVIDER = 'postgres';
 
     expect(() => resolveDesignHandoffProviderMode()).toThrow(
-      'DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY',
+      'Postgres mode requires:',
     );
   });
 });
