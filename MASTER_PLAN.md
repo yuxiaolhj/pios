@@ -58,7 +58,8 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-119：Authorization Context Integration and PostgreSQL Scope Conformance（授权上下文接入与 PostgreSQL 范围符合性；CI 已通过）。
 - [x] TASK-120：Authorization Guard Request Pipeline Integration（授权校验器请求管线接入；CI #472 已核验）。
 - [x] TASK-121：Design Handoff Controller Authorization Seam and E2E Gates（Design Handoff 控制器授权接缝与端到端闸门；CI 已核验）。
-- [ ] TASK-122：Real JWT/JWKS and PostgreSQL Provider Conformance Gates（真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门；规划中）。
+- [x] TASK-122：Real JWT/JWKS and PostgreSQL Provider Conformance Gates（真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门；CI 已核验）。
+- [ ] TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验；规划中）。
 
 ## Current Safety State（当前安全状态）
 
@@ -81,7 +82,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Implement TASK-122 real JWT/JWKS and PostgreSQL Provider Conformance gates（实现 TASK-122 真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门）。
+1. Execute TASK-123 real-environment JWT/JWKS + PostgreSQL integration verification（执行 TASK-123 真实环境 JWT/JWKS + PostgreSQL 集成核验）。
 2. Add scoped PostgreSQL reads and the root Provider selector（增加范围读取和根模块提供器选择器）。
 3. Add real JWT/JWKS e2e coverage and Provider conformance fixtures（增加真实身份验证端到端覆盖与符合性夹具）。
 4. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
