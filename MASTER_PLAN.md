@@ -21,7 +21,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-071–073：CI migration coverage、schema/isolation smoke tests。
 - [x] TASK-075–077：显式 Provider 配置与未接线运行时安全门。
 - [x] TASK-078–081：客户内容保护、AI 标记与冻结来源约束测试。
-- [x] TASK-082：Design Handoff Contract V1 文档对齐。
+- [x] TASK-082：Design Handoff Contract V1（设计交接契约 V1）。
 - [x] TASK-083–084：DesignHandoffService 应用服务边界与委托测试。
 - [x] TASK-085–086：应用端口解耦与显式 Nest 注入。
 - [x] TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试。
@@ -31,13 +31,13 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 - [x] TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 - [x] TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
-- [x] TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
-- [x] TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
+- [x] TASK-095：CI Workflow Run Verification（CI 工作流运行核验）。
+- [x] TASK-096：CI Trigger Observability（CI 触发可观测性）。
 - [x] TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - [x] TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
 - [x] TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）。
-- [x] TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复，outbox 尚待处理）。
-- [ ] TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型）。
+- [x] TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）。
+- [x] TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型）。
 
 ## Current Safety State（当前安全状态）
 
@@ -49,20 +49,19 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - API creation does not approve, freeze, or establish effective versions（API 创建不代表批准、冻结或生效）。
 - Memory mode is isolated behind an application adapter（内存模式已隔离在应用适配器之后）。
 - The PostgreSQL adapter module is isolated and not imported by the memory path（PostgreSQL 适配器模块与内存路径隔离）。
+- Offline sync callbacks receive resolved result arrays and preserve idempotent retry semantics（离线同步回调接收解析结果数组并保持幂等重试语义）。
 
 ## Blocking Gates（阻塞闸门）
 
 - [ ] A new GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
-- [ ] Outbox Sync typecheck is fixed。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Obtain the exact `outbox-sync.ts` source/signature and fix the callback type.
-2. Re-run CI and resolve any remaining failures.
-3. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
-4. Add real JWT/JWKS e2e coverage.
-5. Re-run PostgreSQL isolation and constraint smoke tests.
-6. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
+1. Re-run the real GitHub Actions CI and resolve any remaining failures。
+2. Complete the gated PostgreSQL Provider wiring and conformance fixtures。
+3. Add real JWT/JWKS e2e coverage。
+4. Re-run PostgreSQL isolation and constraint smoke tests。
+5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically。
