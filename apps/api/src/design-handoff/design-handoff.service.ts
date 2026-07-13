@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DesignHandoffStore } from './design-handoff.store';
+import type { DesignBrief, DesignPackage } from './design-handoff.types';
+import type {
+  DesignBriefRecord,
+  DesignHandoffStore,
+  DesignPackageRecord,
+} from './design-handoff.store';
 
 export const DESIGN_HANDOFF_APPLICATION_PORT = Symbol('DESIGN_HANDOFF_APPLICATION_PORT');
 
@@ -7,6 +12,11 @@ type StorePackageInput = Parameters<DesignHandoffStore['createPackage']>[0];
 type StoreBriefInput = Parameters<DesignHandoffStore['createBrief']>[1];
 
 export type MaybePromise<T> = T | Promise<T>;
+export type DesignHandoffPackageResult =
+  | DesignPackageRecord
+  | DesignPackage
+  | null;
+export type DesignHandoffBriefResult = DesignBriefRecord | DesignBrief;
 
 export type DesignHandoffPackageApplicationInput = StorePackageInput & {
   workspaceId?: string;
@@ -36,17 +46,17 @@ export type DesignHandoffPackageLookup =
 export interface DesignHandoffApplicationPort {
   createPackage(
     input: DesignHandoffPackageApplicationInput,
-  ): MaybePromise<ReturnType<DesignHandoffStore['createPackage']>>;
+  ): MaybePromise<DesignHandoffPackageResult>;
   getPackage(
     input: string,
-  ): ReturnType<DesignHandoffStore['getPackage']>;
+  ): MaybePromise<DesignHandoffPackageResult>;
   getPackage(
     input: DesignHandoffPackageLookupInput,
-  ): MaybePromise<ReturnType<DesignHandoffStore['getPackage']>>;
+  ): MaybePromise<DesignHandoffPackageResult>;
   createBrief(
     packageId: string,
     input: DesignHandoffBriefApplicationInput,
-  ): MaybePromise<ReturnType<DesignHandoffStore['createBrief']>>;
+  ): MaybePromise<DesignHandoffBriefResult>;
 }
 
 @Injectable()
@@ -60,8 +70,8 @@ export class DesignHandoffService {
     return this.repository.createPackage(input);
   }
 
-  getPackage(input: string): ReturnType<DesignHandoffStore['getPackage']>;
-  getPackage(input: DesignHandoffPackageLookupInput): MaybePromise<ReturnType<DesignHandoffStore['getPackage']>>;
+  getPackage(input: string): MaybePromise<DesignHandoffPackageResult>;
+  getPackage(input: DesignHandoffPackageLookupInput): MaybePromise<DesignHandoffPackageResult>;
   getPackage(input: DesignHandoffPackageLookup) {
     return typeof input === 'string'
       ? this.repository.getPackage(input)

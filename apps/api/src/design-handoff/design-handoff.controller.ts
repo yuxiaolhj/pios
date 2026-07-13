@@ -43,7 +43,44 @@ export class DesignHandoffController {
       openQuestions?: string[];
     },
   ) {
-    const designPackage = this.service.getPackage(packageId);
+    const lookup =
+      persistenceMode() === 'postgres'
+        ? this.service.getPackage({ packageId, workspaceId })
+        : this.service.getPackage(packageId);
+
+    if (lookup instanceof Promise) {
+      return lookup.then((designPackage) =>
+        this.createBriefWithPackage(
+          packageId,
+          workspaceId,
+          request,
+          body,
+          designPackage,
+        ),
+      );
+    }
+    return this.createBriefWithPackage(
+      packageId,
+      workspaceId,
+      request,
+      body,
+      lookup,
+    );
+  }
+
+  private createBriefWithPackage(
+    packageId: string,
+    workspaceId: string | undefined,
+    request: AuthenticatedRequest,
+    body: {
+      sourceVersionIds: string[];
+      originalContent: unknown;
+      derivedSummary: string;
+      openQuestions?: string[];
+    },
+    designPackage: { projectId: string } | null,
+  ) {
+    if (!designPackage) throw new Error('DESIGN_PACKAGE_NOT_FOUND');
     this.assertPostgresIdentity(request, workspaceId, designPackage.projectId);
     const context =
       persistenceMode() === 'postgres'
