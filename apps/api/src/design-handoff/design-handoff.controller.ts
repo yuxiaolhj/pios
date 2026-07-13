@@ -1,5 +1,5 @@
 import { Body, Controller, Headers, Param, Post, Req } from '@nestjs/common';
-import { persistenceMode } from '../survey-freeze/persistence.config';
+import { persistenceMode } from '../persistence.config';
 import { DesignHandoffService } from './design-handoff.service';
 
 type AuthenticatedRequest = {
