@@ -1,10 +1,11 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, use, useState } from 'react';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
-export default function DesignPackagesPage({ params }: { params: { projectId: string } }) {
+export default function DesignPackagesPage({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = use(params);
   const [sourceVersionIds, setSourceVersionIds] = useState('');
   const [designerId, setDesignerId] = useState('');
   const [scope, setScope] = useState('wall-signage');
@@ -17,7 +18,7 @@ export default function DesignPackagesPage({ params }: { params: { projectId: st
   async function createPackage(event: FormEvent) {
     event.preventDefault();
     setStatus('正在创建 Design Package…');
-    const response = await fetch(`${API_BASE}/projects/${params.projectId}/design-packages`, {
+    const response = await fetch(`${API_BASE}/projects/${projectId}/design-packages`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
