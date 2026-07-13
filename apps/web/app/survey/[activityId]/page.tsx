@@ -1,12 +1,13 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, use, useEffect, useState } from 'react';
 import { installOfflinePhotoSyncListener } from '../../../lib/offline-photo-sync';
 import { enqueuePhoto } from '../../../lib/offline-photo-queue';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
-export default function VisitPage({ params }: { params: { activityId: string } }) {
+export default function VisitPage({ params }: { params: Promise<{ activityId: string }> }) {
+  const { activityId } = use(params);
   const [recorderId, setRecorderId] = useState('');
   const [occurredAt, setOccurredAt] = useState(new Date().toISOString().slice(0, 16));
   const [notes, setNotes] = useState('');
@@ -16,12 +17,12 @@ export default function VisitPage({ params }: { params: { activityId: string } }
   const [message, setMessage] = useState('');
   const [visitId, setVisitId] = useState('');
 
-  useEffect(() => installOfflinePhotoSyncListener((promise) => { void promise; }), []);
+  useEffect(() => installOfflinePhotoSyncListener(() => undefined), []);
 
   async function recordVisit(event: FormEvent) {
     event.preventDefault();
     setMessage('正在保存到访记录…');
-    const response = await fetch(apiBase + '/survey-activities/' + params.activityId + '/visits', {
+    const response = await fetch(apiBase + '/survey-activities/' + activityId + '/visits', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({ recorderId, occurredAt: new Date(occurredAt).toISOString(), notes }),
@@ -40,27 +41,27 @@ export default function VisitPage({ params }: { params: { activityId: string } }
     setMessage('正在获取上传地址…');
     try {
       const intent = await fetch(apiBase + '/storage/upload-intents', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
-      body: JSON.stringify({ mimeType: photo.type, byteSize: photo.size }),
-    });
-    const intentPayload = await intent.json();
-    if (!intent.ok) {
-      setMessage(intentPayload?.message ?? '获取上传地址失败');
-      return;
-    }
-    const uploaded = await fetch(intentPayload.uploadUrl, { method: 'PUT', headers: { 'Content-Type': photo.type }, body: photo });
-    if (!uploaded.ok) {
-      setMessage('照片直传失败');
-      return;
-    }
-    const registered = await fetch(apiBase + '/storage/assets/' + assetId + '/versions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
-      body: JSON.stringify({ visitId, storageKey: intentPayload.key, mimeType: photo.type, byteSize: photo.size, assetClass: 'site_photo' }),
-    });
-    const registeredPayload = await registered.json();
-    setMessage(registered.ok ? '照片已登记为 Asset Version：' + registeredPayload.assetVersionId : (registeredPayload?.message ?? '照片登记失败'));
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
+        body: JSON.stringify({ mimeType: photo.type, byteSize: photo.size }),
+      });
+      const intentPayload = await intent.json();
+      if (!intent.ok) {
+        setMessage(intentPayload?.message ?? '获取上传地址失败');
+        return;
+      }
+      const uploaded = await fetch(intentPayload.uploadUrl, { method: 'PUT', headers: { 'Content-Type': photo.type }, body: photo });
+      if (!uploaded.ok) {
+        setMessage('照片直传失败');
+        return;
+      }
+      const registered = await fetch(apiBase + '/storage/assets/' + assetId + '/versions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Workspace-Id': workspaceId, 'Idempotency-Key': crypto.randomUUID() },
+        body: JSON.stringify({ visitId, storageKey: intentPayload.key, mimeType: photo.type, byteSize: photo.size, assetClass: 'site_photo' }),
+      });
+      const registeredPayload = await registered.json();
+      setMessage(registered.ok ? '照片已登记为 Asset Version：' + registeredPayload.assetVersionId : (registeredPayload?.message ?? '照片登记失败'));
     } catch {
       await enqueuePhoto({ visitId, workspaceId, assetId, file: photo });
       setMessage('当前无网络，照片已暂存，联网后可上传。');
@@ -70,7 +71,7 @@ export default function VisitPage({ params }: { params: { activityId: string } }
   return (
     <main style={{ maxWidth: 720, margin: '40px auto', fontFamily: 'sans-serif' }}>
       <h1>Visit（到访记录）</h1>
-      <p>Survey Activity：{params.activityId}</p>
+      <p>Survey Activity：{activityId}</p>
       <form onSubmit={recordVisit} style={{ display: 'grid', gap: 12 }}>
         <label>Recorder ID（记录人）<input required value={recorderId} onChange={(event) => setRecorderId(event.target.value)} /></label>
         <label>Occurred At（到访时间）<input required type="datetime-local" value={occurredAt} onChange={(event) => setOccurredAt(event.target.value)} /></label>
