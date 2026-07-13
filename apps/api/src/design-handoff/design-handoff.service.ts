@@ -29,12 +29,16 @@ export type DesignHandoffPackageLookupInput = {
   projectId?: string;
 };
 
+export type DesignHandoffPackageLookup =
+  | string
+  | DesignHandoffPackageLookupInput;
+
 export interface DesignHandoffApplicationPort {
   createPackage(
     input: DesignHandoffPackageApplicationInput,
   ): MaybePromise<ReturnType<DesignHandoffStore['createPackage']>>;
   getPackage(
-    input: DesignHandoffPackageLookupInput,
+    input: DesignHandoffPackageLookup,
   ): MaybePromise<ReturnType<DesignHandoffStore['getPackage']>>;
   createBrief(
     packageId: string,
@@ -53,7 +57,7 @@ export class DesignHandoffService {
     return this.repository.createPackage(input);
   }
 
-  getPackage(input: DesignHandoffPackageLookupInput) {
+  getPackage(input: DesignHandoffPackageLookup) {
     return this.repository.getPackage(input);
   }
 
