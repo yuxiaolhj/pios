@@ -6,7 +6,7 @@
 
 ## Completed（已完成）
 
-- Design Handoff Contract V1（设计交接契约 V1）与 TASK-059。
+- Design Handoff Contract V1（设计交接契约 V1）与 TASK-059、TASK-082 对齐。
 - Design Handoff API（设计交接 API）与项目级 Web workspace（工作区）页面。
 - `0004_design_handoff.sql` PostgreSQL migration（数据库迁移）。
 - `DesignPackage` / `DesignBrief` types（类型）、`DesignHandoffPort`（仓储端口）和 PostgreSQL adapter（数据库适配器）。
@@ -14,6 +14,9 @@
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
 - CI migration coverage（CI 迁移覆盖）和 PostgreSQL schema/isolation smoke tests（结构/隔离冒烟测试）。
+- TASK-080：数据库拒绝 `ai_generated=false`。
+- TASK-081：数据库拒绝空 `source_version_ids`。
+- TASK-077/078/079：Provider gate 与客户原始内容保护测试。
 
 ## Safety Boundaries（安全边界）
 
@@ -22,6 +25,7 @@
 - 未通过 Workspace/Project authorization（工作空间/项目授权）的读取不会开放。
 - 受保护客户内容不能被 AI 改写。
 - Frozen Package Version（冻结资料包版本）保持不可变；修改必须创建新版本。
+- 显式选择 PostgreSQL 但真实 wiring 未完成时，模块启动会阻断，而不是静默使用内存。
 
 ## Pending（待完成）
 
@@ -34,4 +38,5 @@
 ## Current Tasks（当前任务）
 
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
+- TASK-082：Design Handoff Contract Alignment（设计交接契约对齐）— Completed。
 - 下一阶段：真实授权链与 Provider Conformance，不改变 memory 默认。
