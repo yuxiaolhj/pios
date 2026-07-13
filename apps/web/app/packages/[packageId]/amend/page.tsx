@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
-export default function AmendmentPage({ params }: { params: { packageId: string } }) {
+export default function AmendmentPage({ params }: { params: Promise<{ packageId: string }> }) {
+  const { packageId } = use(params);
   const [snapshot, setSnapshot] = useState('{"manifestItems":[],"exceptions":[]}');
   const [exceptionIndex, setExceptionIndex] = useState('0');
   const [reason, setReason] = useState('');
@@ -26,7 +27,7 @@ export default function AmendmentPage({ params }: { params: { packageId: string 
       const previewPayload = await preview.json();
       if (!preview.ok) throw new Error(previewPayload?.message ?? '修订预览失败');
 
-      const amended = await fetch(apiBase + '/packages/' + params.packageId + '/versions/amend', {
+      const amended = await fetch(apiBase + '/packages/' + packageId + '/versions/amend', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
         body: JSON.stringify({ manifestHash: await hash(JSON.stringify(previewPayload)), sourceSnapshot: previewPayload }),
@@ -41,7 +42,7 @@ export default function AmendmentPage({ params }: { params: { packageId: string 
   return (
     <main style={{ maxWidth: 800, margin: '40px auto', fontFamily: 'sans-serif' }}>
       <h1>Amendment（修订）</h1>
-      <p>Package：{params.packageId}</p>
+      <p>Package：{packageId}</p>
       <p>修订人由认证身份自动确定，不允许手工填写。</p>
       <label>Source Snapshot JSON<textarea value={snapshot} onChange={(event) => setSnapshot(event.target.value)} /></label>
       <label>Exception Index<input type="number" value={exceptionIndex} onChange={(event) => setExceptionIndex(event.target.value)} /></label>
