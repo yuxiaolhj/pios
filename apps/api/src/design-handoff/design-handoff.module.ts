@@ -1,9 +1,24 @@
 import { Module } from '@nestjs/common';
+import { designHandoffProviderMode } from '../survey-freeze/persistence.config';
 import { DesignHandoffController } from './design-handoff.controller';
 import { DesignHandoffStore } from './design-handoff.store';
 
+export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
+
 @Module({
   controllers: [DesignHandoffController],
-  providers: [DesignHandoffStore],
+  providers: [
+    DesignHandoffStore,
+    {
+      provide: DESIGN_HANDOFF_PROVIDER_MODE,
+      useFactory: () => {
+        const mode = designHandoffProviderMode();
+        if (mode === 'postgres') {
+          throw new Error('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
+        }
+        return mode;
+      },
+    },
+  ],
 })
 export class DesignHandoffModule {}
