@@ -24,6 +24,7 @@
 - TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
 - TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
 - TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
+- TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -63,4 +64,5 @@
 - TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）— Completed。
 - TASK-095：CI Workflow Run Verification（CI 工作流运行核验）— Completed（未观察到运行）。
 - TASK-096：CI Trigger Observability（CI 触发可观测性）— Completed（仍未观察到运行）。
-- 下一阶段：确认 GitHub Actions 启用/可见性，再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
+- TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）— Completed。
+- 下一阶段：由仓库侧确认 Actions 启用/权限/可见性，再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
