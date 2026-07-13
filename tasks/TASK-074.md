@@ -6,8 +6,8 @@
 
 ## Current Result（当前结果）
 
-- 已检查提交 `405fcbcb40eaccb4206cacef38473c297c5f2a7a`。
-- GitHub Actions 尚未返回与该提交关联的 workflow run。
+- 已检查提交 `405fcbcb40eaccb4206cacef38473c297c5f2a7a`，无关联 workflow run。
+- 已再次检查最新提交 `8c5f519a97a7ff2dfec6d321c60d7cfbb37ca721`，仍无关联 workflow run。
 - 因此当前不能宣称 CI 已通过，也不自动切换 PostgreSQL Provider。
 
 ## Verification Scope（核验范围）
