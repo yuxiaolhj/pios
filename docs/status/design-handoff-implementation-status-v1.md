@@ -25,6 +25,7 @@
 - TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
 - TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
+- TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -43,7 +44,7 @@
 ## Pending（待完成）
 
 - GitHub Actions 仍未返回 Workflow Run，CI 不能标记为通过。
-- 确认 GitHub Actions 是否已在仓库设置中启用，或连接器是否无法读取运行状态。
+- Actions 启用/权限状态无法由当前连接器直接读取，需要仓库管理员在 GitHub 页面确认。
 - 完成真实 PostgreSQL Provider wiring，使受保护模块在所有配置与集成闸门通过后才可启动。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
@@ -65,4 +66,5 @@
 - TASK-095：CI Workflow Run Verification（CI 工作流运行核验）— Completed（未观察到运行）。
 - TASK-096：CI Trigger Observability（CI 触发可观测性）— Completed（仍未观察到运行）。
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）— Completed。
-- 下一阶段：由仓库侧确认 Actions 启用/权限/可见性，再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
+- TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）— Completed。
+- 下一阶段：仓库管理员确认 Actions 启用/权限/可见性，再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
