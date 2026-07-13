@@ -1,34 +1,27 @@
 # TASK-101: Outbox Sync Callback Type
 
-**Status（状态）：** Pending（待补充源码后完成）  
+**Status（状态）：** Completed（已完成）  
 **Date（日期）：** 2026-07-13  
 **Evidence（依据）：** CI #335
 
-## Current result（当前结果）
+## Result（结果）
 
-API typecheck now passes. The only remaining compile errors are two identical callback type errors in:
+API typecheck 已通过。Web 端两个离线同步监听器此前将 Promise 类型误用为回调参数类型，导致 CI TypeScript 编译失败：
 
-```text
-apps/web/src/lib/outbox-sync.ts
-```
+- `apps/web/lib/offline-photo-sync.ts`
+- `apps/web/lib/offline-sync.ts`
 
-The callback currently appears to accept `Promise<OutboxResult[]>`, while the Promise continuation supplies `OutboxResult[]`.
-
-## Required fix（需要修复）
-
-The callback contract must use the resolved result array:
-
-```ts
-type OutboxResult = {
-  id: string;
-  status: 'synced' | 'failed';
-};
-
-type OnSyncComplete = (results: OutboxResult[]) => void;
-```
-
-The exact file cannot currently be read through the connected GitHub file endpoint, so no unverified rewrite is being applied.
+两处现已统一使用 `Awaited<ReturnType<typeof sync...>>`，确保 `.then()` 回调接收解析后的结果数组，而不是 Promise。
 
 ## Safety（安全）
 
-This is a Web type-only fix. It does not change persistence mode, PostgreSQL Provider Gate, or server-side authorization.
+这是 Web 端类型修复，不改变：
+
+- `PIOS_PERSISTENCE=memory` 默认模式；
+- PostgreSQL Provider Gate；
+- 服务端授权与 Workspace/Project 范围校验；
+- 离线记录幂等与失败状态语义。
+
+## Verification（核验）
+
+代码修复已提交，下一步是重新运行真实 GitHub Actions CI。尚未以本任务文档宣称 CI 绿灯。
