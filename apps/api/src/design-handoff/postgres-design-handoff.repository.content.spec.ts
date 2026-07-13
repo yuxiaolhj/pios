@@ -34,7 +34,8 @@ describe('PostgresDesignHandoffRepository protected brief writes', () => {
     expect(sql).toContain('$3::jsonb');
     expect(params[2]).toBe(JSON.stringify(originalContent));
     expect(params[3]).toBe('空间呈现建议');
-    expect(sql).not.toContain('ai_generated');
+    expect(sql).toContain('ai_generated AS \\"aiGenerated\\"');
+    expect(JSON.stringify(params[2])).not.toContain('ai_generated');
     expect(result.aiGenerated).toBe(true);
   });
 });
