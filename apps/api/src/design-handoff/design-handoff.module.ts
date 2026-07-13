@@ -1,8 +1,5 @@
 import { Module } from '@nestjs/common';
-import {
-  designHandoffProviderMode,
-  DesignHandoffProviderMode,
-} from '../persistence.config';
+import { DesignHandoffProviderMode } from '../persistence.config';
 import { DesignHandoffController } from './design-handoff.controller';
 import {
   DESIGN_HANDOFF_APPLICATION_PORT,
