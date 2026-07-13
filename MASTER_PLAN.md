@@ -1,0 +1,47 @@
+# PIOS MASTER PLAN（PIOS 总体开发计划）
+
+**Date（日期）：** 2026-07-13  
+**Source of Truth（唯一真源）：** GitHub repository `yuxiaolhj/pios`
+
+## Accepted Baselines（已接受基线）
+
+- [x] Architecture Baseline V1.1（架构基线 V1.1）— Accepted。
+- [x] Product Bible V1（产品圣经 V1）— Accepted。
+- [x] Business Dictionary V1.1（业务词典 V1.1）— BO-001–BO-029 accepted。
+
+## Current MVP Loop（当前 MVP 闭环）
+
+Workspace → Project → Survey → Package Freeze → Design Handoff → AI Design Brief → Human Design Readiness
+
+## Design Handoff Phase（设计交接阶段）
+
+- [x] TASK-059–061：Design Handoff contract、API、Web workspace。
+- [x] TASK-062：`0004_design_handoff.sql` migration。
+- [x] TASK-063–070：PostgreSQL adapter、范围读取、授权与契约测试。
+- [x] TASK-071–073：CI migration coverage、schema/isolation smoke tests。
+- [x] TASK-075–077：显式 Provider 配置与未接线运行时安全门。
+- [x] TASK-078–081：客户内容保护、AI 标记与冻结来源约束测试。
+- [x] TASK-082：Design Handoff Contract V1 文档对齐。
+
+## Current Safety State（当前安全状态）
+
+- `PIOS_PERSISTENCE=memory` remains the default Provider（默认提供器）。
+- Client-provided `actorId` is not accepted; PostgreSQL writes must use JWT `sub`（客户端不能提交 actorId）。
+- Workspace and Project scope must be authorized server-side（Workspace/Project 范围必须服务端授权）。
+- Protected customer content is preserved verbatim（客户受保护内容原样保留）。
+- Frozen Package Versions are immutable（冻结资料包版本不可变）。
+
+## Blocking Gates（阻塞闸门）
+
+- [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
+- [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
+- [ ] DesignHandoffPort service wiring is complete。
+- [ ] Provider Conformance and production-readiness review is complete。
+
+## Next Execution Order（下一步执行顺序）
+
+1. Verify CI workflow run and fix any failures.
+2. Complete authorized DesignHandoffPort service wiring.
+3. Add real JWT/JWKS e2e coverage.
+4. Re-run PostgreSQL isolation and constraint smoke tests.
+5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
