@@ -1,22 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { DesignHandoffStore } from './design-handoff.store';
+import type { DesignHandoffStore } from './design-handoff.store';
+
+export interface DesignHandoffApplicationPort {
+  createPackage: DesignHandoffStore['createPackage'];
+  getPackage: DesignHandoffStore['getPackage'];
+  createBrief: DesignHandoffStore['createBrief'];
+}
 
 @Injectable()
 export class DesignHandoffService {
-  constructor(private readonly store: DesignHandoffStore) {}
+  constructor(private readonly repository: DesignHandoffApplicationPort) {}
 
   createPackage(input: Parameters<DesignHandoffStore['createPackage']>[0]) {
-    return this.store.createPackage(input);
+    return this.repository.createPackage(input);
   }
 
   getPackage(packageId: string) {
-    return this.store.getPackage(packageId);
+    return this.repository.getPackage(packageId);
   }
 
   createBrief(
     packageId: string,
     input: Parameters<DesignHandoffStore['createBrief']>[1],
   ) {
-    return this.store.createBrief(packageId, input);
+    return this.repository.createBrief(packageId, input);
   }
 }
