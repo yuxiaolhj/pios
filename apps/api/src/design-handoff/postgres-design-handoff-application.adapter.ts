@@ -1,6 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DesignBrief, DesignPackage } from './design-handoff.types';
-import { DesignHandoffPort } from './design-handoff.port';
+import {
+  DESIGN_HANDOFF_PORT,
+  DesignHandoffPort,
+} from './design-handoff.port';
 
 export const DESIGN_HANDOFF_ASYNC_APPLICATION_PORT = Symbol(
   'DESIGN_HANDOFF_ASYNC_APPLICATION_PORT',
@@ -25,7 +28,10 @@ export interface AsyncDesignHandoffApplicationPort {
 export class PostgresDesignHandoffApplicationAdapter
   implements AsyncDesignHandoffApplicationPort
 {
-  constructor(private readonly repository: DesignHandoffPort) {}
+  constructor(
+    @Inject(DESIGN_HANDOFF_PORT)
+    private readonly repository: DesignHandoffPort,
+  ) {}
 
   createPackage(
     input: Parameters<DesignHandoffPort['createPackage']>[0],
