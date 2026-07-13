@@ -1,7 +1,7 @@
 import { DesignHandoffService } from './design-handoff.service';
 
 describe('DesignHandoffService delegation', () => {
-  it('delegates package and brief operations to the store', () => {
+  it('delegates package and brief operations to the store', async () => {
     const store = {
       createPackage: jest.fn().mockReturnValue({ id: 'pkg-1' }),
       getPackage: jest.fn().mockReturnValue({ id: 'pkg-1', projectId: 'project-1' }),
@@ -21,11 +21,13 @@ describe('DesignHandoffService delegation', () => {
       derivedSummary: '空间呈现建议',
     };
 
-    expect(service.createPackage(packageInput)).toEqual({ id: 'pkg-1' });
-    expect(service.getPackage('pkg-1')).toEqual({ id: 'pkg-1', projectId: 'project-1' });
-    expect(service.createBrief('pkg-1', briefInput)).toEqual({ id: 'brief-1' });
+    await expect(service.createPackage(packageInput)).resolves.toEqual({ id: 'pkg-1' });
+    await expect(
+      service.getPackage({ packageId: 'pkg-1' }),
+    ).resolves.toEqual({ id: 'pkg-1', projectId: 'project-1' });
+    await expect(service.createBrief('pkg-1', briefInput)).resolves.toEqual({ id: 'brief-1' });
     expect(store.createPackage).toHaveBeenCalledWith(packageInput);
-    expect(store.getPackage).toHaveBeenCalledWith('pkg-1');
+    expect(store.getPackage).toHaveBeenCalledWith({ packageId: 'pkg-1' });
     expect(store.createBrief).toHaveBeenCalledWith('pkg-1', briefInput);
   });
 });
