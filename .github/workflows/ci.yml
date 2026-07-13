@@ -32,7 +32,6 @@ jobs:
       - run: pnpm install --frozen-lockfile=false
       - run: pnpm typecheck
       - name: Validate integration test configuration
-        if: ${{ secrets.DATABASE_URL != '' && secrets.AUTH_JWKS_URL != '' && secrets.AUTH_ISSUER != '' && secrets.AUTH_AUDIENCE != '' }}
         env:
           PIOS_PERSISTENCE: postgres
           PIOS_DESIGN_HANDOFF_PROVIDER: postgres
