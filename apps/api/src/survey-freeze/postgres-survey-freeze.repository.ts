@@ -2,10 +2,11 @@ import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { Pool } from 'pg';
 import { randomUUID } from 'node:crypto';
 import { validatePackageSnapshot } from './package-validation';
+import type { SurveyFreezePort } from './survey-freeze.port';
 import { FreezeRecord, PackageVersion, SurveyActivity, Visit } from './survey-freeze.types';
 
 @Injectable()
-export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
+export class PostgresSurveyFreezeRepository implements SurveyFreezePort, OnModuleDestroy {
   private readonly pool = new Pool({ connectionString: process.env.DATABASE_URL });
   async onModuleDestroy() { await this.pool.end(); }
 
@@ -13,7 +14,7 @@ export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
     const actorId = input.actorId ?? (() => { throw new Error('IDENTITY_CONTEXT_REQUIRED'); })();
     const result = await this.pool.query<SurveyActivity>(
       'INSERT INTO survey_activities (id, project_id, purpose, owner_id, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id, project_id AS "projectId", purpose, status, owner_id AS "ownerId"',
-      [randomUUID(), input.projectId, input.purpose, input.ownerId, input.actorId],
+      [randomUUID(), input.projectId, input.purpose, input.ownerId, actorId],
     );
     return result.rows[0];
   }
@@ -69,16 +70,16 @@ export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
     return result.rows[0];
   }
 
-  async freezePackageVersion(input: { packageVersionId: string; actorId: string; reason: string; idempotencyKey: string }): Promise<FreezeRecord> {
+  async freezePackageVersion(id: string, actorId: string, reason: string): Promise<FreezeRecord> {
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      const version = await client.query<{ status: string }>('SELECT status FROM package_versions WHERE id = $1 FOR UPDATE', [input.packageVersionId]);
+      const version = await client.query<{ status: string }>('SELECT status FROM package_versions WHERE id = $1 FOR UPDATE', [id]);
       if (version.rowCount !== 1 || version.rows[0].status !== 'approved') throw new Error('PACKAGE_VERSION_NOT_APPROVED');
-      const existing = await client.query<FreezeRecord>('SELECT id, package_version_id AS "packageVersionId", actor_id AS "actorId", reason, frozen_at AS "frozenAt" FROM freezes WHERE package_version_id = $1', [input.packageVersionId]);
+      const existing = await client.query<FreezeRecord>('SELECT id, package_version_id AS "packageVersionId", actor_id AS "actorId", reason, frozen_at AS "frozenAt" FROM freezes WHERE package_version_id = $1', [id]);
       if (existing.rowCount === 1) { await client.query('COMMIT'); return existing.rows[0]; }
-      await client.query('UPDATE package_versions SET status = $1, frozen_at = now(), frozen_by = $2 WHERE id = $3', ['frozen', input.actorId, input.packageVersionId]);
-      const created = await client.query<FreezeRecord>('INSERT INTO freezes (id, package_version_id, actor_id, reason) VALUES ($1, $2, $3, $4) RETURNING id, package_version_id AS "packageVersionId", actor_id AS "actorId", reason, frozen_at AS "frozenAt"', [randomUUID(), input.packageVersionId, input.actorId, input.reason]);
+      await client.query('UPDATE package_versions SET status = $1, frozen_at = now(), frozen_by = $2 WHERE id = $3', ['frozen', actorId, id]);
+      const created = await client.query<FreezeRecord>('INSERT INTO freezes (id, package_version_id, actor_id, reason) VALUES ($1, $2, $3, $4) RETURNING id, package_version_id AS "packageVersionId", actor_id AS "actorId", reason, frozen_at AS "frozenAt"', [randomUUID(), id, actorId, reason]);
       await client.query('COMMIT');
       return created.rows[0];
     } catch (error) { await client.query('ROLLBACK'); throw error; }
