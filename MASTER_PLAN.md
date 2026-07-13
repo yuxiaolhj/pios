@@ -29,6 +29,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
 - [x] TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
 - [x] TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
+- [x] TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 
 ## Current Safety State（当前安全状态）
 
@@ -45,13 +46,13 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 - [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
-- [ ] DesignHandoffService → asynchronous `DesignHandoffPort` wiring is complete。
+- [ ] Async PostgreSQL adapter is registered behind the explicit Provider Gate。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
 1. Verify CI workflow run and fix any failures.
-2. Complete asynchronous `DesignHandoffPort` application wiring behind the explicit provider gate.
+2. Register the async PostgreSQL adapter behind the explicit Provider Gate.
 3. Add real JWT/JWKS e2e coverage.
 4. Re-run PostgreSQL isolation and constraint smoke tests.
 5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
