@@ -7,9 +7,7 @@ import {
   DESIGN_HANDOFF_ASYNC_APPLICATION_PORT,
   PostgresDesignHandoffApplicationAdapter,
 } from './postgres-design-handoff-application.adapter';
-import {
-  DESIGN_HANDOFF_PORT,
-} from './design-handoff.port';
+import { DESIGN_HANDOFF_PORT } from './design-handoff.port';
 import { PostgresDesignHandoffRepository } from './postgres-design-handoff.repository';
 
 export const DESIGN_HANDOFF_POSTGRES_GATE = Symbol(
@@ -32,7 +30,9 @@ export function resolvePostgresDesignHandoffGate(): DesignHandoffProviderMode {
     },
     {
       provide: PostgresDesignHandoffRepository,
-      useFactory: () => new PostgresDesignHandoffRepository(),
+      useFactory: (_gate: DesignHandoffProviderMode) =>
+        new PostgresDesignHandoffRepository(),
+      inject: [DESIGN_HANDOFF_POSTGRES_GATE],
     },
     {
       provide: DESIGN_HANDOFF_PORT,
