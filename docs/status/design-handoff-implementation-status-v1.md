@@ -22,7 +22,8 @@
 - TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 - TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 - TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
-- TASK-095：CI Workflow Run Verification（CI 工作流运行核验，结果为未观察到运行）。
+- TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
+- TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -40,7 +41,8 @@
 
 ## Pending（待完成）
 
-- 最新提交尚未返回 GitHub Actions workflow run，CI 不能标记为通过。
+- GitHub Actions 仍未返回 Workflow Run，CI 不能标记为通过。
+- 确认 GitHub Actions 是否已在仓库设置中启用，或连接器是否无法读取运行状态。
 - 完成真实 PostgreSQL Provider wiring，使受保护模块在所有配置与集成闸门通过后才可启动。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
@@ -60,4 +62,5 @@
 - TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）— Completed。
 - TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）— Completed。
 - TASK-095：CI Workflow Run Verification（CI 工作流运行核验）— Completed（未观察到运行）。
-- 下一阶段：修复或触发可观测的 CI Workflow Run，然后再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
+- TASK-096：CI Trigger Observability（CI 触发可观测性）— Completed（仍未观察到运行）。
+- 下一阶段：确认 GitHub Actions 启用/可见性，再进行真实 PostgreSQL Provider wiring 与 JWT/JWKS 端到端授权核验，不改变 memory 默认。
