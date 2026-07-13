@@ -10,15 +10,16 @@ import {
 } from './design-handoff.service';
 import { MemoryDesignHandoffApplicationAdapter } from './memory-design-handoff-application.adapter';
 import { DesignHandoffStore } from './design-handoff.store';
+import { selectDesignHandoffProvider } from './design-handoff-provider.selector';
 
 export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
 
 export function resolveDesignHandoffProviderMode(): DesignHandoffProviderMode {
-  const mode = designHandoffProviderMode();
-  if (mode === 'postgres') {
+  const selection = selectDesignHandoffProvider();
+  if (selection.postgresEnabled) {
     throw new Error('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
   }
-  return mode;
+  return selection.mode;
 }
 
 @Module({
