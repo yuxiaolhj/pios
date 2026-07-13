@@ -9,7 +9,8 @@ export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
   private readonly pool = new Pool({ connectionString: process.env.DATABASE_URL });
   async onModuleDestroy() { await this.pool.end(); }
 
-  async createActivity(input: { projectId: string; purpose: string; ownerId: string; actorId: string }): Promise<SurveyActivity> {
+  async createActivity(input: { projectId: string; purpose: string; ownerId: string; actorId?: string }): Promise<SurveyActivity> {
+    const actorId = input.actorId ?? (() => { throw new Error('IDENTITY_CONTEXT_REQUIRED'); })();
     const result = await this.pool.query<SurveyActivity>(
       'INSERT INTO survey_activities (id, project_id, purpose, owner_id, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id, project_id AS "projectId", purpose, status, owner_id AS "ownerId"',
       [randomUUID(), input.projectId, input.purpose, input.ownerId, input.actorId],
@@ -17,15 +18,17 @@ export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
     return result.rows[0];
   }
 
-  async createVisit(input: { surveyActivityId: string; recorderId: string; occurredAt: string; notes?: string; actorId: string }): Promise<Visit> {
+  async createVisit(input: { surveyActivityId: string; recorderId: string; occurredAt: string; notes?: string; actorId?: string }): Promise<Visit> {
+    const actorId = input.actorId ?? (() => { throw new Error('IDENTITY_CONTEXT_REQUIRED'); })();
     const result = await this.pool.query<Visit>(
       'INSERT INTO visits (survey_activity_id, recorder_id, occurred_at, notes, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id, survey_activity_id AS "surveyActivityId", recorder_id AS "recorderId", occurred_at AS "occurredAt", notes',
-      [input.surveyActivityId, input.recorderId, input.occurredAt, input.notes ?? null, input.actorId],
+      [input.surveyActivityId, input.recorderId, input.occurredAt, input.notes ?? null, actorId],
     );
     return result.rows[0];
   }
 
-  async createPackageVersion(input: { packageId: string; manifestHash: string; sourceSnapshot: Record<string, unknown>; actorId: string }): Promise<PackageVersion> {
+  async createPackageVersion(input: { packageId: string; manifestHash: string; sourceSnapshot: Record<string, unknown>; actorId?: string }): Promise<PackageVersion> {
+    const actorId = input.actorId ?? (() => { throw new Error('IDENTITY_CONTEXT_REQUIRED'); })();
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
@@ -33,7 +36,7 @@ export class PostgresSurveyFreezeRepository implements OnModuleDestroy {
       const versionNumber = Number(result.rows[0].versionNumber);
       const version = await client.query<PackageVersion>(
         'INSERT INTO package_versions (package_id, version_number, manifest_hash, source_snapshot, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id, package_id AS "packageId", version_number AS "versionNumber", status, manifest_hash AS "manifestHash", source_snapshot AS "sourceSnapshot"',
-        [input.packageId, versionNumber, input.manifestHash, input.sourceSnapshot, input.actorId],
+        [input.packageId, versionNumber, input.manifestHash, input.sourceSnapshot, actorId],
       );
       await client.query('COMMIT');
       return version.rows[0];
