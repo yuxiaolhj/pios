@@ -32,7 +32,7 @@ export class DesignHandoffController {
   }
 
   @Post('design-packages/:packageId/briefs')
-  createBrief(
+  async createBrief(
     @Param('packageId') packageId: string,
     @Headers('x-workspace-id') workspaceId: string | undefined,
     @Req() request: AuthenticatedRequest,
@@ -43,7 +43,11 @@ export class DesignHandoffController {
       openQuestions?: string[];
     },
   ) {
-    const designPackage = this.service.getPackage(packageId);
+    const designPackage = await this.service.getPackage({
+      packageId,
+      workspaceId,
+    });
+    if (!designPackage) throw new Error('DESIGN_PACKAGE_NOT_FOUND');
     this.assertPostgresIdentity(request, workspaceId, designPackage.projectId);
     const context =
       persistenceMode() === 'postgres'
