@@ -22,6 +22,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-075–077：显式 Provider 配置与未接线运行时安全门。
 - [x] TASK-078–081：客户内容保护、AI 标记与冻结来源约束测试。
 - [x] TASK-082：Design Handoff Contract V1 文档对齐。
+- [x] TASK-083：DesignHandoffService 应用服务边界。
 
 ## Current Safety State（当前安全状态）
 
@@ -35,13 +36,13 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 - [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
-- [ ] DesignHandoffPort service wiring is complete。
+- [ ] DesignHandoffService → DesignHandoffPort service wiring is complete。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
 1. Verify CI workflow run and fix any failures.
-2. Complete authorized DesignHandoffPort service wiring.
+2. Connect DesignHandoffService to `DesignHandoffPort` behind the explicit provider gate.
 3. Add real JWT/JWKS e2e coverage.
 4. Re-run PostgreSQL isolation and constraint smoke tests.
 5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
