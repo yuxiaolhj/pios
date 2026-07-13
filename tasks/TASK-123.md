@@ -1,6 +1,6 @@
 # TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验）
 
-**Status（状态）：** Planned（规划中）  
+**Status（状态）：** Blocked：等待专用测试环境配置（阻塞：等待专用测试环境配置）  
 **Date（日期）：** 2026-07-13  
 **Related（关联）：** TASK-118、TASK-122
 
