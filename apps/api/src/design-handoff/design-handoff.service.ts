@@ -11,15 +11,23 @@ export type DesignHandoffPackageApplicationInput = StorePackageInput & {
   actorId?: string;
 };
 
-export type DesignHandoffBriefApplicationInput = StoreBriefInput & {
+export type DesignHandoffBriefApplicationInput = Omit<
+  StoreBriefInput,
+  'openQuestions'
+> & {
+  openQuestions?: string[];
   workspaceId?: string;
   projectId?: string;
   actorId?: string;
 };
 
 export interface DesignHandoffApplicationPort {
-  createPackage(input: DesignHandoffPackageApplicationInput): ReturnType<DesignHandoffStore['createPackage']>;
-  getPackage(packageId: string): ReturnType<DesignHandoffStore['getPackage']>;
+  createPackage(
+    input: DesignHandoffPackageApplicationInput,
+  ): ReturnType<DesignHandoffStore['createPackage']>;
+  getPackage(
+    packageId: string,
+  ): ReturnType<DesignHandoffStore['getPackage']>;
   createBrief(
     packageId: string,
     input: DesignHandoffBriefApplicationInput,
