@@ -42,6 +42,7 @@
 - TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 - TASK-113：Survey Freeze E2E Valid Snapshot（勘查冻结端到端有效快照修复）。
 - TASK-114：CI #410 Green Verification（CI #410 绿色核验）— Completed。
+- TASK-115：Isolated PostgreSQL Provider Wiring（隔离式 PostgreSQL 提供器接线）— Implemented，待 CI 核验。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -69,4 +70,5 @@
 
 - TASK-074：CI Run Verification（CI 运行核验）— Completed（CI #410）。
 - TASK-082–TASK-114：Design Handoff 与 CI 修复链路 — Completed。
-- 下一阶段：PostgreSQL Provider wiring（提供器接线）、conformance fixtures（符合性夹具）与真实 JWT/JWKS 集成测试。
+- TASK-115：隔离式 PostgreSQL Provider 接线 — Implemented，待 CI 核验。
+- 下一阶段：统一异步应用端口、范围读取、根模块 Provider 选择器与真实 JWT/JWKS 集成测试。
