@@ -78,4 +78,5 @@
 - TASK-120：授权校验器请求管线接入 — Completed（CI #472）。
 - TASK-121：Design Handoff 控制器授权接缝与端到端闸门 — Completed（CI 已通过）。
 - TASK-122：真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门 — Completed（CI 已通过）。
-- TASK-123：真实环境 JWT/JWKS + PostgreSQL 集成核验 — 规划中。
+- TASK-123：真实环境 JWT/JWKS + PostgreSQL 集成核验 — Blocked（等待专用测试环境配置）。
+- TASK-124：专用集成测试环境准备 — 规划中。
