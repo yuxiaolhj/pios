@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 
 type Item = { itemType: string; sourceId: string; sourceVersionId: string };
 type ExceptionItem = { description: string; severity: string; owner: string };
@@ -13,7 +13,8 @@ async function digest(value: string) {
   return Array.from(new Uint8Array(hash)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export default function ManifestEditorPage({ params }: { params: { packageId: string } }) {
+export default function ManifestEditorPage({ params }: { params: Promise<{ packageId: string }> }) {
+  const { packageId } = use(params);
   const [items, setItems] = useState<Item[]>([]);
   const [exceptions, setExceptions] = useState<ExceptionItem[]>([]);
   const [item, setItem] = useState<Item>({ itemType: 'asset', sourceId: '', sourceVersionId: '' });
@@ -23,7 +24,7 @@ export default function ManifestEditorPage({ params }: { params: { packageId: st
   async function createVersion() {
     const sourceSnapshot = { manifestItems: items, exceptions };
     const manifestHash = await digest(JSON.stringify(sourceSnapshot));
-    const response = await fetch(apiBase + '/packages/' + params.packageId + '/versions', {
+    const response = await fetch(apiBase + '/packages/' + packageId + '/versions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({ manifestHash, sourceSnapshot }),
