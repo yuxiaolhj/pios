@@ -33,6 +33,7 @@
 - TASK-103：Next.js Async Route Params（Next.js 异步路由参数修复）。
 - TASK-104：Next.js Manifest Route Params（Next.js Manifest 动态路由参数修复）。
 - TASK-105：Next.js Package Version Route Params（Next.js 资料包版本动态路由参数修复）。
+- TASK-106：Next.js Project Design Package Route Params（Next.js 项目设计包动态路由参数修复）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -60,5 +61,5 @@
 ## Current Tasks（当前任务）
 
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
-- TASK-082–TASK-105：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
+- TASK-082–TASK-106：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
 - 下一阶段：重新运行 CI；CI 通过后进入 PostgreSQL Provider wiring 与 conformance fixtures。
