@@ -6,6 +6,7 @@ import type {
   DesignHandoffPackageLookupInput,
 } from './design-handoff.service';
 import type { DesignHandoffPort } from './design-handoff.port';
+import type { DesignPackage } from './design-handoff.types';
 
 export const DESIGN_HANDOFF_ASYNC_APPLICATION_PORT = Symbol(
   'DESIGN_HANDOFF_ASYNC_APPLICATION_PORT',
@@ -64,7 +65,7 @@ export class PostgresDesignHandoffApplicationAdapter
     });
   }
 
-  getPackage(input: string): never;
+  getPackage(input: string): Promise<DesignPackage | null>;
   getPackage(
     input: DesignHandoffPackageLookupInput,
   ): ReturnType<DesignHandoffPort['getPackage']>;
