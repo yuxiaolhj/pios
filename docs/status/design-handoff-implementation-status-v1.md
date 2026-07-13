@@ -30,6 +30,7 @@
 - TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）。
 - TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型修复）。
 - TASK-102：Measurement Offline Sync Callback（尺寸页面离线同步回调修复）。
+- TASK-103：Next.js Async Route Params（Next.js 异步路由参数修复）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -57,5 +58,5 @@
 ## Current Tasks（当前任务）
 
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
-- TASK-082–TASK-102：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
+- TASK-082–TASK-103：Design Handoff 与 CI 修复链路 — Implemented，待 CI 核验。
 - 下一阶段：重新运行 CI；CI 通过后进入 PostgreSQL Provider wiring 与 conformance fixtures。
