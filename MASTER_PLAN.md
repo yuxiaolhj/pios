@@ -28,6 +28,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-089：ADR-006 Provider Gate 架构决策。
 - [x] TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
 - [x] TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
+- [x] TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 
 ## Current Safety State（当前安全状态）
 
@@ -38,6 +39,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - Frozen Package Versions are immutable（冻结资料包版本不可变）。
 - API creation does not approve, freeze, or establish effective versions（API 创建不代表批准、冻结或生效）。
 - Memory mode is isolated behind an application adapter（内存模式已隔离在应用适配器之后）。
+- Verified JWT actor and scope are propagated to the application boundary in PostgreSQL mode（PostgreSQL 模式会把已验证身份与范围传入应用边界）。
 
 ## Blocking Gates（阻塞闸门）
 
