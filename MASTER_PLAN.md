@@ -30,6 +30,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
 - [x] TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 - [x] TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
+- [x] TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
 
 ## Current Safety State（当前安全状态）
 
@@ -40,19 +41,19 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - Frozen Package Versions are immutable（冻结资料包版本不可变）。
 - API creation does not approve, freeze, or establish effective versions（API 创建不代表批准、冻结或生效）。
 - Memory mode is isolated behind an application adapter（内存模式已隔离在应用适配器之后）。
-- Verified JWT actor and scope are propagated to the application boundary in PostgreSQL mode（PostgreSQL 模式会把已验证身份与范围传入应用边界）。
+- The PostgreSQL adapter module is isolated and not imported by the memory path（PostgreSQL 适配器模块与内存路径隔离）。
 
 ## Blocking Gates（阻塞闸门）
 
 - [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
-- [ ] Async PostgreSQL adapter is registered behind the explicit Provider Gate。
+- [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
 1. Verify CI workflow run and fix any failures.
-2. Register the async PostgreSQL adapter behind the explicit Provider Gate.
+2. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
 3. Add real JWT/JWKS e2e coverage.
 4. Re-run PostgreSQL isolation and constraint smoke tests.
 5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
