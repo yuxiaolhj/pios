@@ -1,12 +1,12 @@
 import { Body, Controller, Headers, Param, Post, Req } from '@nestjs/common';
 import { persistenceMode } from '../survey-freeze/persistence.config';
-import { DesignHandoffStore } from './design-handoff.store';
+import { DesignHandoffService } from './design-handoff.service';
 
 type AuthenticatedRequest = { auth?: { sub?: string; workspaces?: string[]; projects?: string[] } };
 
 @Controller()
 export class DesignHandoffController {
-  constructor(private readonly store: DesignHandoffStore) {}
+  constructor(private readonly service: DesignHandoffService) {}
 
   @Post('projects/:projectId/design-packages')
   createPackage(
@@ -21,7 +21,7 @@ export class DesignHandoffController {
     },
   ) {
     this.assertPostgresIdentity(request, workspaceId, projectId);
-    return this.store.createPackage({ projectId, ...body });
+    return this.service.createPackage({ projectId, ...body });
   }
 
   @Post('design-packages/:packageId/briefs')
@@ -36,9 +36,9 @@ export class DesignHandoffController {
       openQuestions?: string[];
     },
   ) {
-    const designPackage = this.store.getPackage(packageId);
+    const designPackage = this.service.getPackage(packageId);
     this.assertPostgresIdentity(request, workspaceId, designPackage.projectId);
-    return this.store.createBrief(packageId, body);
+    return this.service.createBrief(packageId, body);
   }
 
   private assertPostgresIdentity(
