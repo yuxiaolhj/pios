@@ -51,6 +51,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-112：Nest Express E2E Dependency（Nest Express 端到端测试依赖修复）。
 - [x] TASK-113：Survey Freeze E2E Valid Snapshot（勘查冻结端到端有效快照修复）。
 - [x] TASK-114：CI #410 Green Verification（CI #410 绿色核验）。
+- [x] TASK-115：Isolated PostgreSQL Provider Wiring（隔离式 PostgreSQL 提供器接线；待 CI 核验）。
 
 ## Current Safety State（当前安全状态）
 
@@ -73,7 +74,8 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Complete the gated PostgreSQL Provider wiring and conformance fixtures（完成受闸门保护的 PostgreSQL 接线与符合性夹具）。
-2. Add real JWT/JWKS e2e coverage（增加真实身份验证端到端覆盖）。
-3. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
-4. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically（最后才评估显式启用 PostgreSQL，默认内存模式不自动改变）。
+1. Verify TASK-115 in CI and unify the asynchronous application port（核验 TASK-115 并统一异步应用端口）。
+2. Add scoped PostgreSQL reads and the root Provider selector（增加范围读取和根模块提供器选择器）。
+3. Add real JWT/JWKS e2e coverage and Provider conformance fixtures（增加真实身份验证端到端覆盖与符合性夹具）。
+4. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
+5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically（最后才评估显式启用 PostgreSQL，默认内存模式不自动改变）。
