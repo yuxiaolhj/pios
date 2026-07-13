@@ -38,6 +38,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）。
 - [x] TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）。
 - [x] TASK-101：Outbox Sync Callback Type（Outbox 同步回调类型）。
+- [x] TASK-102：Measurement Offline Sync Callback（尺寸页面离线同步回调类型）。
 
 ## Current Safety State（当前安全状态）
 
