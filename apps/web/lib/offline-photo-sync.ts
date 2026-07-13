@@ -1,6 +1,7 @@
 import { readPhotoQueue, removePhoto } from './offline-photo-queue';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
+type OfflinePhotoSyncResult = Awaited<ReturnType<typeof syncOfflinePhotos>>;
 
 export async function syncOfflinePhotos() {
   const queue = await readPhotoQueue();
@@ -51,9 +52,14 @@ export async function syncOfflinePhotos() {
 
   return results;
 }
-export function installOfflinePhotoSyncListener(onComplete?: (results: ReturnType<typeof syncOfflinePhotos>) => void) {
+
+export function installOfflinePhotoSyncListener(
+  onComplete?: (results: OfflinePhotoSyncResult) => void,
+) {
   if (typeof window === 'undefined') return () => undefined;
-  const handler = () => { void syncOfflinePhotos().then(onComplete); };
+  const handler = () => {
+    void syncOfflinePhotos().then(onComplete);
+  };
   window.addEventListener('online', handler);
   return () => window.removeEventListener('online', handler);
 }
