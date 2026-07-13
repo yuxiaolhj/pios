@@ -5,7 +5,7 @@ import type {
   DesignHandoffPackageApplicationInput,
   DesignHandoffPackageLookupInput,
 } from './design-handoff.service';
-import { DesignHandoffPort } from './design-handoff.port';
+import type { DesignHandoffPort } from './design-handoff.port';
 
 export const DESIGN_HANDOFF_ASYNC_APPLICATION_PORT = Symbol(
   'DESIGN_HANDOFF_ASYNC_APPLICATION_PORT',
@@ -18,25 +18,63 @@ export class PostgresDesignHandoffApplicationAdapter
   constructor(private readonly repository: DesignHandoffPort) {}
 
   createPackage(input: DesignHandoffPackageApplicationInput) {
-    if (!input.workspaceId || !input.actorId) {
+    return this.repository.createPackage(
+      input as Parameters<DesignHandoffPort['createPackage']>[0],
+    );
+  }
+
+  createBrief(input: {
+    packageId: string;
+    sourceVersionIds: string[];
+    originalContent: unknown;
+    derivedSummary: string;
+    openQuestions?: string[];
+    actorId: string;
+  }): ReturnType<DesignHandoffPort['createBrief']>;
+  createBrief(
+    packageId: string,
+    input: DesignHandoffBriefApplicationInput,
+  ): ReturnType<DesignHandoffPort['createBrief']>;
+  createBrief(
+    packageOrId:
+      | string
+      | {
+          packageId: string;
+          sourceVersionIds: string[];
+          originalContent: unknown;
+          derivedSummary: string;
+          openQuestions?: string[];
+          actorId: string;
+        },
+    input?: DesignHandoffBriefApplicationInput,
+  ) {
+    if (typeof packageOrId !== 'string') {
+      return this.repository.createBrief(packageOrId);
+    }
+    if (!input?.workspaceId || !input.projectId || !input.actorId) {
       throw new Error('POSTGRES_AUTH_CONTEXT_REQUIRED');
     }
-    return this.repository.createPackage({
-      workspaceId: input.workspaceId,
-      projectId: input.projectId,
+    return this.repository.createBrief({
+      packageId: packageOrId,
       sourceVersionIds: input.sourceVersionIds,
-      intendedDesignerId: input.intendedDesignerId,
-      scope: input.scope,
-      protectedContent: input.protectedContent,
+      originalContent: input.originalContent,
+      derivedSummary: input.derivedSummary,
+      openQuestions: input.openQuestions ?? [],
       actorId: input.actorId,
     });
   }
 
-  getPackage(input: string): never {
-    throw new Error('WORKSPACE_CONTEXT_REQUIRED');
-  }
-
+  getPackage(input: string): never;
+  getPackage(
+    input: DesignHandoffPackageLookupInput & {
+      workspaceId: string;
+      projectId: string;
+    },
+  ): ReturnType<DesignHandoffPort['getPackage']>;
   getPackage(input: DesignHandoffPackageLookupInput) {
+    if (typeof input === 'string') {
+      throw new Error('WORKSPACE_CONTEXT_REQUIRED');
+    }
     if (!input.workspaceId) {
       throw new Error('WORKSPACE_CONTEXT_REQUIRED');
     }
@@ -53,7 +91,7 @@ export class PostgresDesignHandoffApplicationAdapter
           getPackageForWorkspace(input: {
             workspaceId: string;
             packageId: string;
-          }): Promise<Awaited<ReturnType<DesignHandoffPort['getPackage']>>>;
+          }): ReturnType<DesignHandoffPort['getPackage']>;
         }
       ).getPackageForWorkspace({
         workspaceId: input.workspaceId,
@@ -63,21 +101,10 @@ export class PostgresDesignHandoffApplicationAdapter
     throw new Error('PROJECT_CONTEXT_REQUIRED');
   }
 
-  createBrief(
-    packageId: string,
-    input: DesignHandoffBriefApplicationInput,
+  listBriefs(
+    input: Parameters<DesignHandoffPort['listBriefs']>[0],
   ) {
-    if (!input.workspaceId || !input.projectId || !input.actorId) {
-      throw new Error('POSTGRES_AUTH_CONTEXT_REQUIRED');
-    }
-    return this.repository.createBrief({
-      packageId,
-      sourceVersionIds: input.sourceVersionIds,
-      originalContent: input.originalContent,
-      derivedSummary: input.derivedSummary,
-      openQuestions: input.openQuestions ?? [],
-      actorId: input.actorId,
-    });
+    return this.repository.listBriefs(input);
   }
 
   async onModuleDestroy() {
