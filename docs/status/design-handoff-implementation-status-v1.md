@@ -72,4 +72,5 @@
 - TASK-082–TASK-114：Design Handoff 与 CI 修复链路 — Completed。
 - TASK-115：隔离式 PostgreSQL Provider 接线 — Completed（CI #420）。
 - TASK-116：统一异步设计交接应用端口 — Completed（CI #437）。
-- TASK-117：根模块 Provider 选择器与范围读取整合 — 进行中，保持默认内存模式。
+- TASK-117：根模块 Provider 选择器与范围读取整合 — Completed（CI #448）。
+- TASK-118：真实 JWT/JWKS 与 PostgreSQL 集成闸门 — 规划中。
