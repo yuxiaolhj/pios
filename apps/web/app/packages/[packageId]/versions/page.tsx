@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
-export default function PackageVersionPage({ params }: { params: { packageId: string } }) {
+export default function PackageVersionPage({ params }: { params: Promise<{ packageId: string }> }) {
+  const { packageId } = use(params);
   const [manifestHash, setManifestHash] = useState('');
   const [manifestItems, setManifestItems] = useState('[]');
   const [exceptions, setExceptions] = useState('[]');
@@ -26,7 +27,7 @@ export default function PackageVersionPage({ params }: { params: { packageId: st
 
   async function create() {
     try {
-      const payload = await command('/packages/' + params.packageId + '/versions', { manifestHash, sourceSnapshot: { manifestItems: JSON.parse(manifestItems), exceptions: JSON.parse(exceptions) } });
+      const payload = await command('/packages/' + packageId + '/versions', { manifestHash, sourceSnapshot: { manifestItems: JSON.parse(manifestItems), exceptions: JSON.parse(exceptions) } });
       setVersionId(payload.id);
       setMessage('Package Version 已创建：' + payload.id);
     } catch (error) { setMessage(error instanceof Error ? error.message : '创建失败'); }
@@ -42,7 +43,7 @@ export default function PackageVersionPage({ params }: { params: { packageId: st
   return (
     <main style={{ maxWidth: 720, margin: '40px auto', fontFamily: 'sans-serif' }}>
       <h1>Package Version（资料包版本）</h1>
-      <p>Package：{params.packageId}</p>
+      <p>Package：{packageId}</p>
       <label>Manifest Hash<input value={manifestHash} onChange={(event) => setManifestHash(event.target.value)} /></label>
       <label>Manifest Items JSON<textarea value={manifestItems} onChange={(event) => setManifestItems(event.target.value)} /></label>
       <label>Exceptions JSON<textarea value={exceptions} onChange={(event) => setExceptions(event.target.value)} /></label>
