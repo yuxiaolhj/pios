@@ -7,6 +7,7 @@
 ## Completed（已完成）
 
 - Design Handoff Contract V1（设计交接契约 V1）与 TASK-059、TASK-082 对齐。
+- Design Handoff API Contract V1（设计交接 API 契约 V1）与 TASK-090。
 - Design Handoff API（设计交接 API）与项目级 Web workspace（工作区）页面。
 - `0004_design_handoff.sql` PostgreSQL migration（数据库迁移）。
 - `DesignPackage` / `DesignBrief` types（类型）、`DesignHandoffPort`（仓储端口）和 PostgreSQL adapter（数据库适配器）。
@@ -37,7 +38,6 @@
 
 - CI workflow run 尚未返回与最新提交关联的结果，不能宣称 CI 已通过。
 - 将应用服务接入 `DesignHandoffPort`，完成 PostgreSQL Provider wiring（提供器接线）。
-- 让 Design Brief 查询在真实 repository 中继承 Package 的 Project scope。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
 
@@ -50,4 +50,5 @@
 - TASK-086：Explicit Application Port Injection（应用端口显式注入）— Completed。
 - TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试 — Completed。
 - TASK-089：Design Handoff Provider Gate ADR（设计交接 Provider 安全门 ADR）— Completed。
-- 下一阶段：将应用服务接入 Port 与真实授权链，不改变 memory 默认。
+- TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）— Completed。
+- 下一阶段：完成真实 JWT/JWKS + PostgreSQL wiring 与端到端授权核验，不改变 memory 默认。
