@@ -28,6 +28,9 @@ export class MemoryDesignHandoffApplicationAdapter
       actorId: _actorId,
       ...storeInput
     } = input;
-    return this.store.createBrief(packageId, storeInput);
+    return this.store.createBrief(packageId, {
+      ...storeInput,
+      openQuestions: input.openQuestions ?? [],
+    });
   }
 }
