@@ -56,4 +56,28 @@ export class PostgresDesignHandoffRepository implements DesignHandoffPort, OnMod
     );
     return result.rows[0];
   }
+
+  async getPackage(input: {
+    workspaceId: string;
+    projectId: string;
+    packageId: string;
+  }): Promise<DesignPackage | null> {
+    const result = await this.pool.query<DesignPackage>(
+      'SELECT id, workspace_id AS "workspaceId", project_id AS "projectId", source_version_ids AS "sourceVersionIds", intended_designer_id AS "intendedDesignerId", scope, protected_content AS "protectedContent", status, created_at AS "createdAt", created_by AS "createdBy" FROM design_packages WHERE id = $1 AND workspace_id = $2 AND project_id = $3',
+      [input.packageId, input.workspaceId, input.projectId],
+    );
+    return result.rows[0] ?? null;
+  }
+
+  async listBriefs(input: {
+    workspaceId: string;
+    projectId: string;
+    packageId: string;
+  }): Promise<DesignBrief[]> {
+    const result = await this.pool.query<DesignBrief>(
+      'SELECT b.id, b.design_package_id AS "designPackageId", b.source_version_ids AS "sourceVersionIds", b.original_content AS "originalContent", b.derived_summary AS "derivedSummary", b.open_questions AS "openQuestions", b.ai_generated AS "aiGenerated", b.status, b.created_at AS "createdAt", b.created_by AS "createdBy" FROM design_briefs b INNER JOIN design_packages p ON p.id = b.design_package_id WHERE b.design_package_id = $1 AND p.workspace_id = $2 AND p.project_id = $3 ORDER BY b.created_at ASC',
+      [input.packageId, input.workspaceId, input.projectId],
+    );
+    return result.rows;
+  }
 }
