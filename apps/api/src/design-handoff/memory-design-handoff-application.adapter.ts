@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { DesignHandoffService, DesignHandoffApplicationPort } from './design-handoff.service';
+import { DesignHandoffApplicationPort } from './design-handoff.service';
 import { DesignHandoffStore } from './design-handoff.store';
 
 @Injectable()
