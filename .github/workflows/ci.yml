@@ -44,6 +44,7 @@ jobs:
           jwks_pid=$!
           trap 'kill "$jwks_pid" 2>/dev/null || true' EXIT
           node apps/api/scripts/validate-integration-env.mjs --check-jwks
+          node apps/api/scripts/remote-jwks-smoke.mjs
       - run: pnpm build
       - run: pnpm --filter @pios/api test -- --runInBand
       - run: pnpm --filter @pios/api test:e2e
