@@ -34,6 +34,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
 - [x] TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 - [x] TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
+- [x] TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
 
 ## Current Safety State（当前安全状态）
 
@@ -56,7 +57,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Confirm repository Actions enablement, permissions, or connector visibility using the runbook.
+1. Repository administrator confirms Actions enablement, permissions, or visibility using the runbook.
 2. Verify a real CI workflow run and fix any failures.
 3. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
 4. Add real JWT/JWKS e2e coverage.
