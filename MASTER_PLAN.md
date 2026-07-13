@@ -27,6 +27,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试。
 - [x] TASK-089：ADR-006 Provider Gate 架构决策。
 - [x] TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
+- [x] TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
 
 ## Current Safety State（当前安全状态）
 
@@ -36,18 +37,19 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - Protected customer content is preserved verbatim（客户受保护内容原样保留）。
 - Frozen Package Versions are immutable（冻结资料包版本不可变）。
 - API creation does not approve, freeze, or establish effective versions（API 创建不代表批准、冻结或生效）。
+- Memory mode is isolated behind an application adapter（内存模式已隔离在应用适配器之后）。
 
 ## Blocking Gates（阻塞闸门）
 
 - [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
-- [ ] DesignHandoffService → `DesignHandoffPort` service wiring is complete。
+- [ ] DesignHandoffService → asynchronous `DesignHandoffPort` wiring is complete。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
 1. Verify CI workflow run and fix any failures.
-2. Connect DesignHandoffService to `DesignHandoffPort` behind the explicit provider gate.
+2. Complete asynchronous `DesignHandoffPort` application wiring behind the explicit provider gate.
 3. Add real JWT/JWKS e2e coverage.
 4. Re-run PostgreSQL isolation and constraint smoke tests.
 5. Only then evaluate explicit PostgreSQL Provider enablement; do not change memory default automatically.
