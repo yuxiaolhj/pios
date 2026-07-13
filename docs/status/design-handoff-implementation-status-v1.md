@@ -19,6 +19,7 @@
 - TASK-089 / ADR-006：Provider Gate 架构决策记录。
 - TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）。
 - TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）。
+- TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -51,4 +52,5 @@
 - TASK-089：Design Handoff Provider Gate ADR（设计交接 Provider 安全门 ADR）— Completed。
 - TASK-090：Design Handoff API Contract V1（设计交接 API 契约 V1）— Completed。
 - TASK-091：Memory Application Adapter Boundary（内存应用适配器边界）— Completed。
+- TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）— Completed。
 - 下一阶段：完成异步 `DesignHandoffPort` 接线与真实 JWT/JWKS + PostgreSQL 端到端授权核验，不改变 memory 默认。
