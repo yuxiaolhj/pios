@@ -69,6 +69,17 @@ export class PostgresDesignHandoffRepository implements DesignHandoffPort, OnMod
     return result.rows[0] ?? null;
   }
 
+  async getPackageForWorkspace(input: {
+    workspaceId: string;
+    packageId: string;
+  }): Promise<DesignPackage | null> {
+    const result = await this.pool.query<DesignPackage>(
+      'SELECT id, workspace_id AS "workspaceId", project_id AS "projectId", source_version_ids AS "sourceVersionIds", intended_designer_id AS "intendedDesignerId", scope, protected_content AS "protectedContent", status, created_at AS "createdAt", created_by AS "createdBy" FROM design_packages WHERE id = $1 AND workspace_id = $2',
+      [input.packageId, input.workspaceId],
+    );
+    return result.rows[0] ?? null;
+  }
+
   async listBriefs(input: {
     workspaceId: string;
     projectId: string;
