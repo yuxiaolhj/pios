@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { DesignHandoffApplicationPort } from './design-handoff.service';
+import {
+  DesignHandoffApplicationPort,
+  DesignHandoffBriefApplicationInput,
+  DesignHandoffPackageApplicationInput,
+} from './design-handoff.service';
 import { DesignHandoffStore } from './design-handoff.store';
 
 @Injectable()
@@ -8,18 +12,22 @@ export class MemoryDesignHandoffApplicationAdapter
 {
   constructor(private readonly store: DesignHandoffStore) {}
 
-  createPackage(input: Parameters<DesignHandoffStore['createPackage']>[0]) {
-    return this.store.createPackage(input);
+  createPackage(input: DesignHandoffPackageApplicationInput) {
+    const { workspaceId: _workspaceId, actorId: _actorId, ...storeInput } = input;
+    return this.store.createPackage(storeInput);
   }
 
   getPackage(packageId: string) {
     return this.store.getPackage(packageId);
   }
 
-  createBrief(
-    packageId: string,
-    input: Parameters<DesignHandoffStore['createBrief']>[1],
-  ) {
-    return this.store.createBrief(packageId, input);
+  createBrief(packageId: string, input: DesignHandoffBriefApplicationInput) {
+    const {
+      workspaceId: _workspaceId,
+      projectId: _projectId,
+      actorId: _actorId,
+      ...storeInput
+    } = input;
+    return this.store.createBrief(packageId, storeInput);
   }
 }
