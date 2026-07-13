@@ -1,4 +1,5 @@
 import { Body, Controller, Headers, Param, Post, Req } from '@nestjs/common';
+import { assertAuthorizationContext } from '../auth/authorization-context';
 import { persistenceMode } from '../persistence.config';
 import { DesignHandoffService } from './design-handoff.service';
 
@@ -61,19 +62,6 @@ export class DesignHandoffController {
     projectId?: string,
   ) {
     if (persistenceMode() !== 'postgres') return;
-    if (!request.auth?.sub) throw new Error('IDENTITY_CONTEXT_REQUIRED');
-    if (!workspaceId) throw new Error('WORKSPACE_CONTEXT_REQUIRED');
-    if (
-      request.auth.workspaces &&
-      !request.auth.workspaces.includes(workspaceId)
-    ) {
-      throw new Error('WORKSPACE_ACCESS_DENIED');
-    }
-    if (
-      projectId &&
-      (!request.auth.projects || !request.auth.projects.includes(projectId))
-    ) {
-      throw new Error('PROJECT_ACCESS_DENIED');
-    }
+    assertAuthorizationContext(request.auth, { workspaceId, projectId });
   }
 }
