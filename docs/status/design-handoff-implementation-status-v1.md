@@ -26,7 +26,8 @@
 - TASK-096：CI Trigger Observability（CI 触发可观测性，仍未观察到运行）。
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）。
 - TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）。
-- TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复，等待重新运行验证）。
+- TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）。
+- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复，等待重新运行验证）。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -44,7 +45,8 @@
 
 ## Pending（待完成）
 
-- TASK-099 修复后需要重新运行 CI；当前仍不能标记为通过。
+- TASK-100 修复后需要重新运行 CI；当前仍不能标记为通过。
+- 核对 `outbox-sync.ts` 回调类型错误。
 - Actions 启用/权限状态无法由当前连接器直接读取，需要仓库管理员在 GitHub 页面确认。
 - 完成真实 PostgreSQL Provider wiring，使受保护模块在所有配置与集成闸门通过后才可启动。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
@@ -55,7 +57,7 @@
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
 - TASK-082：Design Handoff Contract Alignment（设计交接契约对齐）— Completed。
 - TASK-083：Design Handoff Application Service Boundary（设计交接应用服务边界）— Completed。
-- TASK-084：Design Handoff Service Delegation Test（设计交接 API 契约 V1）— Completed。
+- TASK-084：Design Handoff Service Delegation Test（设计交接服务委托测试）— Completed。
 - TASK-086：Explicit Application Port Injection（应用端口显式注入）— Completed。
 - TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试 — Completed。
 - TASK-089：Design Handoff Provider Gate ADR（设计交接 Provider 安全门 ADR）— Completed。
@@ -68,5 +70,6 @@
 - TASK-096：CI Trigger Observability（CI 触发可观测性）— Completed（仍未观察到运行）。
 - TASK-097：GitHub Actions Observability Runbook（GitHub Actions 可观测性操作手册）— Completed。
 - TASK-098：Actions Permissions Connector Limitation（Actions 权限接口连接器限制）— Completed。
-- TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）— Completed，等待新的 Workflow Run。
-- 下一阶段：重新运行 CI，确认安装阶段通过后再处理后续错误，不改变 memory 默认。
+- TASK-099：CI Lockfile Cache Fix（CI 锁文件缓存修复）— Completed。
+- TASK-100：CI TypeScript Error Fixes（CI TypeScript 错误修复）— Completed，等待新的 Workflow Run。
+- 下一阶段：重新运行 CI，确认 API typecheck 通过后继续处理 outbox-sync 错误，不改变 memory 默认。
