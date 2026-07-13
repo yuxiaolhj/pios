@@ -19,11 +19,14 @@ export async function resolveRequestAuthContext(input: {
 }): Promise<RequestAuthContext | undefined> {
   if (persistenceMode() !== 'postgres') return undefined;
   const token = bearerToken(input.authorization);
+  const workspaceId = input.workspaceId;
+  if (!workspaceId) throw new Error('WORKSPACE_CONTEXT_REQUIRED');
   const claims = await input.verifyToken(token);
-  return assertAuthorizationContext(claims as AuthorizationContext, {
-    workspaceId: input.workspaceId,
+  const context = assertAuthorizationContext(claims as AuthorizationContext, {
+    workspaceId,
     projectId: input.projectId,
   });
+  return { actorId: context.actorId, workspaceId, projectId: input.projectId };
 }
 
 function bearerToken(value?: string) {
