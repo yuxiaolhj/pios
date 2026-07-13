@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
-import { DesignHandoffProviderMode } from '../persistence.config';
+import {
+  assertPostgresConfiguration,
+  designHandoffProviderMode,
+  DesignHandoffProviderMode,
+} from '../persistence.config';
 import { DesignHandoffController } from './design-handoff.controller';
 import {
   DESIGN_HANDOFF_APPLICATION_PORT,
@@ -8,25 +12,36 @@ import {
 import { MemoryDesignHandoffApplicationAdapter } from './memory-design-handoff-application.adapter';
 import { DesignHandoffStore } from './design-handoff.store';
 import { selectDesignHandoffProvider } from './design-handoff-provider.selector';
+import {
+  PostgresDesignHandoffApplicationAdapter,
+  PostgresDesignHandoffApplicationAdapter,
+} from './postgres-design-handoff-application.adapter';
+import { PostgresDesignHandoffRepository } from './postgres-design-handoff.repository';
 
 export const DESIGN_HANDOFF_PROVIDER_MODE = Symbol('DESIGN_HANDOFF_PROVIDER_MODE');
 
 export function resolveDesignHandoffProviderMode(): DesignHandoffProviderMode {
-  const selection = selectDesignHandoffProvider();
-  if (selection.postgresEnabled) {
-    throw new Error('DESIGN_HANDOFF_POSTGRES_WIRING_NOT_READY');
-  }
-  return selection.mode;
+  return selectDesignHandoffProvider().mode;
 }
 
 @Module({
   controllers: [DesignHandoffController],
   providers: [
     DesignHandoffStore,
-    MemoryDesignHandoffApplicationAdapter,
     {
       provide: DESIGN_HANDOFF_APPLICATION_PORT,
-      useExisting: MemoryDesignHandoffApplicationAdapter,
+      useFactory: (
+        store: DesignHandoffStore,
+      ) => {
+        const selection = selectDesignHandoffProvider();
+        if (selection.postgresEnabled) {
+          return new PostgresDesignHandoffApplicationAdapter(
+            new PostgresDesignHandoffRepository(),
+          );
+        }
+        return new MemoryDesignHandoffApplicationAdapter(store);
+      },
+      inject: [DesignHandoffStore],
     },
     DesignHandoffService,
     {
