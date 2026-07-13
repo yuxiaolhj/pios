@@ -52,6 +52,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-113：Survey Freeze E2E Valid Snapshot（勘查冻结端到端有效快照修复）。
 - [x] TASK-114：CI #410 Green Verification（CI #410 绿色核验）。
 - [x] TASK-115：Isolated PostgreSQL Provider Wiring（隔离式 PostgreSQL 提供器接线；CI #420 已核验）。
+- [ ] TASK-116：Unified Async Design Handoff Application Boundary（统一异步设计交接应用端口；待 CI 核验）。
 
 ## Current Safety State（当前安全状态）
 
@@ -74,7 +75,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Unify the asynchronous application port（统一异步应用端口）。
+1. Verify TASK-116 in CI and integrate scoped reads with the root Provider selector（核验 TASK-116，并整合范围读取与根模块提供器选择器）。
 2. Add scoped PostgreSQL reads and the root Provider selector（增加范围读取和根模块提供器选择器）。
 3. Add real JWT/JWKS e2e coverage and Provider conformance fixtures（增加真实身份验证端到端覆盖与符合性夹具）。
 4. Re-run PostgreSQL isolation and constraint smoke tests（重新运行隔离与约束冒烟测试）。
