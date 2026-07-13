@@ -31,6 +31,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-092：Authenticated Handoff Context Propagation（已认证交接上下文传递）。
 - [x] TASK-093：Async PostgreSQL Application Adapter（异步 PostgreSQL 应用适配器）。
 - [x] TASK-094：Gated PostgreSQL Design Handoff Module（受 Provider Gate 保护的 PostgreSQL 设计交接模块）。
+- [x] TASK-095：CI Workflow Run Verification（CI 工作流运行核验，未观察到运行）。
 
 ## Current Safety State（当前安全状态）
 
@@ -45,14 +46,14 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 
 ## Blocking Gates（阻塞闸门）
 
-- [ ] GitHub Actions workflow run is available and green for migrations, tests, and smoke checks。
+- [ ] A GitHub Actions workflow run is observable and green for migrations, tests, and smoke checks。
 - [ ] Real JWT/JWKS + PostgreSQL integration tests pass。
 - [ ] Complete PostgreSQL Provider wiring is ready and approved。
 - [ ] Provider Conformance and production-readiness review is complete。
 
 ## Next Execution Order（下一步执行顺序）
 
-1. Verify CI workflow run and fix any failures.
+1. Make the CI workflow trigger observable and verify its result.
 2. Complete the gated PostgreSQL Provider wiring and conformance fixtures.
 3. Add real JWT/JWKS e2e coverage.
 4. Re-run PostgreSQL isolation and constraint smoke tests.
