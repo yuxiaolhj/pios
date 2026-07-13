@@ -10,6 +10,7 @@
 - Design Handoff API（设计交接 API）与项目级 Web workspace（工作区）页面。
 - `0004_design_handoff.sql` PostgreSQL migration（数据库迁移）。
 - `DesignPackage` / `DesignBrief` types（类型）、`DesignHandoffPort`（仓储端口）和 PostgreSQL adapter（数据库适配器）。
+- `DesignHandoffService`（设计交接应用服务）应用层边界。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -30,7 +31,7 @@
 ## Pending（待完成）
 
 - CI workflow run 尚未返回与最新提交关联的结果，不能宣称 CI 已通过。
-- 将授权后的 service 接入 PostgreSQL Provider wiring（提供器接线）。
+- 将应用服务接入 `DesignHandoffPort`，完成 PostgreSQL Provider wiring（提供器接线）。
 - 让 Design Brief 查询在真实 repository 中继承 Package 的 Project scope。
 - 运行真实 JWT/JWKS 与 Postgres integration test（集成测试）。
 - 完成 Provider Conformance 与生产就绪闸门后，才评估显式启用 PostgreSQL。
@@ -39,4 +40,5 @@
 
 - TASK-074：CI Run Verification（CI 运行核验）— Pending。
 - TASK-082：Design Handoff Contract Alignment（设计交接契约对齐）— Completed。
-- 下一阶段：真实授权链与 Provider Conformance，不改变 memory 默认。
+- TASK-083：Design Handoff Application Service Boundary（设计交接应用服务边界）— Completed。
+- 下一阶段：将应用服务接入 Port 与真实授权链，不改变 memory 默认。
