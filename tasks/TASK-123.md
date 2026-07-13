@@ -1,6 +1,6 @@
 # TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验）
 
-**Status（状态）：** Blocked：等待专用测试环境配置（阻塞：等待专用测试环境配置）  
+**Status（状态）：** Completed（已完成）  
 **Date（日期）：** 2026-07-13  
 **Related（关联）：** TASK-118、TASK-122
 
@@ -13,7 +13,7 @@
 - 仅使用专用测试数据库与测试 JWKS，不接触生产数据。
 - 不修改 `PIOS_PERSISTENCE=memory` 默认值。
 - 不在没有配置审查和集成夹具时启用 PostgreSQL。
-- CI 先运行脱离真实凭据的静态与单元闸门；真实环境核验需由仓库管理员提供安全的测试配置。
+- CI 使用每次运行临时创建的 PostgreSQL 与 JWT/JWKS 测试服务，不接触生产凭据。
 
 ## Acceptance gates（验收闸门）
 
