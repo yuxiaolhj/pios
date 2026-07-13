@@ -32,7 +32,7 @@ export class DesignHandoffController {
   }
 
   @Post('design-packages/:packageId/briefs')
-  async createBrief(
+  createBrief(
     @Param('packageId') packageId: string,
     @Headers('x-workspace-id') workspaceId: string | undefined,
     @Req() request: AuthenticatedRequest,
@@ -43,10 +43,43 @@ export class DesignHandoffController {
       openQuestions?: string[];
     },
   ) {
-    const designPackage = await this.service.getPackage({
+    const lookup =
+      persistenceMode() === 'postgres'
+        ? this.service.getPackage({ packageId, workspaceId })
+        : this.service.getPackage(packageId);
+
+    if (lookup instanceof Promise) {
+      return lookup.then((designPackage) =>
+        this.createBriefWithPackage(
+          packageId,
+          workspaceId,
+          request,
+          body,
+          designPackage,
+        ),
+      );
+    }
+    return this.createBriefWithPackage(
       packageId,
       workspaceId,
-    });
+      request,
+      body,
+      lookup,
+    );
+  }
+
+  private createBriefWithPackage(
+    packageId: string,
+    workspaceId: string | undefined,
+    request: AuthenticatedRequest,
+    body: {
+      sourceVersionIds: string[];
+      originalContent: unknown;
+      derivedSummary: string;
+      openQuestions?: string[];
+    },
+    designPackage: { projectId: string } | null,
+  ) {
     if (!designPackage) throw new Error('DESIGN_PACKAGE_NOT_FOUND');
     this.assertPostgresIdentity(request, workspaceId, designPackage.projectId);
     const context =
