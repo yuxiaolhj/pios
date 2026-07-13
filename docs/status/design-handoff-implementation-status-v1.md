@@ -13,6 +13,8 @@
 - `DesignHandoffService`（设计交接应用服务）应用层边界。
 - TASK-084：应用服务委托测试。
 - TASK-086：应用端口显式 Nest 注入 token，并以 `useExisting` 绑定 memory Store。
+- TASK-087：默认 memory 模块组装测试。
+- TASK-088：显式 PostgreSQL 未接线时模块编译阻断测试。
 - JWT actor context（JWT 身份上下文）、`X-Workspace-Id`、Workspace membership 与 Project membership 校验。
 - Design Package/Brief scoped reads（带 Workspace/Project 范围读取）。
 - 授权单元测试、Repository contract tests（仓储契约测试）。
@@ -45,4 +47,5 @@
 - TASK-083：Design Handoff Application Service Boundary（设计交接应用服务边界）— Completed。
 - TASK-084：Design Handoff Service Delegation Test（设计交接应用服务委托测试）— Completed。
 - TASK-086：Explicit Application Port Injection（应用端口显式注入）— Completed。
+- TASK-087–088：模块组装与 PostgreSQL Provider 安全门测试 — Completed。
 - 下一阶段：将应用服务接入 Port 与真实授权链，不改变 memory 默认。
