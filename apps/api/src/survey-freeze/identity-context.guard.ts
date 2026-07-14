@@ -17,10 +17,10 @@ export class IdentityContextGuard implements CanActivate {
     }>();
     if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return true;
 
-    if (!request.headers['x-workspace-id'] || !request.headers['x-actor-id']) {
+    if (!request.headers['x-workspace-id']) {
       throw new BadRequestException({
         code: 'IDENTITY_CONTEXT_REQUIRED',
-        message: 'PostgreSQL mode requires X-Workspace-Id and X-Actor-Id.',
+        message: 'PostgreSQL mode requires X-Workspace-Id and a verified JWT subject.',
       });
     }
     return true;
