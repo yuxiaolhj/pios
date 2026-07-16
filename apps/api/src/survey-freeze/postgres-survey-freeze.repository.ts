@@ -33,7 +33,8 @@ export class PostgresSurveyFreezeRepository implements SurveyFreezePort, OnModul
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      const result = await client.query<{ versionNumber: number }>('SELECT COALESCE(MAX(version_number), 0) + 1 AS "versionNumber" FROM package_versions WHERE package_id = $1 FOR UPDATE', [input.packageId]);
+      await client.query('SELECT id FROM packages WHERE id = $1 FOR UPDATE', [input.packageId]);
+      const result = await client.query<{ versionNumber: number }>('SELECT COALESCE(MAX(version_number), 0) + 1 AS "versionNumber" FROM package_versions WHERE package_id = $1', [input.packageId]);
       const versionNumber = Number(result.rows[0].versionNumber);
       const version = await client.query<PackageVersion>(
         'INSERT INTO package_versions (package_id, version_number, manifest_hash, source_snapshot, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id, package_id AS "packageId", version_number AS "versionNumber", status, manifest_hash AS "manifestHash", source_snapshot AS "sourceSnapshot"',
