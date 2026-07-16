@@ -19,12 +19,13 @@ export class IdempotencyInterceptor implements NestInterceptor {
       method: string;
       body: unknown;
       headers: Record<string, string | undefined>;
+      auth?: { sub?: string };
     }>();
     if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return next.handle();
 
     const key = request.headers['idempotency-key'];
     const workspaceId = request.headers['x-workspace-id'];
-    const actorId = request.headers['x-actor-id'];
+    const actorId = request.auth?.sub;
     if (!key || !workspaceId || !actorId) return next.handle();
 
     const requestHash = createHash('sha256')
