@@ -7,7 +7,14 @@ import { WorkspaceAuthorizationGuard } from './workspace-authorization.guard';
 import { CommandPermissionGuard } from './command-permission.guard';
 import { IdentityContextGuard } from '../survey-freeze/identity-context.guard';
 
-function context(request: unknown): ExecutionContext {
+type TestRequest = {
+  method: string;
+  path: string;
+  headers: { authorization: string; 'x-workspace-id': string };
+  auth?: { sub?: string };
+};
+
+function context(request: TestRequest): ExecutionContext {
   return {
     switchToHttp: () => ({ getRequest: () => request }),
   } as ExecutionContext;
@@ -49,7 +56,7 @@ describe('authenticated command guard pipeline', () => {
     process.env.AUTH_ISSUER = issuer;
     process.env.AUTH_AUDIENCE = 'pios-api';
 
-    const request = {
+    const request: TestRequest = {
       method: 'POST',
       path: '/api/v1/projects/project-1/survey-activities',
       headers: {
