@@ -74,6 +74,7 @@ jobs:
       - name: Run authenticated PostgreSQL Design Handoff API E2E
         env:
           PIOS_PERSISTENCE: postgres
+          PIOS_DESIGN_HANDOFF_PROVIDER: postgres
           DATABASE_URL: postgresql://postgres@localhost:5432/postgres
           AUTH_JWKS_URL: http://127.0.0.1:8787/.well-known/jwks.json
           AUTH_ISSUER: http://127.0.0.1:8787/
