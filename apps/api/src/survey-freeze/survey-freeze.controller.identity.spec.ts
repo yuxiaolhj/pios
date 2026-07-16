@@ -33,13 +33,13 @@ describe('SurveyFreezeController identity precedence', () => {
     const service = { freezePackageVersion: jest.fn() };
     const controller = new SurveyFreezeController(service as never);
 
-    await expect(
+    expect(() =>
       controller.freeze(
         'version-1',
         { actorId: 'client-actor', reason: 'approved' },
         {},
       ),
-    ).rejects.toThrow('IDENTITY_CONTEXT_REQUIRED');
+    ).toThrow('IDENTITY_CONTEXT_REQUIRED');
     expect(service.freezePackageVersion).not.toHaveBeenCalled();
   });
 });
