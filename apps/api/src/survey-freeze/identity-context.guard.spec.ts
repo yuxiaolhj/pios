@@ -1,4 +1,4 @@
-import { ExecutionContext } from '@nestjs/common';
+import { BadRequestException, ExecutionContext } from '@nestjs/common';
 import { IdentityContextGuard } from './identity-context.guard';
 
 function httpContext(headers: Record<string, string | undefined>) {
@@ -30,8 +30,14 @@ describe('IdentityContextGuard', () => {
   });
 
   it('rejects a PostgreSQL mutation without workspace context', () => {
-    expect(() => new IdentityContextGuard().canActivate(httpContext({}))).toThrow(
-      'IDENTITY_CONTEXT_REQUIRED',
-    );
+    try {
+      new IdentityContextGuard().canActivate(httpContext({}));
+      fail('expected workspace context to be required');
+    } catch (error) {
+      expect(error).toBeInstanceOf(BadRequestException);
+      expect((error as BadRequestException).getResponse()).toMatchObject({
+        code: 'IDENTITY_CONTEXT_REQUIRED',
+      });
+    }
   });
 });
