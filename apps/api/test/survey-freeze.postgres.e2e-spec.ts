@@ -88,12 +88,8 @@ postgresApiE2E('PostgreSQL Survey Freeze API', () => {
 
   afterAll(async () => {
     await app?.close();
-    await database?.query('DELETE FROM freezes WHERE package_version_id IN (SELECT id FROM package_versions WHERE package_id = $1)', [packageId]);
-    await database?.query('DELETE FROM idempotency_keys WHERE workspace_id = $1', [workspaceId]);
-    await database?.query('DELETE FROM packages WHERE id = $1', [packageId]);
-    await database?.query('DELETE FROM projects WHERE id = $1', [projectId]);
-    await database?.query('DELETE FROM customer_workspaces WHERE id = $1', [workspaceId]);
     await database?.end();
+    jwksServer?.closeAllConnections();
     await new Promise<void>((resolve, reject) => jwksServer?.close((error) => (error ? reject(error) : resolve())));
     delete process.env.TEST_POSTGRES_API_TOKEN;
   });
