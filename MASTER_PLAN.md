@@ -61,6 +61,7 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 - [x] TASK-122：Real JWT/JWKS and PostgreSQL Provider Conformance Gates（真实 JWT/JWKS 与 PostgreSQL Provider Conformance 闸门；CI 已核验）。
 - [x] TASK-123：Real Environment JWT/JWKS + PostgreSQL Integration Verification（真实环境 JWT/JWKS + PostgreSQL 集成核验；CI #520 已核验）。
 - [x] TASK-124：PostgreSQL Survey/Freeze Conformance Gate（PostgreSQL 勘查/冻结符合性闸门；CI #535 已核验）。
+- [x] TASK-125：Real JWT Command Guard Pipeline（真实 JWT 命令请求 Guard 管线；CI #549 已核验）。
 
 ## Current Safety State（当前安全状态）
 
@@ -84,4 +85,5 @@ Workspace → Project → Survey → Package Freeze → Design Handoff → AI De
 ## Next Execution Order（下一步执行顺序）
 
 1. Keep PostgreSQL explicitly opt-in and preserve the memory default（保持 PostgreSQL 显式启用并保留 memory 默认模式）。
-2. Enter the first MVP closed loop: Survey → Freeze → Design Handoff（进入第一个 MVP 闭环：勘查 → 冻结 → 设计交接）。
+2. Verify authenticated requests enter the real PostgreSQL Survey/Freeze API（验证带认证请求进入真实 PostgreSQL 勘查/冻结 API）。
+3. Complete the first MVP closed loop: Survey → Freeze → Design Handoff（完成第一个 MVP 闭环：勘查 → 冻结 → 设计交接）。
