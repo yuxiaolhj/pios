@@ -70,4 +70,4 @@ jobs:
           AUTH_ISSUER: http://127.0.0.1:8787/
           AUTH_AUDIENCE: pios-api
           RUN_POSTGRES_API_E2E: 'true'
-        run: pnpm --filter @pios/api exec jest --config test/jest-e2e.json --runInBand test/survey-freeze.postgres.e2e-spec.ts
+        run: pnpm --filter @pios/api exec jest --config test/jest-e2e.json --runInBand test/survey-freeze.postgres.e2e-spec.ts --forceExit
