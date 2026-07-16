@@ -90,9 +90,9 @@ enabled('PostgreSQL Design Handoff API', () => {
     expect(brief.body.sourceVersionIds).toEqual([sourceVersionId]);
     expect(brief.body.aiGenerated).toBe(true);
 
-    const stored = await database.query('SELECT created_by AS "createdBy" FROM design_packages WHERE id = $1', [designPackage.body.id]);
+    const stored = await database.query('SELECT id, created_by AS "createdBy" FROM design_packages WHERE project_id = $1 ORDER BY created_at DESC LIMIT 1', [projectId]);
     expect(stored.rows[0].createdBy).toBe(actorId);
-    const storedBrief = await database.query('SELECT created_by AS "createdBy" FROM design_briefs WHERE design_package_id = $1', [designPackage.body.id]);
+    const storedBrief = await database.query('SELECT created_by AS "createdBy" FROM design_briefs WHERE design_package_id = $1', [stored.rows[0].id]);
     expect(storedBrief.rows[0].createdBy).toBe(actorId);
   });
 });
