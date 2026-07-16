@@ -86,11 +86,9 @@ postgresApiE2E('PostgreSQL Survey Freeze API', () => {
     await app.init();
   });
 
-  afterAll(async () => {
-    await app?.close();
-    await database?.end();
+  afterAll(() => {
     jwksServer?.closeAllConnections();
-    await new Promise<void>((resolve, reject) => jwksServer?.close((error) => (error ? reject(error) : resolve())));
+    jwksServer?.close();
     delete process.env.TEST_POSTGRES_API_TOKEN;
   });
 
