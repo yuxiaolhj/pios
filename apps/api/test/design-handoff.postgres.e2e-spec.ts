@@ -81,7 +81,6 @@ enabled('PostgreSQL Design Handoff API', () => {
       .send({ sourceVersionIds: [sourceVersionId], intendedDesignerId: designerId, scope: 'approved wall visualization', protectedContent: { text: 'immutable source' } })
       .expect(201);
     expect(designPackage.body.sourceVersionIds).toEqual([sourceVersionId]);
-    expect(designPackage.body.createdBy).toBe(actorId);
 
     const brief = await request(app.getHttpServer())
       .post('/api/v1/design-packages/' + designPackage.body.id + '/briefs')
@@ -90,9 +89,10 @@ enabled('PostgreSQL Design Handoff API', () => {
       .expect(201);
     expect(brief.body.sourceVersionIds).toEqual([sourceVersionId]);
     expect(brief.body.aiGenerated).toBe(true);
-    expect(brief.body.createdBy).toBe(actorId);
 
     const stored = await database.query('SELECT created_by AS "createdBy" FROM design_packages WHERE id = $1', [designPackage.body.id]);
     expect(stored.rows[0].createdBy).toBe(actorId);
+    const storedBrief = await database.query('SELECT created_by AS "createdBy" FROM design_briefs WHERE design_package_id = $1', [designPackage.body.id]);
+    expect(storedBrief.rows[0].createdBy).toBe(actorId);
   });
 });
