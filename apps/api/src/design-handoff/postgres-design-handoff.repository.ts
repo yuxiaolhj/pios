@@ -24,6 +24,21 @@ export class PostgresDesignHandoffRepository implements DesignHandoffPort, OnMod
     protectedContent?: unknown;
     actorId: string;
   }): Promise<DesignPackage> {
+    const sourceVersions = await this.pool.query<{ count: number }>(
+      `SELECT COUNT(*)::int AS count
+       FROM package_versions pv
+       INNER JOIN packages pkg ON pkg.id = pv.package_id
+       INNER JOIN projects prj ON prj.id = pkg.project_id
+       WHERE pv.id = ANY($1::uuid[])
+         AND pv.status = 'frozen'
+         AND pkg.project_id = $2
+         AND prj.workspace_id = $3`,
+      [input.sourceVersionIds, input.projectId, input.workspaceId],
+    );
+    if (Number(sourceVersions.rows[0]?.count ?? 0) !== input.sourceVersionIds.length) {
+      throw new Error('DESIGN_SOURCE_VERSION_NOT_FROZEN_OR_OUT_OF_SCOPE');
+    }
+
     const result = await this.pool.query<DesignPackage>(
       'INSERT INTO design_packages (workspace_id, project_id, source_version_ids, intended_designer_id, scope, protected_content, created_by) VALUES ($1, $2, $3::jsonb, $4, $5, $6::jsonb, $7) RETURNING id, workspace_id AS "workspaceId", project_id AS "projectId", source_version_ids AS "sourceVersionIds", intended_designer_id AS "intendedDesignerId", scope, protected_content AS "protectedContent", status, created_at AS "createdAt", created_by AS "createdBy"',
       [
