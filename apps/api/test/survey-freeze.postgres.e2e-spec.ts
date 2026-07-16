@@ -14,7 +14,9 @@ import { IdempotencyKeyGuard } from '../src/survey-freeze/idempotency-key.guard'
 import { IdempotencyInterceptor } from '../src/survey-freeze/idempotency.interceptor';
 import { PostgresIdempotencyStore } from '../src/survey-freeze/postgres-idempotency.store';
 
-describe('PostgreSQL Survey Freeze API', () => {
+const postgresApiE2E = process.env.RUN_POSTGRES_API_E2E === 'true' ? describe : describe.skip;
+
+postgresApiE2E('PostgreSQL Survey Freeze API', () => {
   let app: INestApplication;
   let jwksServer: ReturnType<typeof createServer>;
   let database: Client;
