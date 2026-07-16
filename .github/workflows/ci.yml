@@ -71,3 +71,13 @@ jobs:
           AUTH_AUDIENCE: pios-api
           RUN_POSTGRES_API_E2E: 'true'
         run: pnpm --filter @pios/api exec jest --config test/jest-e2e.json --runInBand test/survey-freeze.postgres.e2e-spec.ts --forceExit
+      - name: Run authenticated PostgreSQL Design Handoff API E2E
+        env:
+          PIOS_PERSISTENCE: postgres
+          PIOS_DESIGN_HANDOFF_PROVIDER: postgres
+          DATABASE_URL: postgresql://postgres@localhost:5432/postgres
+          AUTH_JWKS_URL: http://127.0.0.1:8787/.well-known/jwks.json
+          AUTH_ISSUER: http://127.0.0.1:8787/
+          AUTH_AUDIENCE: pios-api
+          RUN_DESIGN_HANDOFF_API_E2E: 'true'
+        run: pnpm --filter @pios/api exec jest --config test/jest-e2e.json --runInBand test/design-handoff.postgres.e2e-spec.ts --forceExit
