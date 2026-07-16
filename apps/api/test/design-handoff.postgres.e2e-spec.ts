@@ -24,6 +24,7 @@ enabled('PostgreSQL Design Handoff API', () => {
   const projectId = '00000000-0000-4000-8000-0000000000a2';
   const actorId = '00000000-0000-4000-8000-0000000000a3';
   const sourceVersionId = '00000000-0000-4000-8000-0000000000a4';
+  const surveyPackageId = '00000000-0000-4000-8000-0000000000a6';
   const designerId = '00000000-0000-4000-8000-0000000000a5';
 
   beforeAll(async () => {
@@ -56,6 +57,8 @@ enabled('PostgreSQL Design Handoff API', () => {
     await database.connect();
     await database.query('INSERT INTO customer_workspaces (id, name, created_by) VALUES ($1, $2, $3)', [workspaceId, 'Design Handoff E2E', actorId]);
     await database.query('INSERT INTO projects (id, workspace_id, name, owner_id, created_by) VALUES ($1, $2, $3, $4, $5)', [projectId, workspaceId, 'Design Handoff project', actorId, actorId]);
+    await database.query('INSERT INTO packages (id, project_id, package_type, created_by) VALUES ($1, $2, $3, $4)', [surveyPackageId, projectId, 'survey', actorId]);
+    await database.query('INSERT INTO package_versions (id, package_id, version_number, manifest_hash, source_snapshot, status, created_by, frozen_at, frozen_by) VALUES ($1, $2, 1, $3, $4::jsonb, \'frozen\', $5, now(), $5)', [sourceVersionId, surveyPackageId, 'design-handoff-source', JSON.stringify({ manifestItems: [{ id: 'item-1' }], exceptions: [] }), actorId]);
     const module = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = module.createNestApplication();
     app.setGlobalPrefix('api/v1');
