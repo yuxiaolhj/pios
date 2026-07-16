@@ -55,7 +55,7 @@ postgresApiE2E('PostgreSQL Survey Freeze API', () => {
     const token = await new SignJWT({
       workspaces: [workspaceId],
       projects: [projectId],
-      permissions: ['survey:write', 'package:write', 'package:submit', 'package:approve', 'package:freeze'],
+      permissions: ['survey:write', 'package:write', 'project:write', 'package:approve', 'package:freeze'],
     })
       .setProtectedHeader({ alg: 'RS256', kid })
       .setSubject(jwtActor)
