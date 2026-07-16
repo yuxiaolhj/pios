@@ -62,3 +62,12 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres@localhost:5432/postgres
         run: node apps/api/scripts/postgres-survey-freeze-conformance.mjs
+      - name: Run authenticated PostgreSQL Survey Freeze API E2E
+        env:
+          PIOS_PERSISTENCE: postgres
+          DATABASE_URL: postgresql://postgres@localhost:5432/postgres
+          AUTH_JWKS_URL: http://127.0.0.1:8787/.well-known/jwks.json
+          AUTH_ISSUER: http://127.0.0.1:8787/
+          AUTH_AUDIENCE: pios-api
+          RUN_POSTGRES_API_E2E: 'true'
+        run: pnpm --filter @pios/api exec jest --config test/jest-e2e.json --runInBand test/survey-freeze.postgres.e2e-spec.ts --forceExit
